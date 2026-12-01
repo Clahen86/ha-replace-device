@@ -328,6 +328,12 @@ class Replacer:
             "updating automations and scripts", self._rewrite(record["ids"], reload=False, lines=rewritten), []
         )
         record["rewritten"] = rewritten
+        # 4b. A new phone: messages sent to the old one's notify service go to the new one (a service, not an entity,
+        #     so the ids above don't carry it). Whole names only: "mobile_app_pixel_7" never touches "…_pixel_7a".
+        if notify := phone_services(hass, plan.old, plan.new):
+            record["notify"] = notify
+            changed = sorted(set(changed) | set(await _safely(
+                "moving messages to the new phone", self._rewrite(notify, reload=False, exact=True), [])))
         paths = {d: hass.config.path(f) for d, f in (("automation", AUTOMATIONS_FILE), ("script", SCRIPTS_FILE))}
         before = {d: await hass.async_add_executor_job(_read, p) for d, p in paths.items()}
         translation = await _safely(
@@ -489,6 +495,8 @@ class Replacer:
             "triggers": translation,
             "dashboards": [title for title, _, config in dashboards if references.swap(config, ids) is not config],
             "integrations": [entry.title for entry in references.entries_using(hass, ids, skip)],
+            # a new phone: where its messages go (notify.mobile_app_old -> notify.mobile_app_new)
+            "notify": {k: v for k, v in phone_services(hass, plan.old, plan.new).items() if k.startswith("notify.")},
             "packages": packages,
             # The user's own package files: every line to change by hand. Helpers with a form can be ticked.
             "hand_files": await hass.async_add_executor_job(
@@ -614,6 +622,9 @@ class Replacer:
         back = {new: old for old, new in record["ids"].items()}
         # Only the lines the replacement changed (records from before 1.12: everywhere, as then).
         await self._rewrite(back, reload=reload, only=record.get("rewritten"))
+        if notify := record.get("notify"):  # messages back to the old phone
+            await _safely("moving messages back to the old phone",
+                          self._rewrite({v: k for k, v in notify.items()}, reload=reload, exact=True), [])
         await references.async_rewrite_dashboards(self.hass, back)
         if fixed := record.get("fixed"):
             await self._async_fix(back, False, {"entries": fixed["entry_ids"]})
@@ -1375,6 +1386,24 @@ class Replacer:
 
 
 _swap = tidy.swap_ids
+
+
+def phone_services(hass: HomeAssistant, old: dr.DeviceEntry, new: dr.DeviceEntry) -> dict[str, str]:
+    """Old phone -> new phone: their notify services, as written in automations ("notify.mobile_app_x") and in notify
+    groups ("mobile_app_x"). Empty unless both are phones of the Home Assistant app."""
+    from homeassistant.util import slugify
+
+    def service(device: dr.DeviceEntry) -> str | None:
+        for entry_id in device.config_entries:
+            entry = hass.config_entries.async_get_entry(entry_id)
+            if entry and entry.domain == "mobile_app" and (name := entry.data.get("device_name")):
+                return f"mobile_app_{slugify(name)}"
+        return None
+
+    a, b = service(old), service(new)
+    if not a or not b or a == b:
+        return {}
+    return {f"notify.{a}": f"notify.{b}", a: b}
 
 
 def _blocks(lines: list[str]) -> list[str]:

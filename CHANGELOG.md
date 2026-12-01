@@ -2,6 +2,10 @@
 
 Newest first. Each version lists what changed since the one before.
 
+## 1.15.0 – 2026-12-01
+
+- A new phone: replace the old phone with the new one, and messages sent to the old phone's notify service go to the new one – in automations, scripts, scenes and notify groups. The preview shows it, and Undo sends them back
+
 ## 1.14.0 – 2026-11-28
 
 - One change at a time: a double tap on Undo or Redo, or a second browser tab, waits instead of doing it twice

@@ -97,6 +97,10 @@ Moved two sensors between rooms? **Swap two devices** gives each one the other's
 
 Bought a second motion sensor for the bedroom? **Copy a device's setup** makes the automations and scripts of the one you have again for the new one: its own entities, and the room's lights and the like, where the new room has exactly one of the same kind. You see each copy first and pick which. A copy that still uses something in the other room says so. **Undo** removes the copies.
 
+### A new phone
+
+Replace your old phone with the new one like any other device (both with the Home Assistant app). Its sensors keep their history, the person keeps following the phone home and away, and automations and scripts that send messages to `notify.mobile_app_<old phone>` send them to the new phone instead – also in notify groups. Undo sends them to the old phone again.
+
 ### Rename a device
 
 Home Assistant can rename a device and its entity IDs, but automations, scripts, dashboards and helpers keep pointing at the old IDs. **Rename a device** changes the name and the entity IDs, and updates the places the Home Assistant editors manage:
@@ -217,6 +221,10 @@ Har du flyttet to sensorer mellem to rum? **Byt to enheder** giver hver af dem d
 ### Kopiér en enheds opsætning
 
 Har du købt en ekstra bevægelsessensor til soveværelset? **Kopiér en enheds opsætning** laver automatiseringerne og scripts fra den, du har, igen til den nye: med dens egne entiteter og med rummets lamper og lignende, hvis det nye rum har præcis én af samme slags. Du ser hver kopi først og vælger selv hvilke. En kopi, der stadig bruger noget i det andet rum, siger det. **Fortryd** fjerner kopierne.
+
+### En ny telefon
+
+Udskift den gamle telefon med den nye som enhver anden enhed (begge med Home Assistant-appen). Dens sensorer beholder historikken, personen følger stadig telefonen hjemme og ude, og automationer og scripts, der sender beskeder til `notify.mobile_app_<gammel telefon>`, sender dem til den nye telefon i stedet – også i notify-grupper. Fortryd sender dem til den gamle telefon igen.
 
 ### Omdøb en enhed
 

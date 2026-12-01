@@ -187,6 +187,7 @@ const TEXT = {
     yamlRestart: "Changes at configuration.yaml level may need a restart of Home Assistant.",
     yamlFailed: "Not changed (do it by hand): {list}",
     dashboardsUpdated: "Dashboards updated: {list}",
+    phoneMsgs: "Messages to the old phone go to the new one: {from} → {to}",
     warnCount: "{n} things to check",
     groupsTitle: "Zigbee groups",
     groupsText: "Groups made again in the new integration with the same name take over the old group's entity ID and history.",
@@ -525,6 +526,7 @@ const TEXT = {
     yamlRestart: "Ændringer på configuration.yaml-niveau kan kræve en genstart af Home Assistant.",
     yamlFailed: "Ikke rettet (ret selv): {list}",
     dashboardsUpdated: "Dashboards, der opdateres: {list}",
+    phoneMsgs: "Beskeder til den gamle telefon går til den nye: {from} → {to}",
     warnCount: "{n} ting at tjekke",
     groupsTitle: "Zigbee-grupper",
     groupsText: "Grupper, der er lavet igen i den nye integration med samme navn, overtager den gamle gruppes entity-id og historik.",
@@ -863,6 +865,7 @@ const TEXT = {
     yamlRestart: "Änderungen auf configuration.yaml-Ebene können einen Neustart von Home Assistant erfordern.",
     yamlFailed: "Nicht geändert (selbst ändern): {list}",
     dashboardsUpdated: "Dashboards angepasst: {list}",
+    phoneMsgs: "Nachrichten an das alte Telefon gehen an das neue: {from} → {to}",
     warnCount: "{n} Dinge zu prüfen",
     groupsTitle: "Zigbee-Gruppen",
     groupsText: "Gruppen, die in der neuen Integration mit demselben Namen neu angelegt werden, übernehmen Entitäts-ID und Verlauf der alten Gruppe.",
@@ -1201,6 +1204,7 @@ const TEXT = {
     yamlRestart: "Ändringar på configuration.yaml-nivå kan kräva en omstart av Home Assistant.",
     yamlFailed: "Inte ändrat (ändra själv): {list}",
     dashboardsUpdated: "Instrumentpaneler uppdaterade: {list}",
+    phoneMsgs: "Meddelanden till den gamla telefonen går till den nya: {from} → {to}",
     warnCount: "{n} saker att kontrollera",
     groupsTitle: "Zigbee-grupper",
     groupsText: "Grupper som skapas igen i den nya integrationen med samma namn tar över den gamla gruppens entitets-ID och historik.",
@@ -1539,6 +1543,7 @@ const TEXT = {
     yamlRestart: "Wijzigingen op configuration.yaml-niveau kunnen een herstart van Home Assistant vereisen.",
     yamlFailed: "Niet aangepast (zelf doen): {list}",
     dashboardsUpdated: "Dashboards bijgewerkt: {list}",
+    phoneMsgs: "Berichten naar de oude telefoon gaan naar de nieuwe: {from} → {to}",
     warnCount: "{n} dingen om te controleren",
     groupsTitle: "Zigbee-groepen",
     groupsText: "Groepen die in de nieuwe integratie opnieuw met dezelfde naam worden gemaakt, nemen de entiteit-ID en geschiedenis van de oude groep over.",
@@ -2296,6 +2301,7 @@ class ReplaceDevicePanel extends HTMLElement {
     if (c.integrations?.length) lines.push(["warn", this.t("otherIntegrations", { list: c.integrations.join(", ") })]);
     if (c.packages?.length) lines.push(["warn", this.t("packagesByHand", { list: c.packages.join(", ") })]);
     if (c.dashboards?.length) lines.push(["info", this.t("dashboardsUpdated", { list: c.dashboards.join(", ") })]);
+    for (const [from, to] of Object.entries(c.notify || {})) lines.push(["info", this.t("phoneMsgs", { from, to })]);
     return lines;
   }
 
