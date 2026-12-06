@@ -553,7 +553,7 @@ def _devices_from(hass: HomeAssistant, key: str) -> list[dr.DeviceEntry]:
         if d.entry_type is None
         and source(hass, d)[0] == key
         and (d.model or "").lower() != "group"
-        and not any(str(v).startswith("zigbee2mqtt_bridge_") for _, v in d.identifiers)
+        and not any(str(v).startswith("zigbee2mqtt_bridge_") for _, v, *_ in d.identifiers)
         and er.async_entries_for_device(entities, d.id)
     ]
 

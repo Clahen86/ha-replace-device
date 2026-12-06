@@ -24,7 +24,7 @@ _ALL_S = 25  # every device's together
 def zha_ieee(device: dr.DeviceEntry | None) -> str | None:
     if device is None:
         return None
-    return next((i[1] for i in device.identifiers if i[0] == "zha"), None)
+    return next((i[1] for i in device.identifiers if len(i) > 1 and i[0] == "zha"), None)
 
 
 def _gateway(hass: HomeAssistant) -> Any | None:

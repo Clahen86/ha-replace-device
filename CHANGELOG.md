@@ -2,6 +2,10 @@
 
 Newest first. Each version lists what changed since the one before.
 
+## 1.16.1 – 2026-12-06
+
+- The panel no longer shows "Unknown error" with no devices when one device has an identifier with more than two parts (hOn, for one). Thanks to @matata86 for finding it and the fix (#3)
+
 ## 1.16.0 – 2026-12-06
 
 - Plan first: write your devices down before you reset them, then pair them in the new integration one by one, whenever it suits you. Each one that shows up again (found by its Zigbee address, MAC or serial number) gets its old entity IDs, names, icons, area and history back with one tap, and Undo gives it its own back

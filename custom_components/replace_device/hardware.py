@@ -19,12 +19,12 @@ _SHORT = {"zha": "ZHA", "zwave_js": "Z-Wave JS"}
 def hardware_keys(device: dr.DeviceEntry) -> set[str]:
     """Ids that stay the same when a device moves to another integration."""
     keys = set()
-    for _domain, value in device.identifiers:
+    for _domain, value, *_ in device.identifiers:
         if match := _Z2M.match(str(value).lower()):
             keys.add(f"ieee:{match[1]}")
         elif str(value).lower().startswith("serial_"):
             keys.add(_serial(str(value)[7:]))
-    for kind, value in device.connections:
+    for kind, value, *_ in device.connections:
         if kind == dr.CONNECTION_ZIGBEE:
             # Hue adds the endpoint: "00:17:88:01:0b:12:34:56-0b". The address is the first 16 hex digits.
             compact = value.lower().removeprefix("0x").replace(":", "")
@@ -47,7 +47,7 @@ def _serial(value: str) -> str:
 
 def z2m_ieee(device: dr.DeviceEntry) -> str | None:
     """The 0x… address of a Zigbee2MQTT device, which Zigbee2MQTT accepts as its id."""
-    for _domain, value in device.identifiers:
+    for _domain, value, *_ in device.identifiers:
         if match := _Z2M.match(str(value).lower()):
             return f"0x{match[1]}"
     return None
@@ -55,7 +55,7 @@ def z2m_ieee(device: dr.DeviceEntry) -> str | None:
 
 def source(hass: HomeAssistant, device: dr.DeviceEntry) -> tuple[str | None, str | None]:
     """Where a device comes from, as (key, name). Zigbee2MQTT devices are told apart from other MQTT devices."""
-    if any(str(value).startswith("zigbee2mqtt_") for _, value in device.identifiers):
+    if any(str(value).startswith("zigbee2mqtt_") for _, value, *_ in device.identifiers):
         return Z2M_SOURCE, "Zigbee2MQTT"
     entry = hass.config_entries.async_get_entry(device.config_entry_id) if device.config_entry_id else None
     if entry is None:

@@ -27,7 +27,7 @@ def group_entities(hass: HomeAssistant, source: str) -> list[tuple[str, er.Regis
             if (
                 device
                 and (device.model or "").lower() == "group"
-                and any(str(value).startswith("zigbee2mqtt_") for _, value in device.identifiers)
+                and any(str(value).startswith("zigbee2mqtt_") for _, value, *_ in device.identifiers)
             ):
                 found.append((device.name_by_user or device.name or entry.entity_id, entry))
     return found

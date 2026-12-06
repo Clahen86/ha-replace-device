@@ -159,11 +159,11 @@ async def async_leftovers(hass: HomeAssistant, settled: bool = True) -> list[dic
                 bases[base] = await _z2m_known(hass, base)
             if bases[base] is not None and ieee.lower() not in bases[base]:
                 reason = "not_in_z2m"
-        elif zha is not None and (ieee := next((v for k, v in device.connections if k == dr.CONNECTION_ZIGBEE), None)) \
+        elif zha is not None and (ieee := next((v for k, v, *_ in device.connections if k == dr.CONNECTION_ZIGBEE), None)) \
                 and any(e and e.domain == "zha" for e in entries) and str(ieee).lower() not in zha:
             reason = "not_in_zha"
         elif addons is not None and device.model == "Home Assistant Add-on" \
-                and (slug := next((v for k, v in device.identifiers if k == "hassio"), None)) and slug not in addons:
+                and (slug := next((v for k, v, *_ in device.identifiers if k == "hassio"), None)) and slug not in addons:
             reason = "addon_removed"
         if reason:
             gone_devices.add(device.id)

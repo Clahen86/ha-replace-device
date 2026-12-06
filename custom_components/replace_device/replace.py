@@ -1445,7 +1445,7 @@ def _moved(hass: HomeAssistant, plan: Plan, rename_z2m: bool) -> triggers.Moved:
         new_device_id=plan.new.id,
         old_domain=_domain(hass, plan.old),
         new_domain=_domain(hass, plan.new),
-        old_ieee=next((v for k, v in plan.old.connections if k == dr.CONNECTION_ZIGBEE), None),
+        old_ieee=next((v for k, v, *_ in plan.old.connections if k == dr.CONNECTION_ZIGBEE), None),
         old_z2m_name=plan.old.name if z2m_ieee(plan.old) else None,
         old_z2m_ieee=z2m_ieee(plan.old),
         old_base=z2m_base_topic(hass, plan.old, Z2M_BASE_TOPIC) if z2m_ieee(plan.old) else None,
@@ -1834,7 +1834,7 @@ async def _remove_device(hass: HomeAssistant, device: dr.DeviceEntry) -> bool:
 
 
 async def _remove_from_zha(hass: HomeAssistant, device: dr.DeviceEntry) -> bool:
-    ieee = next((value for kind, value in device.connections if kind == dr.CONNECTION_ZIGBEE), None)
+    ieee = next((value for kind, value, *_ in device.connections if kind == dr.CONNECTION_ZIGBEE), None)
     if ieee is None or not hass.services.has_service("zha", "remove"):
         return False
     try:

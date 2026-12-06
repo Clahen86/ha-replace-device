@@ -91,7 +91,7 @@ async def async_checks(
 def _needles(hass: HomeAssistant, plan: Plan) -> list[str]:
     """How code outside Home Assistant would refer to the old device."""
     needles = [plan.old.id]
-    for kind, value in plan.old.connections:
+    for kind, value, *_ in plan.old.connections:
         if kind == dr.CONNECTION_ZIGBEE:
             needles += [value, "0x" + value.replace(":", "")]
     if ieee := z2m_ieee(plan.old):
