@@ -56,6 +56,8 @@ Pair a new device of the same make and model while an old one has been dead for 
 
 Moving to another integration where the old devices disappear before the new ones show up (one coordinator, or removing the old integration)? Tap **Plan first** and write the devices down while they are still here. Then reset and pair them in the new integration one by one, whenever it suits you. Each one that shows up again – found by its Zigbee address, MAC or serial number – gets its old entity IDs, names, icons, area and history back with one tap. **Undo** gives it its own back.
 
+<p><img src="docs/panel-plan-first.png" alt="Plan first: devices written down, one ready to move" width="300"></p>
+
 ### Move many devices at once
 
 Moving from **ZHA to Zigbee2MQTT** (or any integration to another)? Pair the devices in the new integration, then tap **Move many devices** in the panel and pick *from* and *to*. Every device found in both is paired by what doesn't change: the **Zigbee address** (IEEE), the **serial number** (Matter) or the **MAC address** (Wi-Fi). Names don't matter. Untick the ones to leave, and move them all with one tap.
@@ -151,6 +153,8 @@ Press **🛟 Help** at the top of the panel to write what's wrong and attach up 
 
 Når en enhed går i stykker, og du køber en ny, ser Home Assistant en fremmed. Den får nye entity-id'er og ingen historik, og alle automatiseringer, scripts og dashboards peger stadig på den døde. Udskift enhed flytter det hele over i ét hug. Det virker for én enhed eller for et helt netværk, der flytter fra ZHA til Zigbee2MQTT.
 
+<p><img src="docs/panel-home-da.png" alt="Døde enheder med en foreslået afløser, og planen" width="300"></p>
+
 ### Det flyttes over
 
 - **Entity-id'er:** De nye entiteter får de gamle id'er, så automatiseringer, scripts, scener, dashboards og skabeloner virker videre.
@@ -189,6 +193,8 @@ Parrer du en ny enhed af samme mærke og model, mens en gammel har været død i
 
 Skifter du til en anden integration, hvor de gamle enheder forsvinder, før de nye dukker op (én koordinator, eller den gamle integration fjernes)? Tryk på **Plan først**, og skriv enhederne ned, mens de er her. Nulstil og par dem så i den nye integration én ad gangen, når det passer dig. Hver enhed, der dukker op igen – fundet på sin Zigbee-adresse, MAC eller serienummer – får sine gamle entity-id'er, navne, ikoner, område og historik tilbage med ét tryk. **Fortryd** giver den sine egne tilbage.
 
+<p><img src="docs/panel-plan-first-da.png" alt="Plan først: enheder skrevet ned, én klar til at flytte" width="300"></p>
+
 ### Flyt mange enheder på én gang
 
 Skal du flytte fra **ZHA til Zigbee2MQTT** eller mellem to andre integrationer? Par først enhederne i den nye integration. Tryk så **Flyt mange enheder** i panelet, og vælg *fra* og *til*. Alle enheder, der findes begge steder, bliver parret på det, der ikke ændrer sig: **Zigbee-adressen** (IEEE), **serienummeret** (Matter) eller **MAC-adressen** (Wi-Fi). Navnene er ligegyldige. Fjern fluebenet ved dem, der skal blive, og flyt resten med ét tryk.
@@ -211,7 +217,7 @@ Kan du ikke finde den i HACS-søgningen? Tilføj den først som brugerdefineret 
 3. Den gamle og den nye enhed vises side om side. For hver gammel entitet er den matchende valgt, fx temperatur til temperatur og batteri til batteri. Det virker også, når navnene er på forskellige sprog, fordi integrationernes egne navne for funktionerne sammenlignes. Flere kanaler af samme slags (L1/L2, knap 1–3) parres i rækkefølge, også når numrene er forskellige i de to integrationer. Et usikkert valg er markeret med **tjek**. Ret den, hvis den er forkert, eller vælg "— fjernes".
 4. Læs, hvad du skal tjekke. I tvivl? Tryk **Test først**. Den viser præcis, hvad der ville ske: hvilke entity-id'er der skifter, hvilke automatiseringer, scripts og dashboards der opdateres, og hvordan hver knaptrigger oversættes. Intet bliver ændret. Det virker også ved **Flyt mange enheder**.
 
-<p><img src="docs/panel-dry.png" alt="Test først: hvad der ville ske, uden at noget ændres" width="300"></p>
+<p><img src="docs/panel-dry-da.png" alt="Test først: hvad der ville ske, uden at noget ændres" width="300"></p>
 
 ### Når entity-id'er skifter af sig selv
 
