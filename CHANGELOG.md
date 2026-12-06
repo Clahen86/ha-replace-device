@@ -2,6 +2,14 @@
 
 Newest first. Each version lists what changed since the one before.
 
+## 1.16.0 – 2026-12-06
+
+- Plan first: write your devices down before you reset them, then pair them in the new integration one by one, whenever it suits you. Each one that shows up again (found by its Zigbee address, MAC or serial number) gets its old entity IDs, names, icons, area and history back with one tap, and Undo gives it its own back
+- Energy: two meters that both counted some of the same hours can now be joined – pick the hour the new one takes over, and the total goes on without a jump. A Wh meter joins a kWh one
+- ZHA: the groups the old device was in, and its direct bindings (a remote bound to a lamp, a lamp bound from a plug), are made again on the new device. A sleeping remote that can't be read is said, so it can be bound again with one button press. Undo takes them off again
+- "A new phone" on the start page
+- The test run says in one line what will happen and whether anything is left to do by hand, and the end shows a short checklist: press a button, see that it reacts, when Energy is right, a test message to a new phone – and what Undo can and can't put back
+
 ## 1.15.0 – 2026-12-01
 
 - A new phone: replace the old phone with the new one, and messages sent to the old phone's notify service go to the new one – in automations, scripts, scenes and notify groups. The preview shows it, and Undo sends them back

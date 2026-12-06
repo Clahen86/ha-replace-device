@@ -34,7 +34,7 @@ from homeassistant.helpers.storage import Store
 from homeassistant.util.file import write_utf8_file_atomic
 from homeassistant.util.yaml import parse_yaml
 
-from . import actions, ai, config_values, fix, own_yaml, references, rename, stats, swapcopy, tidy, triggers, z2m
+from . import actions, ai, config_values, fix, own_yaml, references, rename, stats, swapcopy, tidy, triggers, z2m, zha_links
 from .const import AUTOMATIONS_FILE, CHECK_AFTER, DOMAIN, SCENES_FILE, SCRIPTS_FILE, TEXTS, Z2M_BASE_TOPIC
 from .hardware import z2m_base_topic, z2m_ieee, z2m_name
 from .matching import match, same_kind, unsure
@@ -232,6 +232,7 @@ class Replacer:
         # The device's own settings, and Zigbee2MQTT's bindings and calibration: read while the old one is still known.
         settings = await _safely("reading the old device's settings", _settings_plan(hass, plan, pairs), [])
         z2m_todo = await _safely("reading Zigbee2MQTT", _z2m_plan(hass, plan), None)
+        zha_todo = await _safely("reading ZHA groups and bindings", zha_links.async_plan(hass, plan.old, plan.new), None)
 
         # Written down before anything changes: a restart in the middle still leaves a record to undo from.
         record["running"] = True
@@ -321,6 +322,16 @@ class Replacer:
                 "failed": sent["failed"],
             }
 
+        # 3e. ZHA: the groups the old device was in, and its direct bindings, made again on the new one.
+        if zha_todo and (zha_todo["groups"] or zha_todo["out"] or zha_todo["into"]):
+            sent = await _safely("binding in ZHA", zha_links.async_apply(hass, zha_todo), {"groups": [], "out": [], "into": [], "failed": ["ZHA"]})
+            record["zha"] = {**{k: zha_todo[k] for k in ("new_ieee", "names", "unread", "sleepy", "group_binds")},
+                             "groups": [g for g in zha_todo["groups"] if g["name"] in sent["groups"]],
+                             "out": sent["out"], "into": sent["into"], "failed": sent["failed"]}
+        elif zha_todo and (zha_todo["unread"] or zha_todo["group_binds"]):
+            record["zha"] = {**{k: zha_todo[k] for k in ("new_ieee", "names", "unread", "sleepy", "group_binds")},
+                             "groups": [], "out": [], "into": [], "failed": []}
+
         # 4. Automations and scripts that point at the old device or its entities by id, and device triggers that
         #    have other names in the new integration (a ZHA button press is an "action" in Zigbee2MQTT).
         rewritten: dict[str, list[Any]] = {}
@@ -402,6 +413,8 @@ class Replacer:
             "energy": [{"entity_id": j["statistic_id"], "amount": j["amount"], "unit": j["unit"]} for j in energy],
             "settings": record.get("settings"),
             "z2m": record.get("z2m"),
+            "zha": record.get("zha"),
+            "notify": record.get("notify"),
             "own_yaml": _own_yaml_result(record.get("own_yaml")),
         }
 
@@ -440,6 +453,7 @@ class Replacer:
         energy = [j for o, n in pairs if (j := await _energy_jump(hass, o, n, _target_id(o, n), now - now % 3600))]
         settings = await _safely("reading the old device's settings", _settings_plan(hass, plan, pairs), [])
         z2m_todo = await _safely("reading Zigbee2MQTT", _z2m_plan(hass, plan), None)
+        zha_todo = await _safely("reading ZHA groups and bindings", zha_links.async_plan(hass, plan.old, plan.new), None)
         cross = {o.entity_id: _target_id(o, n) for o, n in pairs if o.domain != n.domain}
         config_dir = hass.config.path()
         own = await _safely(
@@ -455,6 +469,10 @@ class Replacer:
                 "skipped": len(z2m_todo["skipped"]),
                 "missing": z2m_todo["missing"],
             },
+            "zha": zha_todo and {"groups": [g["name"] for g in zha_todo["groups"]],
+                                 "out": [zha_todo["names"].get(i, i) for i in zha_todo["out"]],
+                                 "into": [zha_todo["names"].get(i, i) for i in zha_todo["into"]],
+                                 "unread": zha_todo["unread"], "group_binds": len(zha_todo["group_binds"])},
             "own_yaml": own,
             "energy": [{"entity_id": j["statistic_id"], "amount": j["amount"], "unit": j["unit"]} for j in energy],
             "entities": [
@@ -636,6 +654,8 @@ class Replacer:
                 z2m.async_apply(self.hass, bound["base"], bound["new_ieee"], bound, undo=True),
                 {},
             )
+        if (linked := record.get("zha")) and (linked.get("groups") or linked.get("out") or linked.get("into")):
+            await _safely("unbinding in ZHA", zha_links.async_apply(self.hass, linked, undo=True), {})
         record["undone"] = True
         self._save()
         return True
@@ -857,6 +877,8 @@ class Replacer:
                 changed |= set(again["domains"])
         if (bound := record.get("z2m")) and (bound.get("binds") or bound.get("options")):
             await _safely("binding in Zigbee2MQTT", z2m.async_apply(hass, bound["base"], bound["new_ieee"], bound), {})
+        if (linked := record.get("zha")) and (linked.get("groups") or linked.get("out") or linked.get("into")):
+            await _safely("binding in ZHA", zha_links.async_apply(hass, linked), {})
         if reload:
             await self.async_reload(changed)
         record["undone"] = False

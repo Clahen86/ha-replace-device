@@ -24,6 +24,7 @@ const TEXT = {
     statsSearch: "Find an entity…",
     statsHasStats: "has statistics",
     statsYesMerge: "Yes, merge them",
+    statsCut: "Both meters counted some of the same hours. Choose the hour {name} takes over: every hour before it comes from the old meter, every hour from it on from the new one, and the total goes on without a jump. The old statistics are removed afterwards – this can't be undone, so make a backup first.", statsCutGo: "Join at this hour", statsCutDone: "Joined: the old meter up to {t}, {name} from then on.",
     statsNothing: "Nothing to move: {name} already has data for every hour. The leftover statistics can be deleted.",
     statsOverlap: "Both counted the same hours, so they can't be joined without losing some. Nothing was changed.",
     statsNotAlike: "The two don't measure the same (unit or kind). Nothing was changed.",
@@ -174,6 +175,7 @@ const TEXT = {
     settingsDone: "Settings copied to the new device: {n}",
     settingsFailed: "Settings not copied: {list}",
     z2mTitle: "Zigbee2MQTT: bindings and calibration",
+    zhaTitle: "ZHA: groups and bindings", zhaGroups: "Joins the groups: {list}", zhaOut: "Bound again to: {list}", zhaInto: "Bound to it again from: {list}", zhaUnread: "The old device didn't answer (asleep or gone), so its own bindings couldn't be read. If it was a remote bound to a lamp, bind it again in ZHA: press a button on the remote, then use Bind.", zhaGroupBinds: "It was bound to {n} ZHA group(s) – bind the new one to the group in ZHA.", zhaDone: "ZHA: {g} group(s) and {b} binding(s) made again.", zhaFailed: "ZHA couldn't do: {list}",
     z2mGone: "The old device is no longer in Zigbee2MQTT, so its bindings and calibration can't be read.",
     z2mNoData: "Zigbee2MQTT's device list couldn't be read, so bindings and calibration are not moved.",
     z2mSkipped: "{n} bindings don't fit the new device and are left out.",
@@ -243,6 +245,8 @@ const TEXT = {
     groupTag: "Group",
     renameStart: "Rename a device or group",
     swapStart: "Swap two devices",
+    pfStart: "Plan first", pfTitle: "Plan first: write your devices down", pfIntro: "Moving to another integration, where the old devices disappear before the new ones show up? Write them down first, while they are still here. Then reset and pair them in the new integration one by one, whenever it suits you – each one that shows up again gets its old name, area, entity IDs and history back with one tap.", pfFrom: "Devices from", pfSave: "Write down {n} device(s)", pfSaved: "{n} device(s) written down.", pfNone: "Nothing written down yet.", pfReady: "Ready – found again as {name}", pfWaiting: "Waiting – pair it in the new integration", pfStill: "Still here – it can be replaced the usual way", pfMoved: "Moved", pfMove: "Move now", pfUndo: "Undo", pfRemove: "Remove from the plan", pfDone: "{name}: {n} entities got their old IDs back.", pfHome: "Your plan: {r} ready to move, {w} waiting", pfList: "Written down",
+    phoneStart: "A new phone", dryPlain: "{m} entities keep their IDs, {u} automations, scripts and dashboards are updated, {b} buttons are translated.", dryPlainOk: "Nothing to do by hand.", dryPlainCheck: "{c} to check by hand – see below.", checkTitle: "Check that it works", checkPress: "Press a button on the new device (or wake it), so it reports in.", checkWorks: "See that {name} shows a value or reacts.", checkEnergy: "The Energy dashboard is right after the next whole hour.", checkPhone: "Send a test message to the new phone.", checkUndo: "Undo puts names, IDs and references back. A removed old device has to be paired again first.",
     copyStart: "Copy a device's setup",
     swapPickA: "Pick the first device",
     swapPickB: "Swap with …",
@@ -363,6 +367,7 @@ const TEXT = {
     statsSearch: "Find en entitet…",
     statsHasStats: "har statistik",
     statsYesMerge: "Ja, flet dem",
+    statsCut: "Begge målere har talt nogle af de samme timer. Vælg den time, hvor {name} tager over: hver time før kommer fra den gamle måler, hver time fra den og frem fra den nye, og totalen fortsætter uden spring. Den gamle statistik slettes bagefter – det kan ikke fortrydes, så tag en backup først.", statsCutGo: "Saml ved denne time", statsCutDone: "Samlet: den gamle måler til {t}, {name} derefter.",
     statsNothing: "Intet at flytte: {name} har allerede data for alle timerne. Den efterladte statistik kan slettes.",
     statsOverlap: "De to har talt de samme timer, så de kan ikke samles uden at miste noget. Intet er ændret.",
     statsNotAlike: "De to måler ikke det samme (enhed eller type). Intet er ændret.",
@@ -513,6 +518,7 @@ const TEXT = {
     settingsDone: "Indstillinger kopieret til den nye enhed: {n}",
     settingsFailed: "Indstillinger ikke kopieret: {list}",
     z2mTitle: "Zigbee2MQTT: bindinger og kalibrering",
+    zhaTitle: "ZHA: grupper og bindinger", zhaGroups: "Kommer med i grupperne: {list}", zhaOut: "Bindes igen til: {list}", zhaInto: "Bindes igen fra: {list}", zhaUnread: "Den gamle enhed svarede ikke (sover eller er væk), så dens egne bindinger kunne ikke læses. Var det en fjernbetjening bundet til en lampe, så bind den igen i ZHA: tryk på en knap på fjernbetjeningen og brug Bind.", zhaGroupBinds: "Den var bundet til {n} ZHA-gruppe(r) – bind den nye til gruppen i ZHA.", zhaDone: "ZHA: {g} gruppe(r) og {b} binding(er) lavet igen.", zhaFailed: "ZHA kunne ikke: {list}",
     z2mGone: "Den gamle enhed er ikke længere i Zigbee2MQTT, så dens bindinger og kalibrering kan ikke læses.",
     z2mNoData: "Zigbee2MQTT's enhedsliste kunne ikke læses, så bindinger og kalibrering flyttes ikke.",
     z2mSkipped: "{n} bindinger passer ikke til den nye enhed og springes over.",
@@ -582,6 +588,8 @@ const TEXT = {
     groupTag: "Gruppe",
     renameStart: "Omdøb en enhed eller gruppe",
     swapStart: "Byt to enheder",
+    pfStart: "Plan først", pfTitle: "Plan først: skriv dine enheder ned", pfIntro: "Skifter du til en anden integration, hvor de gamle enheder forsvinder, før de nye dukker op? Skriv dem ned først, mens de er her. Nulstil og par dem så i den nye integration én ad gangen, når det passer dig – hver enhed, der dukker op igen, får sit gamle navn, område, entity-id'er og historik tilbage med ét tryk.", pfFrom: "Enheder fra", pfSave: "Skriv {n} enhed(er) ned", pfSaved: "{n} enhed(er) skrevet ned.", pfNone: "Intet skrevet ned endnu.", pfReady: "Klar – fundet igen som {name}", pfWaiting: "Venter – par den i den nye integration", pfStill: "Er her stadig – den kan udskiftes på den almindelige måde", pfMoved: "Flyttet", pfMove: "Flyt nu", pfUndo: "Fortryd", pfRemove: "Fjern fra planen", pfDone: "{name}: {n} entiteter fik deres gamle id'er tilbage.", pfHome: "Din plan: {r} klar til at flytte, {w} venter", pfList: "Skrevet ned",
+    phoneStart: "Ny telefon", dryPlain: "{m} entiteter beholder deres id, {u} automatiseringer, scripts og dashboards rettes, {b} knapper oversættes.", dryPlainOk: "Intet at gøre i hånden.", dryPlainCheck: "{c} skal tjekkes i hånden – se nedenfor.", checkTitle: "Tjek at det virker", checkPress: "Tryk på en knap på den nye enhed (eller væk den), så den melder sig.", checkWorks: "Se at {name} viser en værdi eller reagerer.", checkEnergy: "Energi-oversigten passer efter næste hele time.", checkPhone: "Send en testbesked til den nye telefon.", checkUndo: "Fortryd sætter navne, id'er og referencer tilbage. En fjernet gammel enhed skal parres igen først.",
     copyStart: "Kopiér en enheds opsætning",
     swapPickA: "Vælg den første enhed",
     swapPickB: "Byt med …",
@@ -702,6 +710,7 @@ const TEXT = {
     statsSearch: "Entität suchen…",
     statsHasStats: "hat Statistik",
     statsYesMerge: "Ja, zusammenführen",
+    statsCut: "Beide Zähler haben einige gleiche Stunden gezählt. Wähle die Stunde, ab der {name} übernimmt: jede Stunde davor kommt vom alten Zähler, jede ab dann vom neuen, und die Summe läuft ohne Sprung weiter. Die alte Statistik wird danach gelöscht – das lässt sich nicht rückgängig machen, also vorher ein Backup machen.", statsCutGo: "Ab dieser Stunde zusammenführen", statsCutDone: "Zusammengeführt: der alte Zähler bis {t}, danach {name}.",
     statsNothing: "Nichts zu verschieben: {name} hat bereits Daten für alle Stunden. Die zurückgelassene Statistik kann gelöscht werden.",
     statsOverlap: "Beide haben dieselben Stunden gezählt und lassen sich nicht ohne Verlust zusammenführen. Nichts wurde geändert.",
     statsNotAlike: "Die beiden messen nicht dasselbe (Einheit oder Art). Nichts wurde geändert.",
@@ -852,6 +861,7 @@ const TEXT = {
     settingsDone: "Einstellungen auf das neue Gerät kopiert: {n}",
     settingsFailed: "Einstellungen nicht kopiert: {list}",
     z2mTitle: "Zigbee2MQTT: Bindungen und Kalibrierung",
+    zhaTitle: "ZHA: Gruppen und Bindungen", zhaGroups: "Kommt in die Gruppen: {list}", zhaOut: "Wieder gebunden an: {list}", zhaInto: "Wieder gebunden von: {list}", zhaUnread: "Das alte Gerät hat nicht geantwortet (schläft oder ist weg), daher konnten seine eigenen Bindungen nicht gelesen werden. War es eine Fernbedienung, die an eine Lampe gebunden war, binde sie in ZHA neu: drücke eine Taste auf der Fernbedienung und nutze Binden.", zhaGroupBinds: "Es war an {n} ZHA-Gruppe(n) gebunden – binde das neue in ZHA an die Gruppe.", zhaDone: "ZHA: {g} Gruppe(n) und {b} Bindung(en) neu erstellt.", zhaFailed: "ZHA konnte nicht: {list}",
     z2mGone: "Das alte Gerät ist nicht mehr in Zigbee2MQTT, daher können seine Bindungen und Kalibrierung nicht gelesen werden.",
     z2mNoData: "Die Geräteliste von Zigbee2MQTT konnte nicht gelesen werden, daher werden Bindungen und Kalibrierung nicht übertragen.",
     z2mSkipped: "{n} Bindungen passen nicht zum neuen Gerät und werden ausgelassen.",
@@ -921,6 +931,8 @@ const TEXT = {
     groupTag: "Gruppe",
     renameStart: "Gerät oder Gruppe umbenennen",
     swapStart: "Zwei Geräte tauschen",
+    pfStart: "Erst planen", pfTitle: "Erst planen: Geräte aufschreiben", pfIntro: "Wechselst du zu einer anderen Integration, bei der die alten Geräte verschwinden, bevor die neuen auftauchen? Schreib sie zuerst auf, solange sie noch da sind. Dann setze sie zurück und kopple sie nacheinander in der neuen Integration, wann es dir passt – jedes Gerät, das wieder auftaucht, bekommt mit einem Tipp seinen alten Namen, Bereich, seine Entitäts-IDs und Historie zurück.", pfFrom: "Geräte aus", pfSave: "{n} Gerät(e) aufschreiben", pfSaved: "{n} Gerät(e) aufgeschrieben.", pfNone: "Noch nichts aufgeschrieben.", pfReady: "Bereit – wiedergefunden als {name}", pfWaiting: "Wartet – kopple es in der neuen Integration", pfStill: "Noch da – es kann normal ersetzt werden", pfMoved: "Umgezogen", pfMove: "Jetzt umziehen", pfUndo: "Rückgängig", pfRemove: "Aus dem Plan entfernen", pfDone: "{name}: {n} Entitäten haben ihre alten IDs zurück.", pfHome: "Dein Plan: {r} bereit, {w} warten", pfList: "Aufgeschrieben",
+    phoneStart: "Neues Handy", dryPlain: "{m} Entitäten behalten ihre IDs, {u} Automationen, Skripte und Dashboards werden angepasst, {b} Tasten werden übersetzt.", dryPlainOk: "Nichts von Hand zu tun.", dryPlainCheck: "{c} von Hand zu prüfen – siehe unten.", checkTitle: "Prüfen, ob es funktioniert", checkPress: "Drücke eine Taste am neuen Gerät (oder wecke es), damit es sich meldet.", checkWorks: "Sieh nach, ob {name} einen Wert zeigt oder reagiert.", checkEnergy: "Das Energie-Dashboard stimmt nach der nächsten vollen Stunde.", checkPhone: "Sende eine Testnachricht an das neue Handy.", checkUndo: "Rückgängig setzt Namen, IDs und Verweise zurück. Ein entferntes altes Gerät muss erst neu gekoppelt werden.",
     copyStart: "Einrichtung eines Geräts kopieren",
     swapPickA: "Erstes Gerät wählen",
     swapPickB: "Tauschen mit …",
@@ -1041,6 +1053,7 @@ const TEXT = {
     statsSearch: "Sök en entitet…",
     statsHasStats: "har statistik",
     statsYesMerge: "Ja, slå ihop",
+    statsCut: "Båda mätarna har räknat några av samma timmar. Välj timmen då {name} tar över: varje timme före kommer från den gamla mätaren, varje timme från den och framåt från den nya, och summan fortsätter utan hopp. Den gamla statistiken tas bort efteråt – det går inte att ångra, så ta en säkerhetskopia först.", statsCutGo: "Slå ihop vid denna timme", statsCutDone: "Ihopslaget: den gamla mätaren till {t}, {name} därefter.",
     statsNothing: "Inget att flytta: {name} har redan data för alla timmar. Den kvarlämnade statistiken kan tas bort.",
     statsOverlap: "Båda har räknat samma timmar, så de kan inte slås ihop utan att något går förlorat. Inget har ändrats.",
     statsNotAlike: "De två mäter inte samma sak (enhet eller typ). Inget har ändrats.",
@@ -1191,6 +1204,7 @@ const TEXT = {
     settingsDone: "Inställningar kopierade till den nya enheten: {n}",
     settingsFailed: "Inställningar inte kopierade: {list}",
     z2mTitle: "Zigbee2MQTT: bindningar och kalibrering",
+    zhaTitle: "ZHA: grupper och bindningar", zhaGroups: "Går med i grupperna: {list}", zhaOut: "Binds igen till: {list}", zhaInto: "Binds igen från: {list}", zhaUnread: "Den gamla enheten svarade inte (sover eller är borta), så dess egna bindningar kunde inte läsas. Var det en fjärrkontroll bunden till en lampa, bind den igen i ZHA: tryck på en knapp på fjärrkontrollen och använd Bind.", zhaGroupBinds: "Den var bunden till {n} ZHA-grupp(er) – bind den nya till gruppen i ZHA.", zhaDone: "ZHA: {g} grupp(er) och {b} bindning(ar) gjorda igen.", zhaFailed: "ZHA kunde inte: {list}",
     z2mGone: "Den gamla enheten finns inte längre i Zigbee2MQTT, så dess bindningar och kalibrering kan inte läsas.",
     z2mNoData: "Zigbee2MQTT:s enhetslista kunde inte läsas, så bindningar och kalibrering flyttas inte.",
     z2mSkipped: "{n} bindningar passar inte den nya enheten och hoppas över.",
@@ -1260,6 +1274,8 @@ const TEXT = {
     groupTag: "Grupp",
     renameStart: "Byt namn på en enhet eller grupp",
     swapStart: "Byt plats på två enheter",
+    pfStart: "Planera först", pfTitle: "Planera först: skriv ner dina enheter", pfIntro: "Byter du till en annan integration där de gamla enheterna försvinner innan de nya dyker upp? Skriv ner dem först, medan de finns kvar. Återställ och para dem sedan i den nya integrationen en i taget, när det passar dig – varje enhet som dyker upp igen får tillbaka sitt gamla namn, område, entitets-id:n och historik med ett tryck.", pfFrom: "Enheter från", pfSave: "Skriv ner {n} enhet(er)", pfSaved: "{n} enhet(er) nerskrivna.", pfNone: "Inget nerskrivet än.", pfReady: "Klar – hittad igen som {name}", pfWaiting: "Väntar – para den i den nya integrationen", pfStill: "Finns kvar – den kan bytas ut på vanligt sätt", pfMoved: "Flyttad", pfMove: "Flytta nu", pfUndo: "Ångra", pfRemove: "Ta bort från planen", pfDone: "{name}: {n} entiteter fick tillbaka sina gamla id:n.", pfHome: "Din plan: {r} klara att flytta, {w} väntar", pfList: "Nerskrivna",
+    phoneStart: "Ny telefon", dryPlain: "{m} entiteter behåller sina id:n, {u} automationer, skript och instrumentpaneler uppdateras, {b} knappar översätts.", dryPlainOk: "Inget att göra för hand.", dryPlainCheck: "{c} att kontrollera för hand – se nedan.", checkTitle: "Kontrollera att det fungerar", checkPress: "Tryck på en knapp på den nya enheten (eller väck den) så att den hör av sig.", checkWorks: "Se att {name} visar ett värde eller reagerar.", checkEnergy: "Energipanelen stämmer efter nästa hela timme.", checkPhone: "Skicka ett testmeddelande till den nya telefonen.", checkUndo: "Ångra sätter tillbaka namn, id:n och referenser. En borttagen gammal enhet måste paras igen först.",
     copyStart: "Kopiera en enhets inställningar",
     swapPickA: "Välj den första enheten",
     swapPickB: "Byt med …",
@@ -1380,6 +1396,7 @@ const TEXT = {
     statsSearch: "Entiteit zoeken…",
     statsHasStats: "heeft statistieken",
     statsYesMerge: "Ja, samenvoegen",
+    statsCut: "Beide meters hebben enkele dezelfde uren geteld. Kies het uur waarop {name} overneemt: elk uur ervoor komt van de oude meter, elk uur vanaf dan van de nieuwe, en het totaal loopt door zonder sprong. De oude statistieken worden daarna verwijderd – dit kan niet ongedaan worden gemaakt, maak dus eerst een back-up.", statsCutGo: "Samenvoegen op dit uur", statsCutDone: "Samengevoegd: de oude meter tot {t}, daarna {name}.",
     statsNothing: "Niets te verplaatsen: {name} heeft al gegevens voor alle uren. De achtergebleven statistieken kunnen worden verwijderd.",
     statsOverlap: "Beide hebben dezelfde uren geteld en kunnen niet worden samengevoegd zonder verlies. Er is niets gewijzigd.",
     statsNotAlike: "De twee meten niet hetzelfde (eenheid of soort). Er is niets gewijzigd.",
@@ -1530,6 +1547,7 @@ const TEXT = {
     settingsDone: "Instellingen naar het nieuwe apparaat gekopieerd: {n}",
     settingsFailed: "Instellingen niet gekopieerd: {list}",
     z2mTitle: "Zigbee2MQTT: bindingen en kalibratie",
+    zhaTitle: "ZHA: groepen en bindingen", zhaGroups: "Komt in de groepen: {list}", zhaOut: "Opnieuw gebonden aan: {list}", zhaInto: "Opnieuw gebonden vanaf: {list}", zhaUnread: "Het oude apparaat antwoordde niet (slaapt of is weg), dus de eigen bindingen konden niet worden gelezen. Was het een afstandsbediening gebonden aan een lamp, bind die dan opnieuw in ZHA: druk op een knop op de afstandsbediening en gebruik Binden.", zhaGroupBinds: "Het was gebonden aan {n} ZHA-groep(en) – bind het nieuwe aan de groep in ZHA.", zhaDone: "ZHA: {g} groep(en) en {b} binding(en) opnieuw gemaakt.", zhaFailed: "ZHA kon niet: {list}",
     z2mGone: "Het oude apparaat staat niet meer in Zigbee2MQTT, dus de bindingen en kalibratie kunnen niet worden gelezen.",
     z2mNoData: "De apparaatlijst van Zigbee2MQTT kon niet worden gelezen, dus bindingen en kalibratie gaan niet mee.",
     z2mSkipped: "{n} bindingen passen niet bij het nieuwe apparaat en worden overgeslagen.",
@@ -1599,6 +1617,8 @@ const TEXT = {
     groupTag: "Groep",
     renameStart: "Een apparaat of groep hernoemen",
     swapStart: "Twee apparaten verwisselen",
+    pfStart: "Eerst plannen", pfTitle: "Eerst plannen: schrijf je apparaten op", pfIntro: "Stap je over naar een andere integratie waarbij de oude apparaten verdwijnen voordat de nieuwe verschijnen? Schrijf ze eerst op, zolang ze er nog zijn. Reset en koppel ze daarna één voor één in de nieuwe integratie, wanneer het jou uitkomt – elk apparaat dat weer verschijnt, krijgt met één tik zijn oude naam, ruimte, entiteit-ID's en geschiedenis terug.", pfFrom: "Apparaten uit", pfSave: "{n} apparaat/apparaten opschrijven", pfSaved: "{n} apparaat/apparaten opgeschreven.", pfNone: "Nog niets opgeschreven.", pfReady: "Klaar – teruggevonden als {name}", pfWaiting: "Wacht – koppel het in de nieuwe integratie", pfStill: "Nog aanwezig – het kan op de gewone manier worden vervangen", pfMoved: "Verhuisd", pfMove: "Nu verhuizen", pfUndo: "Ongedaan maken", pfRemove: "Uit het plan halen", pfDone: "{name}: {n} entiteiten kregen hun oude ID's terug.", pfHome: "Je plan: {r} klaar om te verhuizen, {w} wachten", pfList: "Opgeschreven",
+    phoneStart: "Nieuwe telefoon", dryPlain: "{m} entiteiten houden hun ID, {u} automatiseringen, scripts en dashboards worden bijgewerkt, {b} knoppen worden vertaald.", dryPlainOk: "Niets met de hand te doen.", dryPlainCheck: "{c} met de hand te controleren – zie hieronder.", checkTitle: "Controleer of het werkt", checkPress: "Druk op een knop van het nieuwe apparaat (of maak het wakker) zodat het zich meldt.", checkWorks: "Kijk of {name} een waarde toont of reageert.", checkEnergy: "Het energiedashboard klopt na het volgende hele uur.", checkPhone: "Stuur een testbericht naar de nieuwe telefoon.", checkUndo: "Ongedaan maken zet namen, ID's en verwijzingen terug. Een verwijderd oud apparaat moet eerst opnieuw worden gekoppeld.",
     copyStart: "Instellingen van een apparaat kopiëren",
     swapPickA: "Kies het eerste apparaat",
     swapPickB: "Verwisselen met …",
@@ -1824,6 +1844,13 @@ class ReplaceDevicePanel extends HTMLElement {
         ${z.skipped ? `<p class="muted small">${this.t("z2mSkipped", { n: z.skipped })}</p>` : ""}
         ${(z.binds || []).length ? `<p class="hint left-hint"><ha-icon icon="mdi:battery-outline"></ha-icon><span>${this.t("z2mWake")}</span></p>` : ""}`);
     }
+    const zh = d.zha;
+    if (zh && ((zh.groups || []).length || (zh.out || []).length || (zh.into || []).length || zh.unread || zh.group_binds)) {
+      const line = (icon, key, list) => list.length ? `<div class="drow"><ha-icon icon="${icon}"></ha-icon><div class="grow"><div class="dname">${esc(this.t(key, { list: list.join(", ") }))}</div></div></div>` : "";
+      out.push(`<h3 class="dsec"><ha-icon icon="mdi:zigbee"></ha-icon>${this.t("zhaTitle")}</h3><div class="drows">${line("mdi:group", "zhaGroups", zh.groups || [])}${line("mdi:link-variant", "zhaOut", zh.out || [])}${line("mdi:link-variant", "zhaInto", zh.into || [])}</div>
+        ${zh.unread ? `<p class="hint left-hint"><ha-icon icon="mdi:battery-outline"></ha-icon><span>${esc(this.t("zhaUnread"))}</span></p>` : ""}
+        ${zh.group_binds ? `<p class="muted small">${esc(this.t("zhaGroupBinds", { n: zh.group_binds }))}</p>` : ""}`);
+    }
     return out.join("");
   }
 
@@ -1836,6 +1863,9 @@ class ReplaceDevicePanel extends HTMLElement {
     return `${settings ? `<p class="ok-text">${this.t("settingsDone", { n: settings })}</p>` : ""}
       ${r.settings?.failed?.length ? `<p class="warn-text">${esc(this.t("settingsFailed", { list: r.settings.failed.join(", ") }))}</p>` : ""}
       ${binds || calib ? `<p class="ok-text">${this.t("z2mDone", { b: binds, c: calib })}</p>${binds ? `<p class="hint left-hint"><ha-icon icon="mdi:battery-outline"></ha-icon><span>${this.t("z2mWake")}</span></p>` : ""}` : ""}
+      ${r.zha && ((r.zha.groups || []).length || (r.zha.out || []).length || (r.zha.into || []).length) ? `<p class="ok-text">${this.t("zhaDone", { g: (r.zha.groups || []).length, b: (r.zha.out || []).length + (r.zha.into || []).length })}</p>` : ""}
+      ${r.zha?.failed?.length ? `<p class="warn-text">${esc(this.t("zhaFailed", { list: r.zha.failed.join(", ") }))}</p>` : ""}
+      ${r.zha?.unread ? `<p class="hint left-hint"><ha-icon icon="mdi:battery-outline"></ha-icon><span>${esc(this.t("zhaUnread"))}</span></p>` : ""}
       ${own?.files?.length ? `<p class="ok-text">${esc(this.t("yamlDone", { list: own.files.join(", ") }))}</p>` : ""}
       ${own?.restart ? `<p class="hint left-hint"><ha-icon icon="mdi:restart"></ha-icon><span>${this.t("yamlRestart")}</span></p>` : ""}
       ${own?.esphome?.length ? `<p class="hint left-hint"><ha-icon icon="mdi:chip"></ha-icon><span>${this.t("yamlEsphome")}</span></p>` : ""}
@@ -1902,8 +1932,9 @@ class ReplaceDevicePanel extends HTMLElement {
 
   async load() {
     try {
-      const [devices, history] = await Promise.all([this.ws("devices"), this.ws("history")]);
+      const [devices, history, pf] = await Promise.all([this.ws("devices"), this.ws("history"), this.ws("plan_first_list").catch(() => ({ items: [] }))]);
       this.devices = devices.devices;
+      this.pfItems = pf.items || [];
       this.historyItems = history.history;
       this.reloadFailed = history.reload_failed || {};
       this.error = "";
@@ -1996,6 +2027,41 @@ class ReplaceDevicePanel extends HTMLElement {
 
   // ---------- views ----------
 
+  // Plan first (plan_first.py): one row per written-down device, with what can be done with it now.
+  pfRow(x) {
+    const label = { ready: this.t("pfReady", { name: x.new_name || "" }), waiting: this.t("pfWaiting"), still_here: this.t("pfStill"), moved: this.t("pfMoved") }[x.status];
+    const dot = { ready: "green", waiting: "grey", still_here: "grey", moved: "green" }[x.status];
+    return `<div class="drow"><div class="dot ${dot}"></div><div class="grow"><div class="dname">${esc(x.name)}</div><div class="muted small">${esc(label)}${x.model ? " · " + esc(x.model) : ""}</div></div>
+      ${x.status === "ready" ? `<button class="primary small-btn" data-act="pfMove" data-id="${esc(x.id)}" data-new="${esc(x.new_id)}">${this.t("pfMove")}</button>` : ""}
+      ${x.status === "moved" ? `<button class="ghost small-btn" data-act="pfUndo" data-id="${esc(x.id)}">${this.t("pfUndo")}</button>` : ""}
+      ${x.status === "moved" ? "" : `<button class="link" data-act="pfRemove" data-id="${esc(x.id)}" title="${esc(this.t("pfRemove"))}"><ha-icon icon="mdi:close"></ha-icon></button>`}</div>`;
+  }
+
+  pfHomeCard() {
+    const items = (this.pfItems || []).filter((x) => x.status === "ready" || x.status === "waiting");
+    if (!items.length) return "";
+    const r = items.filter((x) => x.status === "ready");
+    return `<div class="card"><h3><ha-icon icon="mdi:clipboard-list-outline"></ha-icon> ${esc(this.t("pfHome", { r: r.length, w: items.length - r.length }))}</h3>
+      ${r.length ? `<div class="drows">${r.map((x) => this.pfRow(x)).join("")}</div>` : ""}
+      <p class="center-link"><button class="link" data-act="pfOpen">${this.t("pfList")}</button></p></div>`;
+  }
+
+  planFirstView() {
+    const items = this.pfItems || [];
+    const taken = new Set(items.map((x) => x.id));
+    const counts = new Map();
+    for (const d of this.devices.filter((x) => x.integration)) counts.set(d.integration, [d.integration_title, (counts.get(d.integration)?.[1] || 0) + 1]);
+    const src = this.pfSrc || [...counts.keys()][0] || "";
+    const list = this.devices.filter((d) => d.integration === src && !taken.has(d.id));
+    return `<div class="card hero"><ha-icon icon="mdi:clipboard-list-outline"></ha-icon><div class="grow"><h2>${this.t("pfTitle")}</h2><p class="muted">${this.t("pfIntro")}</p></div></div>
+      ${this.pfNote ? `<p class="ok-text">${esc(this.pfNote)}</p>` : ""}
+      <div class="card"><h3>${this.t("pfList")}</h3>${items.length ? `<div class="drows">${items.map((x) => this.pfRow(x)).join("")}</div>` : `<p class="muted">${this.t("pfNone")}</p>`}</div>
+      <div class="card"><label class="muted small">${this.t("pfFrom")} <select data-pfsrc>${[...counts.entries()].map(([k, [v, n]]) => `<option value="${esc(k)}" ${k === src ? "selected" : ""}>${esc(v || k)} (${n})</option>`).join("")}</select></label>
+        <div class="drows">${list.map((d) => `<label class="drow"><input type="checkbox" data-pfpick value="${esc(d.id)}" checked><div class="grow"><div class="dname">${esc(d.name)}</div><div class="muted small">${esc([d.area, d.model].filter(Boolean).join(" · "))}</div></div></label>`).join("")}</div>
+        ${list.length ? `<div class="actions"><button class="primary" data-act="pfSave">${this.t("pfSave", { n: list.length })}</button></div>` : ""}</div>
+      <div class="actions"><button class="ghost" data-act="home">${this.t("back")}</button></div>`;
+  }
+
   homeView() {
     const leftovers = this.devices.filter((d) => d.moved_to);
     const quiet = this.devices.filter((d) => d.dead && !d.moved_to).sort((a, b) => (b.twins?.length || 0) - (a.twins?.length || 0));
@@ -2043,13 +2109,15 @@ class ReplaceDevicePanel extends HTMLElement {
       else rows.push({ batch: h.batch, items: [h] });
     }
     const history = rows.map((g) => (g.items.length > 1 ? this.batchRow(g) : this.historyRow(g.items[0]))).join("");
-    return `
+    return `${this.pfHomeCard()}
       <div class="hero card">
         <div class="hero-icon"><ha-icon icon="mdi:swap-horizontal-circle"></ha-icon></div>
         <div class="grow"><h2>${this.t("heroTitle")}</h2><p class="muted">${this.t("heroText")}</p>
         <div class="btns"><button class="primary" data-act="pick">${this.t("start")}</button>
         <button class="ghost" data-act="migrate"><ha-icon icon="mdi:transfer"></ha-icon>${this.t("migrateStart")}</button>
+        <button class="ghost" data-act="pfOpen"><ha-icon icon="mdi:clipboard-list-outline"></ha-icon>${this.t("pfStart")}</button>
         <button class="ghost" data-act="renameStart"><ha-icon icon="mdi:rename"></ha-icon>${this.t("renameStart")}</button>
+        ${this.devices.some((d) => d.integration === "mobile_app") ? `<button class="ghost" data-act="phoneStart"><ha-icon icon="mdi:cellphone-arrow-down"></ha-icon>${this.t("phoneStart")}</button>` : ""}
         <button class="ghost" data-act="swapStart"><ha-icon icon="mdi:swap-horizontal-bold"></ha-icon>${this.t("swapStart")}</button>
         <button class="ghost" data-act="copyStart"><ha-icon icon="mdi:content-copy"></ha-icon>${this.t("copyStart")}</button>
         ${this.historyItems.length ? `<button class="ghost" data-act="showHistory"><ha-icon icon="mdi:history"></ha-icon>${this.t("historyBtn")}</button>` : ""}</div></div>
@@ -2183,6 +2251,12 @@ class ReplaceDevicePanel extends HTMLElement {
         ${this.statsNothing === o.statistic_id ? `<div class="ref-match grey"><ha-icon icon="mdi:information-outline"></ha-icon><div class="grow small">${esc(this.t("statsNothing", { name }))}</div></div>
           <div class="btns ref-btns"><button class="ghost" data-act="statsDelete" data-id="${esc(o.statistic_id)}"><ha-icon icon="mdi:delete-outline"></ha-icon>${this.t("statsDelete")}</button>
           <button class="link" data-act="statsCancel">${this.t("cancel")}</button></div>`
+        : this.statsCut?.id === o.statistic_id ? (() => { const c = this.statsCut, loc = (t) => { const d = new Date(t * 1000); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); };
+          const tn = this._hass?.states?.[c.target]?.attributes?.friendly_name || c.target;
+          return `<div class="ref-match grey"><ha-icon icon="mdi:swap-horizontal"></ha-icon><div class="grow small">${esc(this.t("statsCut", { name: tn }))}</div></div>
+          <input type="datetime-local" step="3600" class="stats-cut" data-statscut min="${loc(c.from)}" max="${loc(c.to)}" value="${loc(c.suggest)}">
+          <div class="btns ref-btns"><button class="primary" data-act="statsCutGo" data-id="${esc(o.statistic_id)}"><ha-icon icon="mdi:check"></ha-icon>${this.t("statsCutGo")}</button>
+          <button class="link" data-act="statsCancel">${this.t("cancel")}</button></div>`; })()
         : this.statsAsk === o.statistic_id ? `<div class="btns ref-btns"><button class="primary" data-act="statsMove" data-id="${esc(o.statistic_id)}"><ha-icon icon="mdi:check"></ha-icon>${this.t("statsYesMerge")}</button>
           <button class="link" data-act="statsCancel">${this.t("cancel")}</button></div>`
         : `<div class="btns ref-btns">${chosen ? `<button class="primary" data-act="statsMove" data-id="${esc(o.statistic_id)}"><ha-icon icon="mdi:chart-timeline-variant-shimmer"></ha-icon>${this.t("statsMove")}</button>` : ""}
@@ -2811,6 +2885,7 @@ class ReplaceDevicePanel extends HTMLElement {
           ${tile(auto.length, this.t("sumButtons"))}
           ${tile(toCheck || "✓", toCheck ? this.t("sumCheck") : this.t("dryAllGood"), toCheck ? "amber" : "green")}
         </div>
+        <p class="muted small">${esc(this.t("dryPlain", { m: d.entities.length, u: updated.length, b: auto.length }))} <b>${esc(toCheck ? this.t("dryPlainCheck", { c: toCheck }) : this.t("dryPlainOk"))}</b></p>
         ${section(this.t("dryCheck"), "mdi:alert", checks, "warn-text")}
         ${this.handBlock(handFiles)}
         ${this.ownYamlBlock(d.own_yaml)}
@@ -3101,8 +3176,22 @@ class ReplaceDevicePanel extends HTMLElement {
         ${r.dashboards?.length ? `<p class="ok-text">${esc(this.t("dashboardsUpdated", { list: r.dashboards.join(", ") }))}</p>` : ""}
         ${(r.triggers?.unresolved || r.unresolved || []).length ? `<div class="card warn left"><b>${this.t("triggersOpen")}</b><ul>${(r.triggers?.unresolved || r.unresolved).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
 
+        ${this.checklist(r)}
         <div class="actions"><button class="ghost" data-act="edit" data-id="${r.id}">${this.t("edit")}</button><button class="primary" data-act="home">${this.t("home")}</button></div>
       </div>`;
+  }
+
+  // After the replacement: the few things to look at, in order - and what undo can and can't put back.
+  checklist(r) {
+    const linked = (r.z2m?.binds || []).length || (r.zha?.out || []).length || (r.zha?.into || []).length;
+    const items = [
+      r.triggers?.translated?.length || r.translated || linked ? this.t("checkPress") : "",
+      this.t("checkWorks", { name: r.name }),
+      (r.energy || []).length ? this.t("checkEnergy") : "",
+      Object.keys(r.notify || {}).length ? this.t("checkPhone") : "",
+    ].filter(Boolean);
+    return `<div class="card left"><b>${esc(this.t("checkTitle"))}</b><ol class="small">${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>
+      <p class="muted small">${esc(this.t("checkUndo"))}</p></div>`;
   }
 
   render() {
@@ -3111,7 +3200,7 @@ class ReplaceDevicePanel extends HTMLElement {
       home: () => this.homeView(), pick: () => this.pickView(), match: () => this.matchView(), working: () => this.workingView(),
       done: () => this.doneView(), migrate: () => this.migrateView(), migrated: () => this.migrateDoneView(), pair: () => this.pairView(),
       edit: () => this.editView(), dry: () => this.dryView(), rename: () => this.renameView(),
-      refs: () => this.refsView(), support: () => `<div id="support-slot"></div>`,
+      refs: () => this.refsView(), support: () => `<div id="support-slot"></div>`, planfirst: () => this.planFirstView(),
     }[this.view]();
     this.shadowRoot.innerHTML = `<style>${STYLE}</style>
       <div class="toolbar">${customElements.get("ha-menu-button") ? "<ha-menu-button></ha-menu-button>" : ""}${this.view !== "home" && this.view !== "working" ? `<button class="tb-back" data-act="topBack" title="${this.t("back")}" aria-label="${this.t("back")}"><ha-icon icon="mdi:arrow-left"></ha-icon></button>` : ""}<div class="tb-title">${this.t("title")}</div>${this.view !== "support" ? `<button class="tb-help" data-act="help">🛟 ${supportText(this._hass, "help")}</button>` : ""}</div>
@@ -3152,6 +3241,7 @@ class ReplaceDevicePanel extends HTMLElement {
         delete this.refOpen[el.dataset.ref];
         this.render();
       }));
+    this.shadowRoot.querySelectorAll("select[data-pfsrc]").forEach((el) => el.addEventListener("change", () => { this.pfSrc = el.value; this.render(); }));
     this.shadowRoot.querySelectorAll("select[data-stats]").forEach((el) =>
       el.addEventListener("change", () => { (this.statsChoice ||= {})[el.dataset.stats] = el.value; this.render(); }));
     this.shadowRoot.querySelectorAll("input[data-stats-find]").forEach((el) =>
@@ -3312,13 +3402,30 @@ class ReplaceDevicePanel extends HTMLElement {
         return this.ws("orphan_stats").then((x) => (this.orphans = x.orphans));
       }).catch((e) => {
         if (e.code === "nothing_to_add") this.statsNothing = data.id;  // the new one already has every hour
-        else if (e.code === "overlap") this.error = this.t("statsOverlap");
+        else if (e.code === "overlap") return this.ws("stats_overlap", { old: data.id, new: target }).then((r) => { this.statsCut = { id: data.id, target, ...r }; })
+          .catch(() => { this.error = this.t("statsOverlap"); });
         else if (e.code === "not_alike") this.error = this.t("statsNotAlike");
         else this.error = this.t("error", { e: e.message || e.code || e });
       }).finally(() => { this.view = "refs"; this.render(); });
       return;
     }
-    if (data.act === "statsCancel") { this.statsAsk = null; this.statsNothing = null; return this.render(); }
+    if (data.act === "statsCancel") { this.statsAsk = null; this.statsNothing = null; this.statsCut = null; return this.render(); }
+    if (data.act === "statsCutGo" && this.statsCut) {
+      const c = this.statsCut, v = this.shadowRoot.querySelector("[data-statscut]")?.value;
+      const at = v ? Math.floor(new Date(v).getTime() / 1000) : c.suggest;
+      if (!(at >= c.from && at <= c.to)) return;
+      const name = this._hass?.states?.[c.target]?.attributes?.friendly_name || c.target;
+      this.statsCut = null;
+      this.view = "working";
+      this.render();
+      this.ws("migrate_stats", { old: c.id, new: c.target, cutover: at }).then(() => {
+        this.refNote = this.t("statsCutDone", { t: new Date(at * 1000).toLocaleString(), name });
+        delete this.statsChoice[c.id];
+        return this.ws("orphan_stats").then((x) => (this.orphans = x.orphans));
+      }).catch((e) => (this.error = this.t("error", { e: e.message || e.code || e })))
+        .finally(() => { this.view = "refs"; this.render(); });
+      return;
+    }
     if (data.act === "statsDelete") {
       this.view = "working";
       this.render();
@@ -3400,6 +3507,32 @@ class ReplaceDevicePanel extends HTMLElement {
       this.view = "home";
       this.oldId = this.newId = "";
       this.load();
+    } else if (data.act === "pfOpen") {
+      this.pfNote = "";
+      this.view = "planfirst";
+      this.render();
+    } else if (data.act === "pfSave") {
+      const ids = [...this.shadowRoot.querySelectorAll("input[data-pfpick]:checked")].map((x) => x.value);
+      if (!ids.length) return;
+      this.ws("plan_first_save", { devices: ids }).then((r) => { this.pfItems = r.items; this.pfNote = this.t("pfSaved", { n: r.saved }); })
+        .catch((e) => (this.error = this.t("error", { e: e.message || e.code || e }))).finally(() => this.render());
+    } else if (data.act === "pfMove") {
+      const name = (this.pfItems || []).find((x) => x.id === data.id)?.name || "";
+      this.ws("plan_first_apply", { id: data.id, new: data.new }).then((r) => { this.pfItems = r.items; this.pfNote = this.t("pfDone", { name, n: r.renamed }); return this.load(); })
+        .catch((e) => (this.error = this.t("error", { e: e.message || e.code || e }))).finally(() => this.render());
+    } else if (data.act === "pfUndo") {
+      this.ws("plan_first_undo", { id: data.id }).then((r) => { this.pfItems = r.items; return this.load(); })
+        .catch((e) => (this.error = this.t("error", { e: e.message || e.code || e }))).finally(() => this.render());
+    } else if (data.act === "pfRemove") {
+      this.ws("plan_first_remove", { id: data.id }).then((r) => { this.pfItems = r.items; })
+        .catch((e) => (this.error = this.t("error", { e: e.message || e.code || e }))).finally(() => this.render());
+    } else if (data.act === "phoneStart") {  // a new phone: the old one picked from the phones
+      this.pickMode = "";
+      this.oldId = this.newId = "";
+      this.query = "";
+      this.srcFilter = "mobile_app";
+      this.view = "pick";
+      this.render();
     } else if (data.act === "pick") {
       this.pickMode = "";
       this.oldId = data.old || "";

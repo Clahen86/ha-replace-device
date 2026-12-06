@@ -28,6 +28,8 @@ When a device breaks and you buy a new one, Home Assistant sees a stranger: new 
 | **Your own YAML files** | `configuration.yaml` and what it includes, `packages/`, YAML dashboards, AppDaemon's `apps.yaml` and ESPHome files are changed only with **Fix my own YAML files** ticked in **Test first** (on by default, after you've seen every line, before → after). Only whole IDs change, each file is backed up next to itself first (`.bak-replace-device-…`) and only written if it still loads the same. **Undo** puts them back. ESPHome files must be installed on the device again, and changes at `configuration.yaml` level may need a restart. `secrets.yaml`, Python and Node-RED are never changed – they are listed line by line. |
 | **The device's own settings** | Same model (or same integration and the same setting): values like motion sensitivity, LED brightness, power-on behaviour and occupancy timeout are set on the new device, from the old one's last known value. Reset, identify, firmware and calibration are never copied. **Test first** shows each value. **Undo** doesn't change the device back. |
 | **Zigbee2MQTT bindings and calibration** | From Zigbee2MQTT to Zigbee2MQTT: the old device's bindings (a remote bound directly to a bulb, or a remote bound to the old bulb) are made again on the new one, and calibration (`temperature_calibration` …) is copied. Battery devices take it when they wake up – press a button. **Undo** unbinds and puts the calibration back. |
+| **ZHA groups and bindings** | From ZHA to ZHA: the new device joins the groups the old one was in, and its direct bindings (a remote bound to a lamp, a lamp bound from a plug) are made again. A sleeping remote that can't be read is said, so it can be bound again with one button press. **Undo** takes them off again. |
+| **Energy, two meters at once** | When both meters counted some of the same hours, pick the hour the new one takes over: the hours before come from the old meter, the rest from the new, and the total goes on without a jump. A Wh meter joins a kWh one. |
 | **Entity IDs of new entities** | Entities only the new device has (e.g. Zigbee2MQTT's extra sensors) get IDs after the device's name, like `sensor.kitchen_sensor_linkquality` instead of `sensor.0x00158d…_linkquality`. For replacements made before, use **Edit → Tidy up entity IDs**. |
 | **Button triggers** | Triggers with other names in the new integration are translated (ZHA `remote_button_short_press` → Zigbee2MQTT `action: single`), and so are `zha_event` triggers and Zigbee2MQTT MQTT topics – also in `wait_for_trigger` and in `scripts.yaml`. In `packages/` and YAML dashboards, which are your own files, it lists what to change by hand. |
 | **Blueprints** | Inputs meant for the old integration are moved to the right ones – e.g. a "ZHA / Zigbee2MQTT" remote blueprint gets the Zigbee2MQTT name and base topic instead of the ZHA device. |
@@ -49,6 +51,10 @@ The preview lists what it can't fix by itself, so nothing comes as a surprise:
 ### It notices by itself
 
 Pair a new device of the same make and model while an old one has been dead for an hour, and a repair shows up: **"New Aqara WSDCGQ11LM found – replace Kitchen?"**. Tap **Fix**, check the preview, done.
+
+### Plan first
+
+Moving to another integration where the old devices disappear before the new ones show up (one coordinator, or removing the old integration)? Tap **Plan first** and write the devices down while they are still here. Then reset and pair them in the new integration one by one, whenever it suits you. Each one that shows up again – found by its Zigbee address, MAC or serial number – gets its old entity IDs, names, icons, area and history back with one tap. **Undo** gives it its own back.
 
 ### Move many devices at once
 
@@ -155,6 +161,8 @@ Når en enhed går i stykker, og du køber en ny, ser Home Assistant en fremmed.
 - **Dine egne YAML-filer:** `configuration.yaml` og det, den inkluderer, `packages/`, YAML-dashboards, AppDaemons `apps.yaml` og ESPHome-filer bliver kun rettet, når **Ret mine egne YAML-filer** er slået til i **Test først** (slået til som standard, efter du har set hver linje, før → efter). Kun hele id'er ændres, hver fil får en backup ved siden af sig selv først (`.bak-replace-device-…`), og den skrives kun, hvis den stadig indlæses på samme måde. **Fortryd** sætter dem tilbage. ESPHome-filer skal installeres på enheden igen, og ændringer på `configuration.yaml`-niveau kan kræve en genstart. `secrets.yaml`, Python og Node-RED ændres aldrig – de vises linje for linje.
 - **Enhedens egne indstillinger:** Samme model (eller samme integration og samme indstilling): værdier som bevægelsesfølsomhed, LED-lysstyrke, opførsel ved strøm på og tid før "ingen bevægelse" sættes på den nye enhed ud fra den gamles sidst kendte værdi. Nulstilling, identificér, firmware og kalibrering kopieres aldrig. **Test først** viser hver værdi. **Fortryd** ændrer ikke enheden tilbage.
 - **Zigbee2MQTT-bindinger og kalibrering:** Fra Zigbee2MQTT til Zigbee2MQTT: den gamle enheds bindinger (en fjernbetjening bundet direkte til en pære, eller en fjernbetjening bundet til den gamle pære) laves igen på den nye, og kalibrering (`temperature_calibration` osv.) kopieres. Batterienheder tager imod, når de vågner – tryk på en knap. **Fortryd** fjerner bindingerne og sætter kalibreringen tilbage.
+- **ZHA-grupper og -bindinger:** Fra ZHA til ZHA: den nye enhed kommer med i de grupper, den gamle var i, og dens direkte bindinger (en fjernbetjening bundet til en lampe, en lampe bundet fra et stik) laves igen. En sovende fjernbetjening, der ikke kan læses, bliver nævnt, så den kan bindes igen med ét tryk på en knap. **Fortryd** fjerner dem igen.
+- **Energi, to målere på én gang:** Har begge målere talt nogle af de samme timer, vælger du den time, hvor den nye tager over: timerne før kommer fra den gamle måler, resten fra den nye, og totalen fortsætter uden spring. En Wh-måler kan samles med en kWh-måler.
 - **Entity-id'er på nye entiteter:** Entiteter, som kun den nye enhed har (fx Zigbee2MQTT's ekstra sensorer), får id'er efter enhedens navn, fx `sensor.kokken_sensor_linkquality` i stedet for `sensor.0x00158d…_linkquality`. Ved tidligere udskiftninger: **Ret → Ryd op i entity-id'er**.
 - **Knaptriggere:** Triggere, der hedder noget andet i den nye integration, bliver oversat (ZHA `remote_button_short_press` → Zigbee2MQTT `action: single`). Det samme gælder `zha_event`-triggere og Zigbee2MQTT-MQTT-emner, også i `wait_for_trigger` og i `scripts.yaml`. I `packages/` og YAML-dashboards, som er dine egne filer, viser den, hvad du selv skal rette.
 - **Blueprints:** Felter til den gamle integration bliver flyttet til de rigtige. Fx får en "ZHA / Zigbee2MQTT"-fjernbetjeningsblueprint Zigbee2MQTT-navnet og base topic i stedet for ZHA-enheden.
@@ -176,6 +184,10 @@ Forhåndsvisningen viser det, den ikke selv kan rette, så intet kommer bag på 
 ### Den opdager det selv
 
 Parrer du en ny enhed af samme mærke og model, mens en gammel har været død i en time, kommer der en reparation: **"Ny Aqara WSDCGQ11LM fundet – skal den erstatte Køkken?"**. Tryk **Ret**, se forhåndsvisningen, og så er det klaret.
+
+### Plan først
+
+Skifter du til en anden integration, hvor de gamle enheder forsvinder, før de nye dukker op (én koordinator, eller den gamle integration fjernes)? Tryk på **Plan først**, og skriv enhederne ned, mens de er her. Nulstil og par dem så i den nye integration én ad gangen, når det passer dig. Hver enhed, der dukker op igen – fundet på sin Zigbee-adresse, MAC eller serienummer – får sine gamle entity-id'er, navne, ikoner, område og historik tilbage med ét tryk. **Fortryd** giver den sine egne tilbage.
 
 ### Flyt mange enheder på én gang
 

@@ -117,3 +117,30 @@ async def test_meter_history_not_given_to_a_measurement(ready, hass: HomeAssista
     await async_wait_recording_done(hass)
     with pytest.raises(ValueError, match="not_alike"):
         await stats.async_migrate(hass, "sensor.old_plug_energy", "sensor.new_plug_energy")
+
+
+async def test_overlapping_meters_join_at_the_chosen_hour(ready, hass: HomeAssistant) -> None:
+    """Old meter hours 0-7 (sum 1..8), new meter hours 5-9 (sum 1..5). Switched at hour 6: hours 0-5 from the old
+    meter (hour 5 overwritten with the old 6), hours 6-9 from the new, its sums raised to go on from the old 6."""
+    async_import_statistics(hass, meta("sensor.old_plug_energy"), rows(8, T0))
+    async_import_statistics(hass, meta("sensor.new_plug_energy"), rows(5, T0 + timedelta(hours=5)))
+    hass.states.async_set("sensor.new_plug_energy", "5", {"state_class": "total_increasing", "unit_of_measurement": "kWh"})
+    await async_wait_recording_done(hass)
+    span = await stats.async_overlap(hass, "sensor.old_plug_energy", "sensor.new_plug_energy")
+    assert span["from"] == (T0 + timedelta(hours=5)).timestamp() and span["to"] == (T0 + timedelta(hours=8)).timestamp()
+    res = await stats.async_migrate(hass, "sensor.old_plug_energy", "sensor.new_plug_energy", (T0 + timedelta(hours=6)).timestamp())
+    assert res["done"] == "merged" and res["hours"] == 6
+    # hours 0-5: 1..6 (old); hours 6-9: new 2..5 raised by 6 - 1 = 5 -> 7..10
+    assert await _sums(hass, "sensor.new_plug_energy") == [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    assert await _sums(hass, "sensor.old_plug_energy") == []
+
+
+async def test_a_wh_meter_joins_a_kwh_one(ready, hass: HomeAssistant) -> None:
+    async_import_statistics(hass, {**meta("sensor.old_plug_energy"), "unit_of_measurement": "Wh"},
+                            [{"start": T0 + timedelta(hours=i), "state": (i + 1) * 1000.0, "sum": (i + 1) * 1000.0} for i in range(3)])
+    async_import_statistics(hass, meta("sensor.new_plug_energy"), rows(2, T0 + timedelta(hours=5)))
+    hass.states.async_set("sensor.new_plug_energy", "2", {"state_class": "total_increasing", "unit_of_measurement": "kWh"})
+    await async_wait_recording_done(hass)
+    res = await stats.async_migrate(hass, "sensor.old_plug_energy", "sensor.new_plug_energy")
+    assert res["done"] == "merged" and res["carried"] == 3
+    assert await _sums(hass, "sensor.new_plug_energy") == [1, 2, 3, 4, 5]

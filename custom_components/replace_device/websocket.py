@@ -33,6 +33,7 @@ def async_setup(hass: HomeAssistant) -> None:
         ws_dead_ref_ignore,
         ws_orphan_stats,
         ws_migrate_stats,
+        ws_stats_overlap,
         ws_delete_stats,
         ws_leftovers,
         ws_remove_leftovers,
@@ -61,6 +62,11 @@ def async_setup(hass: HomeAssistant) -> None:
         ws_migrate_plan,
         ws_migrate,
         ws_migrate_dry_run,
+        ws_plan_first_save,
+        ws_plan_first_list,
+        ws_plan_first_apply,
+        ws_plan_first_undo,
+        ws_plan_first_remove,
     ):
         websocket_api.async_register_command(hass, command)
 
@@ -845,7 +851,23 @@ async def ws_orphan_stats(hass: HomeAssistant, connection: websocket_api.ActiveC
 
 
 @websocket_api.websocket_command(
-    {vol.Required("type"): f"{DOMAIN}/migrate_stats", vol.Required("old"): str, vol.Required("new"): cv.entity_id}
+    {vol.Required("type"): f"{DOMAIN}/stats_overlap", vol.Required("old"): str, vol.Required("new"): cv.entity_id}
+)
+@websocket_api.require_admin
+@websocket_api.async_response
+async def ws_stats_overlap(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Two meters that both counted the same hours: the hours to choose the switch-over from."""
+    from . import stats
+
+    try:
+        connection.send_result(msg["id"], await stats.async_overlap(hass, msg["old"], msg["new"]))
+    except ValueError as err:
+        connection.send_error(msg["id"], str(err), str(err))
+
+
+@websocket_api.websocket_command(
+    {vol.Required("type"): f"{DOMAIN}/migrate_stats", vol.Required("old"): str, vol.Required("new"): cv.entity_id,
+     vol.Optional("cutover"): vol.Coerce(float)}
 )
 @websocket_api.require_admin
 @websocket_api.async_response
@@ -854,7 +876,7 @@ async def ws_migrate_stats(hass: HomeAssistant, connection: websocket_api.Active
     from . import stats
 
     try:
-        result = await stats.async_migrate(hass, msg["old"], msg["new"])
+        result = await stats.async_migrate(hass, msg["old"], msg["new"], msg.get("cutover"))
     except ValueError as err:
         connection.send_error(msg["id"], str(err), str(err))
         return
@@ -927,3 +949,67 @@ async def ws_copy(hass: HomeAssistant, connection: websocket_api.ActiveConnectio
         connection.send_error(msg["id"], "not_loaded", "Replace Device is not set up")
         return
     connection.send_result(msg["id"], await replacer.async_copy(msg["src"], msg["dst"], msg["keys"]))
+
+
+# ---------- plan first: devices written down before they are reset (plan_first.py) ----------
+
+def _plan_first(hass: HomeAssistant):
+    r = _replacer(hass)
+    return getattr(r, "plan_first", None) if r else None
+
+
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/plan_first_save", vol.Required("devices"): [str]})
+@websocket_api.require_admin
+@websocket_api.async_response
+async def ws_plan_first_save(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Write the chosen devices down, while they are still there."""
+    if (p := _plan_first(hass)) is None:
+        return _not_loaded(connection, msg)
+    n = await p.async_save(msg["devices"])
+    connection.send_result(msg["id"], {"saved": n, "items": p.status()})
+
+
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/plan_first_list"})
+@websocket_api.require_admin
+@websocket_api.async_response
+async def ws_plan_first_list(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Every written-down device: waiting, ready (with the new device), still there, or moved."""
+    p = _plan_first(hass)
+    connection.send_result(msg["id"], {"items": p.status() if p else []})
+
+
+@websocket_api.websocket_command(
+    {vol.Required("type"): f"{DOMAIN}/plan_first_apply", vol.Required("id"): str, vol.Required("new"): str}
+)
+@websocket_api.require_admin
+@websocket_api.async_response
+async def ws_plan_first_apply(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """The written-down device's names, IDs and place given to the new device."""
+    if (p := _plan_first(hass)) is None:
+        return _not_loaded(connection, msg)
+    try:
+        res = await p.async_apply(_replacer(hass), msg["id"], msg["new"])
+    except ValueError as err:
+        connection.send_error(msg["id"], str(err), str(err))
+        return
+    connection.send_result(msg["id"], res | {"items": p.status()})
+
+
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/plan_first_undo", vol.Required("id"): str})
+@websocket_api.require_admin
+@websocket_api.async_response
+async def ws_plan_first_undo(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    if (p := _plan_first(hass)) is None:
+        return _not_loaded(connection, msg)
+    ok = await p.async_undo(_replacer(hass), msg["id"])
+    connection.send_result(msg["id"], {"undone": ok, "items": p.status()})
+
+
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/plan_first_remove", vol.Required("id"): str})
+@websocket_api.require_admin
+@websocket_api.async_response
+async def ws_plan_first_remove(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    if (p := _plan_first(hass)) is None:
+        return _not_loaded(connection, msg)
+    p.remove(msg["id"])
+    connection.send_result(msg["id"], {"items": p.status()})
