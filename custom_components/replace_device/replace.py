@@ -548,6 +548,10 @@ class Replacer:
             "batch": batch,
             "undone": False,
         }
+        # Written down before anything changes, like a device's replacement: a failure halfway can still be undone
+        record["running"] = True
+        self.history.append(record)
+        await self.store.async_save(self._data())
         entities.async_remove(old.entity_id)
         await _wait_until_gone(hass, [old.entity_id])
         temp_id = new.entity_id
@@ -559,7 +563,7 @@ class Replacer:
         rewritten: dict[str, list[Any]] = {}
         record["files"] = await self._rewrite(record["ids"], reload, lines=rewritten)
         record["rewritten"] = rewritten
-        self.history.append(record)
+        record.pop("running", None)
         self._save()
         return {"id": record["id"], "moved": 1, "changed": record["files"]}
 
@@ -593,6 +597,7 @@ class Replacer:
             if (e := entities.async_get(item["uuid"])) is not None
         }
         keep = await _safely("reading the statistics", stats.async_would_follow(self.hass, going), {})
+        left: list[str] = []  # names that couldn't go back - said, not reported as all done
         for item in record["entities"]:
             entry = entities.async_get(item["uuid"])
             if entry is None:
@@ -600,7 +605,10 @@ class Replacer:
             # What the entity has now (the old one's settings, and any changes since), so "do again" gives it back.
             item["old"] = _settings(entry)
             new_id = item["was"] if not entities.async_get(item["was"]) else entry.entity_id
+            if new_id != item["was"] and entry.entity_id != item["was"]:
+                left.append(f"{entry.entity_id} → {item['was']}")  # its own id is taken by another entity now
             if not _rename(entities, entry.entity_id, new_id, _restore(item)):
+                left.append(f"{entry.entity_id} → {item['was']}")
                 continue
             for domain in set(entry.options) | set(item["options"]):
                 entities.async_update_entity_options(new_id, domain, item["options"].get(domain, {}))
@@ -624,10 +632,12 @@ class Replacer:
         if record.get("automations_before") is not None:  # made by 0.15.0 and older
             befores["automation"], afters["automation"] = record["automations_before"], record["automations_after"]
         files = {"automation": AUTOMATIONS_FILE, "script": SCRIPTS_FILE}
+        restored: set[str] = set()
         for domain, text in befores.items():
             path = self.hass.config.path(files[domain])
             if await self.hass.async_add_executor_job(_read, path) == afters.get(domain):
                 await self.hass.async_add_executor_job(write_utf8_file_atomic, path, text)
+                restored.add(domain)  # reloaded below, even if nothing else in the file changes back
             else:
                 _LOGGER.warning("%s was edited since; translated device triggers were not changed back", files[domain])
         for jump in record.get("energy") or []:
@@ -643,7 +653,11 @@ class Replacer:
         if notify := record.get("notify"):  # messages back to the old phone
             await _safely("moving messages back to the old phone",
                           self._rewrite({v: k for k, v in notify.items()}, reload=reload, exact=True), [])
-        await references.async_rewrite_dashboards(self.hass, back)
+        # Dashboards: a device card is turned back to the old device only if it is still there (a card made for the
+        # new device since would otherwise point at nothing)
+        old_dev = record["old_device"].get("id")
+        dash_back = {k: v for k, v in back.items() if not (v == old_dev and not devices.async_get(old_dev or ""))}
+        await references.async_rewrite_dashboards(self.hass, dash_back)
         if fixed := record.get("fixed"):
             await self._async_fix(back, False, {"entries": fixed["entry_ids"]})
         if (own := record.get("own_yaml")) and own.get("files"):
@@ -656,6 +670,13 @@ class Replacer:
             )
         if (linked := record.get("zha")) and (linked.get("groups") or linked.get("out") or linked.get("into")):
             await _safely("unbinding in ZHA", zha_links.async_apply(self.hass, linked, undo=True), {})
+        if reload and restored:
+            await self.async_reload(restored)
+        # What Undo couldn't put back, said plainly: ids that are taken, and an old device still here whose entities
+        # its integration makes again only when it reloads
+        kept_old = bool(old_dev and devices.async_get(old_dev) and not er.async_entries_for_device(entities, old_dev))
+        if left or kept_old:
+            _undo_note(self.hass, record["old_device"].get("name") or "", left, kept_old)
         record["undone"] = True
         self._save()
         return True
@@ -1377,9 +1398,20 @@ class Replacer:
         only: change only these lines (undo) - automations made for the new device since are left alone."""
         changed: set[str] = set()
         for domains, path in await self.hass.async_add_executor_job(_config_files, self.hass.config.path()):
+            if await self._rewrite_one(path, ids, exact, lines, only):
+                changed.update(domains)
+        if reload:
+            await self.async_reload(changed)
+        return sorted(changed)
+
+    async def _rewrite_one(self, path: str, ids: dict[str, str], exact: bool, lines: dict[str, list[Any]] | None,
+                           only: dict[str, list[Any]] | None) -> bool:
+        """One file. Saved by the editor between the read and the write (a new automation): read again and done
+        afresh, never written over - three tries, then left with a warning."""
+        for _try in range(3):
             text = await self.hass.async_add_executor_job(_read, path)
             if text is None:
-                continue
+                return False
             name = os.path.basename(path)
             if only is not None:
                 # [block, line] since 1.14: only in the automation/script it was changed in. A plain line: anywhere.
@@ -1394,17 +1426,18 @@ class Replacer:
             else:
                 new = tidy.replace_ids(text, ids) if exact else _swap(text, ids)
             if new == text:
-                continue
+                return False
+            if await self.hass.async_add_executor_job(_read, path) != text:
+                continue  # saved meanwhile: again, from what is there now
             if lines is not None:
                 was = text.splitlines()
                 before = set(zip(_blocks(was), was, strict=True))
                 after = new.splitlines()
                 lines[name] = [[b, ln] for b, ln in zip(_blocks(after), after, strict=True) if (b, ln) not in before]
             await self.hass.async_add_executor_job(write_utf8_file_atomic, path, new)
-            changed.update(domains)
-        if reload:
-            await self.async_reload(changed)
-        return sorted(changed)
+            return True
+        _LOGGER.warning("%s kept changing while it was being updated; not written - run it again", os.path.basename(path))
+        return False
 
 
 _swap = tidy.swap_ids
@@ -1630,6 +1663,30 @@ def _can_take_over(
     if holder is None:
         return target in freed or hass.states.async_available(target)
     return holder.entity_id in freed or holder.id == new.id
+
+
+_UNDO_NOTE = {
+    "en": ("Replace Device: undo of {name}", "Undone, with these exceptions:\n\n{rest}"),
+    "da": ("Replace Device: fortryd af {name}", "Fortrudt, med disse undtagelser:\n\n{rest}"),
+}
+_UNDO_LEFT = {"en": "These kept their id, as their own is taken by another entity now:", "da": "Disse beholdt deres id, fordi deres eget nu bruges af en anden entitet:"}
+_UNDO_OLD = {"en": "The old device's entities come back when its integration reloads (or Home Assistant restarts).",
+             "da": "Den gamle enheds entiteter kommer tilbage, når dens integration genindlæses (eller Home Assistant genstarter)."}
+
+
+def _undo_note(hass: HomeAssistant, name: str, left: list[str], kept_old: bool) -> None:
+    """A notification with what Undo couldn't put back - never reported as all done when it wasn't."""
+    from homeassistant.components import persistent_notification
+
+    lang = "da" if str(hass.config.language or "").startswith("da") else "en"
+    parts = []
+    if left:
+        parts.append(_UNDO_LEFT[lang] + "\n" + "\n".join(f"- {x}" for x in sorted(set(left))))
+    if kept_old:
+        parts.append(_UNDO_OLD[lang])
+    title, body = _UNDO_NOTE[lang]
+    persistent_notification.async_create(hass, body.format(rest="\n\n".join(parts)), title.format(name=name),
+                                         notification_id=f"{DOMAIN}_undo_{abs(hash(name)) % 10**8}")
 
 
 def _rename(entities: er.EntityRegistry, entity_id: str, new_id: str, change: dict[str, Any]) -> bool:

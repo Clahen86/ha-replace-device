@@ -314,13 +314,15 @@ def _has_tags(path: str) -> bool:
 def _write(config_dir: str, chosen: list[dict[str, Any]]) -> list[dict[str, str]]:
     """The copies added at the end of automations.yaml / scripts.yaml, as the editors write them."""
     created = []
+    # Both files checked before either is written: a refusal for the scripts never leaves automation copies behind
+    for kind, file in (("automation", AUTOMATIONS_FILE), ("script", SCRIPTS_FILE)):
+        if any(c["kind"] == kind for c in chosen) and _has_tags(os.path.join(config_dir, file)):
+            raise HomeAssistantError(f"{file} uses !include or !secret, so it isn't written here - copy by hand")
     for kind, file in (("automation", AUTOMATIONS_FILE), ("script", SCRIPTS_FILE)):
         mine = [c for c in chosen if c["kind"] == kind]
         if not mine:
             continue
         path = os.path.join(config_dir, file)
-        if _has_tags(path):
-            raise HomeAssistantError(f"{file} uses !include or !secret, so it isn't written here - copy by hand")
         data = load_yaml(path) if os.path.isfile(path) else None
         if kind == "automation":
             data = list(data or [])

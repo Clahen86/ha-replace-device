@@ -6,6 +6,15 @@ Like it? A coffee helps me keep making it – thank you! ☕
 
 Newest first. Each version lists what changed since the one before.
 
+## 1.16.2 – 2026-12-09
+
+- An automation saved in the editor while a replacement updates the same file is no longer written over - the file is read again and updated afresh
+- Copying automations and scripts together checks both files first, so a refusal never leaves half the copies behind
+- Moving a group is written down before anything changes, so it can always be undone
+- Undo says in a notification what it couldn't put back: an entity ID that's taken by another entity now, and an old device whose entities come back only when its integration reloads
+- Undo reloads the automations when it puts translated button triggers back
+- Undo no longer points a dashboard card at an old device that is gone
+
 ## 1.16.1 – 2026-12-06
 
 - The panel no longer shows "Unknown error" with no devices when one device has an identifier with more than two parts (hOn, for one). Thanks to @matata86 for finding it and the fix (#3)
