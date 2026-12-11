@@ -4,6 +4,12 @@ import { defineSuggest } from "./suggest.js";
 
 const TEXT = {
   en: {
+    pfReviewTitle: "Move a written-down device", pfPairs: "Entity IDs it gets back", pfTaken: "in use elsewhere – left alone", pfSkippedTitle: "Not moved", pfTranslate: "Button triggers are translated to the new integration.",
+    bulkStale: "The names changed since the preview – preview again before renaming.", ghostUnmatched: "Some uses can't be matched safely – fix them by hand first. Nothing was changed.",
+    // Ghosts, proof, bulk rename, energy.
+    ghostsTab: "Deleted, still used", ghostsTitle: "Devices already deleted, still used", ghostsHint: "Automations and scripts that still point at a device that no longer exists. Point them to the device that took its place.", ghostsNone: "No automation or script uses a deleted device.", ghostNotice: "Deleted devices still used: {n}", ghostName: "Deleted device", ghostWhat: "Used for", ghostWhere: "Used in", ghostPoint: "Point to a new device", ghostPick: "Which device takes its place?", ghostUses: "{n} automations and scripts will point to {name}.", ghostMatched: "{m} triggers and conditions matched to its entities.", ghostLeft: "Check by hand", ghostApply: "Point to {name}", ghostDone: "Pointed to {name}. It can be undone.", ghostUndone: "Undone – the old lines are back.", ghostUndoList: "Recently pointed to a new device", ghostErr: "Couldn't do it ({e}). Scan again.", verifyTitle: "Proof it works", verifyWaiting: "waiting for it to report", verifyReported: "reported", verifyAll: "Every entity has reported since the replacement.", verifyStopped: "Stopped checking after 2 minutes. Trigger the device, then check again.", verifyAgain: "Check again", verifyChecking: "Checking every 10 seconds…", triggerNotOffered: "The new device doesn't offer this trigger – check the automation", triggerNoMatch: "No matching trigger on the new device – check the automation", energyContinues: "Energy dashboard continues from {hour}, totals kept", energyNext: "the next whole hour", energyNumbers: "{entity}: old meter {before} {unit} → new meter {after} {unit}", energyJumpOut: "{entity}: the jump of {amount} {unit} is taken out", bulkStart: "Rename several", bulkPick: "Pick the devices to rename", bulkNext: "Next ({n})", bulkTitle: "Rename {n} devices", bulkPreview: "Preview", bulkDo: "Rename {n}", bulkLine: "{n} entity IDs change, {p} places are updated", bulkSame: "Same name – skipped", bulkFailed: "Not renamed: {e}", bulkDoneLine: "Renamed – {n} entity IDs", bulkHint: "They are renamed one after the other. Helpers and your own YAML files are not changed here – the preview shows what to change by hand.", bulkWorking: "Renaming {i} of {n}…",
+    // Redesign (stepper, Tools menu, review, receipt).
+    tools: "Tools", toolsActivity: "Activity & undo", toolsChecks: "Device checks", toolsRename: "Rename device", toolsStats: "Statistics", toolsCleanup: "Clean-up", toolsMore: "More tools", startSub: "Pair the replacement in Home Assistant first.", stepReview: "Review", stepsLabel: "Steps", stepGo: "Back to step {n}: {name}", filterBtn: "Filter by integration", pairFirst: "Don't see the new device? Pair it in Home Assistant first, then refresh.", refreshDevices: "Refresh devices", noDevices: "No devices yet. Add one in Home Assistant, then refresh.", noEligible: "No device can take over yet. Pair the replacement in Home Assistant first.", noHits: "No devices match.", clearFilters: "Clear filters", moreHits: "Showing {n} of {t} – search to find the rest.", devicesFound: "{n} devices", loading: "Loading…", deadNotice: "Devices without contact: {n}", reviewTitle: "Review replacement", matchesTitle: "Entity matches", matchedOf: "{m} of {t} matched", editMatches: "Edit matches", doneEditing: "Done", noMatch: "No match – it is removed", matchMore: "+{n} more", whatMoves: "What moves", movesAutomations: "Automations, scripts and scenes", movesDashboards: "Dashboards", movesHistory: "History", movesButtons: "Button triggers", refsToUpdate: "{n} references to update", refToUpdate: "1 reference to update", refsNoUpdate: "Nothing to update", buttonsToTranslate: "{n} to translate", historyContinues: "Continues on {n} entity IDs", needsAttention: "Needs attention", exactChanges: "Exact IDs, scripts, scenes, triggers, settings and YAML", optionsTitle: "Options", previewLoading: "Checking what will change…", previewReady: "Preview ready.", previewFailed: "Couldn't work out the preview: {e}", retryPreview: "Retry preview", replaceDevice: "Replace device", doneReplaced: "{name} replaced", doneAttention: "Replacement needs attention", receiptTitle: "What was done", receiptIds: "{n} entity IDs carried over with their history", receiptOpen: "Still to do", checkSuggest: "Trigger {name} and confirm it updates in Home Assistant.", openDevice: "Open the device", viewActivity: "View activity & undo", activityEmpty: "Nothing done yet – replacements, renames and swaps show up here, ready to undo.",
     leftMaybe: "Maybe gone",
     leftMaybeHint: "Could also be a device that is switched off, e.g. a Chromecast or TV – only remove what you know is gone.",
     refsTabLinks: "Broken links",
@@ -347,6 +353,12 @@ const TEXT = {
     dryBack: "Back",
   },
   da: {
+    pfReviewTitle: "Flyt en nedskrevet enhed", pfPairs: "Entitets-id'er den får tilbage", pfTaken: "bruges et andet sted – røres ikke", pfSkippedTitle: "Flyttes ikke", pfTranslate: "Knap-triggere oversættes til den nye integration.",
+    bulkStale: "Navnene er ændret siden forhåndsvisningen – forhåndsvis igen før omdøbning.", ghostUnmatched: "Nogle steder kan ikke parres sikkert – ret dem selv først. Intet er ændret.",
+    // Ghosts, proof, bulk rename, energy.
+    ghostsTab: "Slettet, stadig brugt", ghostsTitle: "Enheder der er slettet, men stadig bruges", ghostsHint: "Automatiseringer og scripts der stadig peger på en enhed, som ikke findes mere. Peg dem på den enhed, der har taget dens plads.", ghostsNone: "Ingen automatisering eller script bruger en slettet enhed.", ghostNotice: "Slettede enheder der stadig bruges: {n}", ghostName: "Slettet enhed", ghostWhat: "Bruges til", ghostWhere: "Bruges i", ghostPoint: "Peg på en ny enhed", ghostPick: "Hvilken enhed tager dens plads?", ghostUses: "{n} automatiseringer og scripts kommer til at pege på {name}.", ghostMatched: "{m} triggere og betingelser parret med dens entiteter.", ghostLeft: "Tjek selv", ghostApply: "Peg på {name}", ghostDone: "Peger nu på {name}. Kan fortrydes.", ghostUndone: "Fortrudt – de gamle linjer er tilbage.", ghostUndoList: "Peget på en ny enhed for nylig", ghostErr: "Det kunne ikke lade sig gøre ({e}). Søg igen.", verifyTitle: "Bevis for at det virker", verifyWaiting: "venter på at den melder sig", verifyReported: "har meldt sig", verifyAll: "Alle entiteter har meldt sig siden udskiftningen.", verifyStopped: "Holdt op med at tjekke efter 2 minutter. Udløs enheden, og tjek igen.", verifyAgain: "Tjek igen", verifyChecking: "Tjekker hvert 10. sekund…", triggerNotOffered: "Den nye enhed har ikke denne trigger – tjek automatiseringen", triggerNoMatch: "Ingen tilsvarende trigger på den nye enhed – tjek automatiseringen", energyContinues: "Energi-dashboardet fortsætter fra {hour}, totalerne bevares", energyNext: "næste hele time", energyNumbers: "{entity}: gammel måler {before} {unit} → ny måler {after} {unit}", energyJumpOut: "{entity}: springet på {amount} {unit} trækkes fra", bulkStart: "Omdøb flere", bulkPick: "Vælg de enheder der skal omdøbes", bulkNext: "Næste ({n})", bulkTitle: "Omdøb {n} enheder", bulkPreview: "Forhåndsvis", bulkDo: "Omdøb {n}", bulkLine: "{n} entitets-id'er ændres, {p} steder opdateres", bulkSame: "Samme navn – springes over", bulkFailed: "Ikke omdøbt: {e}", bulkDoneLine: "Omdøbt – {n} entitets-id'er", bulkHint: "De omdøbes én ad gangen. Hjælpere og dine egne YAML-filer ændres ikke her – forhåndsvisningen viser, hvad du selv skal rette.", bulkWorking: "Omdøber {i} af {n}…",
+    // Redesign (stepper, Tools menu, review, receipt).
+    tools: "Værktøjer", toolsActivity: "Aktivitet og fortryd", toolsChecks: "Enhedstjek", toolsRename: "Omdøb enhed", toolsStats: "Statistik", toolsCleanup: "Oprydning", toolsMore: "Flere værktøjer", startSub: "Par den nye enhed i Home Assistant først.", stepReview: "Gennemse", stepsLabel: "Trin", stepGo: "Tilbage til trin {n}: {name}", filterBtn: "Filtrér efter integration", pairFirst: "Kan du ikke se den nye enhed? Par den i Home Assistant først, og opdatér så.", refreshDevices: "Opdatér enheder", noDevices: "Ingen enheder endnu. Tilføj en i Home Assistant, og opdatér så.", noEligible: "Ingen enhed kan overtage endnu. Par den nye enhed i Home Assistant først.", noHits: "Ingen enheder passer.", clearFilters: "Ryd filtre", moreHits: "Viser {n} af {t} – søg for at finde resten.", devicesFound: "{n} enheder", loading: "Henter…", deadNotice: "Enheder uden forbindelse: {n}", reviewTitle: "Gennemse udskiftningen", matchesTitle: "Entiteter", matchedOf: "{m} af {t} parret", editMatches: "Ret parringer", doneEditing: "Færdig", noMatch: "Intet match – fjernes", matchMore: "+{n} mere", whatMoves: "Det flytter med", movesAutomations: "Automatiseringer, scripts og scener", movesDashboards: "Dashboards", movesHistory: "Historik", movesButtons: "Knap-triggere", refsToUpdate: "{n} henvisninger skal opdateres", refToUpdate: "1 henvisning skal opdateres", refsNoUpdate: "Intet at opdatere", buttonsToTranslate: "{n} skal oversættes", historyContinues: "Fortsætter på {n} entitets-id'er", needsAttention: "Kræver opmærksomhed", exactChanges: "Præcise id'er, scripts, scener, triggere, indstillinger og YAML", optionsTitle: "Valg", previewLoading: "Undersøger hvad der ændres…", previewReady: "Forhåndsvisningen er klar.", previewFailed: "Kunne ikke lave forhåndsvisningen: {e}", retryPreview: "Prøv forhåndsvisning igen", replaceDevice: "Udskift enhed", doneReplaced: "{name} er udskiftet", doneAttention: "Udskiftningen kræver opmærksomhed", receiptTitle: "Det blev gjort", receiptIds: "{n} entitets-id'er overtaget med deres historik", receiptOpen: "Mangler stadig", checkSuggest: "Udløs {name}, og se at den opdaterer i Home Assistant.", openDevice: "Åbn enheden", viewActivity: "Se aktivitet og fortryd", activityEmpty: "Intet gjort endnu – udskiftninger, omdøbninger og byt vises her, klar til at fortryde.",
     leftMaybe: "Måske væk",
     leftMaybeHint: "Kan også være en enhed, der er slukket, fx en Chromecast eller et TV – slet kun det, du ved er væk.",
     refsTabLinks: "Døde henvisninger",
@@ -690,6 +702,12 @@ const TEXT = {
     dryBack: "Tilbage",
   },
   de: {
+    pfReviewTitle: "Ein aufgeschriebenes Gerät umziehen", pfPairs: "Entitäts-IDs, die es zurückbekommt", pfTaken: "anderswo belegt – bleibt unverändert", pfSkippedTitle: "Nicht übernommen", pfTranslate: "Tasten-Auslöser werden in die neue Integration übersetzt.",
+    bulkStale: "Die Namen haben sich seit der Vorschau geändert – erst erneut Vorschau, dann umbenennen.", ghostUnmatched: "Einige Verwendungen lassen sich nicht sicher zuordnen – korrigiere sie zuerst selbst. Nichts wurde geändert.",
+    // Ghosts, proof, bulk rename, energy.
+    ghostsTab: "Gelöscht, noch benutzt", ghostsTitle: "Bereits gelöschte Geräte, die noch benutzt werden", ghostsHint: "Automationen und Skripte, die noch auf ein Gerät zeigen, das es nicht mehr gibt. Lass sie auf das Gerät zeigen, das seinen Platz eingenommen hat.", ghostsNone: "Keine Automation und kein Skript benutzt ein gelöschtes Gerät.", ghostNotice: "Gelöschte Geräte noch benutzt: {n}", ghostName: "Gelöschtes Gerät", ghostWhat: "Benutzt für", ghostWhere: "Benutzt in", ghostPoint: "Auf ein neues Gerät zeigen", ghostPick: "Welches Gerät nimmt seinen Platz ein?", ghostUses: "{n} Automationen und Skripte werden auf {name} zeigen.", ghostMatched: "{m} Auslöser und Bedingungen seinen Entitäten zugeordnet.", ghostLeft: "Selbst prüfen", ghostApply: "Auf {name} zeigen", ghostDone: "Zeigt jetzt auf {name}. Lässt sich rückgängig machen.", ghostUndone: "Rückgängig – die alten Zeilen sind zurück.", ghostUndoList: "Kürzlich auf ein neues Gerät gezeigt", ghostErr: "Ging nicht ({e}). Suche erneut.", verifyTitle: "Beweis, dass es funktioniert", verifyWaiting: "wartet auf eine Meldung", verifyReported: "gemeldet", verifyAll: "Jede Entität hat sich seit dem Ersetzen gemeldet.", verifyStopped: "Nach 2 Minuten aufgehört zu prüfen. Löse das Gerät aus und prüfe erneut.", verifyAgain: "Erneut prüfen", verifyChecking: "Prüfe alle 10 Sekunden…", triggerNotOffered: "Das neue Gerät bietet diesen Auslöser nicht – prüfe die Automation", triggerNoMatch: "Kein passender Auslöser am neuen Gerät – prüfe die Automation", energyContinues: "Das Energie-Dashboard läuft ab {hour} weiter, Summen bleiben", energyNext: "der nächsten vollen Stunde", energyNumbers: "{entity}: alter Zähler {before} {unit} → neuer Zähler {after} {unit}", energyJumpOut: "{entity}: der Sprung von {amount} {unit} wird herausgenommen", bulkStart: "Mehrere umbenennen", bulkPick: "Wähle die Geräte zum Umbenennen", bulkNext: "Weiter ({n})", bulkTitle: "{n} Geräte umbenennen", bulkPreview: "Vorschau", bulkDo: "{n} umbenennen", bulkLine: "{n} Entitäts-IDs ändern sich, {p} Stellen werden aktualisiert", bulkSame: "Gleicher Name – übersprungen", bulkFailed: "Nicht umbenannt: {e}", bulkDoneLine: "Umbenannt – {n} Entitäts-IDs", bulkHint: "Sie werden nacheinander umbenannt. Helfer und deine eigenen YAML-Dateien werden hier nicht geändert – die Vorschau zeigt, was du selbst ändern musst.", bulkWorking: "Benenne {i} von {n} um…",
+    // Redesign (stepper, Tools menu, review, receipt).
+    tools: "Werkzeuge", toolsActivity: "Aktivität & Rückgängig", toolsChecks: "Geräteprüfung", toolsRename: "Gerät umbenennen", toolsStats: "Statistiken", toolsCleanup: "Aufräumen", toolsMore: "Weitere Werkzeuge", startSub: "Kopple das neue Gerät zuerst in Home Assistant.", stepReview: "Prüfen", stepsLabel: "Schritte", stepGo: "Zurück zu Schritt {n}: {name}", filterBtn: "Nach Integration filtern", pairFirst: "Neues Gerät nicht dabei? Kopple es zuerst in Home Assistant und aktualisiere dann.", refreshDevices: "Geräte aktualisieren", noDevices: "Noch keine Geräte. Füge eines in Home Assistant hinzu und aktualisiere dann.", noEligible: "Noch kann kein Gerät übernehmen. Kopple das neue Gerät zuerst in Home Assistant.", noHits: "Keine passenden Geräte.", clearFilters: "Filter löschen", moreHits: "{n} von {t} angezeigt – suche, um den Rest zu finden.", devicesFound: "{n} Geräte", loading: "Wird geladen…", deadNotice: "Geräte ohne Verbindung: {n}", reviewTitle: "Ersetzen prüfen", matchesTitle: "Entitäten", matchedOf: "{m} von {t} zugeordnet", editMatches: "Zuordnungen ändern", doneEditing: "Fertig", noMatch: "Keine Entsprechung – wird entfernt", matchMore: "+{n} weitere", whatMoves: "Was übernommen wird", movesAutomations: "Automationen, Skripte und Szenen", movesDashboards: "Dashboards", movesHistory: "Verlauf", movesButtons: "Tasten-Auslöser", refsToUpdate: "{n} Verweise zu aktualisieren", refToUpdate: "1 Verweis zu aktualisieren", refsNoUpdate: "Nichts zu aktualisieren", buttonsToTranslate: "{n} zu übersetzen", historyContinues: "Läuft weiter auf {n} Entitäts-IDs", needsAttention: "Braucht Aufmerksamkeit", exactChanges: "Genaue IDs, Skripte, Szenen, Auslöser, Einstellungen und YAML", optionsTitle: "Optionen", previewLoading: "Prüfe, was sich ändert…", previewReady: "Vorschau bereit.", previewFailed: "Vorschau nicht möglich: {e}", retryPreview: "Vorschau erneut versuchen", replaceDevice: "Gerät ersetzen", doneReplaced: "{name} ersetzt", doneAttention: "Ersetzen braucht Aufmerksamkeit", receiptTitle: "Erledigt", receiptIds: "{n} Entitäts-IDs mit ihrem Verlauf übernommen", receiptOpen: "Noch offen", checkSuggest: "Löse {name} aus und prüfe, dass es sich in Home Assistant aktualisiert.", openDevice: "Gerät öffnen", viewActivity: "Aktivität & Rückgängig ansehen", activityEmpty: "Noch nichts getan – Ersetzungen, Umbenennungen und Tausche erscheinen hier und lassen sich rückgängig machen.",
     leftMaybe: "Vielleicht weg",
     leftMaybeHint: "Kann auch ein ausgeschaltetes Gerät sein, z. B. ein Chromecast oder TV – nur entfernen, was sicher weg ist.",
     refsTabLinks: "Tote Verweise",
@@ -1033,6 +1051,12 @@ const TEXT = {
     dryBack: "Zurück",
   },
   sv: {
+    pfReviewTitle: "Flytta en nerskriven enhet", pfPairs: "Entitets-ID:n den får tillbaka", pfTaken: "används på annat håll – lämnas orört", pfSkippedTitle: "Flyttas inte", pfTranslate: "Knapputlösare översätts till den nya integrationen.",
+    bulkStale: "Namnen har ändrats sedan förhandsvisningen – förhandsvisa igen innan du byter namn.", ghostUnmatched: "Vissa användningar kan inte matchas säkert – rätta dem själv först. Inget har ändrats.",
+    // Ghosts, proof, bulk rename, energy.
+    ghostsTab: "Borttagen, används fortfarande", ghostsTitle: "Enheter som redan tagits bort men fortfarande används", ghostsHint: "Automationer och skript som fortfarande pekar på en enhet som inte finns längre. Låt dem peka på enheten som tagit dess plats.", ghostsNone: "Ingen automation eller inget skript använder en borttagen enhet.", ghostNotice: "Borttagna enheter som används: {n}", ghostName: "Borttagen enhet", ghostWhat: "Används till", ghostWhere: "Används i", ghostPoint: "Peka på en ny enhet", ghostPick: "Vilken enhet tar dess plats?", ghostUses: "{n} automationer och skript kommer att peka på {name}.", ghostMatched: "{m} utlösare och villkor matchade mot dess entiteter.", ghostLeft: "Kontrollera själv", ghostApply: "Peka på {name}", ghostDone: "Pekar nu på {name}. Kan ångras.", ghostUndone: "Ångrat – de gamla raderna är tillbaka.", ghostUndoList: "Nyligen pekade på en ny enhet", ghostErr: "Det gick inte ({e}). Sök igen.", verifyTitle: "Bevis på att det fungerar", verifyWaiting: "väntar på att den rapporterar", verifyReported: "har rapporterat", verifyAll: "Alla entiteter har rapporterat sedan bytet.", verifyStopped: "Slutade kontrollera efter 2 minuter. Utlös enheten och kontrollera igen.", verifyAgain: "Kontrollera igen", verifyChecking: "Kontrollerar var 10:e sekund…", triggerNotOffered: "Den nya enheten erbjuder inte den här utlösaren – kontrollera automationen", triggerNoMatch: "Ingen motsvarande utlösare på den nya enheten – kontrollera automationen", energyContinues: "Energipanelen fortsätter från {hour}, totalerna behålls", energyNext: "nästa hela timme", energyNumbers: "{entity}: gammal mätare {before} {unit} → ny mätare {after} {unit}", energyJumpOut: "{entity}: hoppet på {amount} {unit} tas bort", bulkStart: "Byt namn på flera", bulkPick: "Välj enheterna som ska byta namn", bulkNext: "Nästa ({n})", bulkTitle: "Byt namn på {n} enheter", bulkPreview: "Förhandsvisa", bulkDo: "Byt namn på {n}", bulkLine: "{n} entitets-ID:n ändras, {p} ställen uppdateras", bulkSame: "Samma namn – hoppas över", bulkFailed: "Inte omdöpt: {e}", bulkDoneLine: "Omdöpt – {n} entitets-ID:n", bulkHint: "De döps om en i taget. Hjälpare och dina egna YAML-filer ändras inte här – förhandsvisningen visar vad du själv måste ändra.", bulkWorking: "Byter namn på {i} av {n}…",
+    // Redesign (stepper, Tools menu, review, receipt).
+    tools: "Verktyg", toolsActivity: "Aktivitet och ångra", toolsChecks: "Enhetskontroll", toolsRename: "Byt namn på enhet", toolsStats: "Statistik", toolsCleanup: "Städning", toolsMore: "Fler verktyg", startSub: "Para ihop den nya enheten i Home Assistant först.", stepReview: "Granska", stepsLabel: "Steg", stepGo: "Tillbaka till steg {n}: {name}", filterBtn: "Filtrera på integration", pairFirst: "Ser du inte den nya enheten? Para ihop den i Home Assistant först och uppdatera sedan.", refreshDevices: "Uppdatera enheter", noDevices: "Inga enheter än. Lägg till en i Home Assistant och uppdatera sedan.", noEligible: "Ingen enhet kan ta över än. Para ihop den nya enheten i Home Assistant först.", noHits: "Inga enheter matchar.", clearFilters: "Rensa filter", moreHits: "Visar {n} av {t} – sök för att hitta resten.", devicesFound: "{n} enheter", loading: "Hämtar…", deadNotice: "Enheter utan kontakt: {n}", reviewTitle: "Granska bytet", matchesTitle: "Entiteter", matchedOf: "{m} av {t} matchade", editMatches: "Ändra matchningar", doneEditing: "Klar", noMatch: "Ingen matchning – tas bort", matchMore: "+{n} till", whatMoves: "Det här flyttas", movesAutomations: "Automationer, skript och scener", movesDashboards: "Instrumentpaneler", movesHistory: "Historik", movesButtons: "Knapputlösare", refsToUpdate: "{n} referenser att uppdatera", refToUpdate: "1 referens att uppdatera", refsNoUpdate: "Inget att uppdatera", buttonsToTranslate: "{n} att översätta", historyContinues: "Fortsätter på {n} entitets-ID:n", needsAttention: "Behöver uppmärksamhet", exactChanges: "Exakta ID:n, skript, scener, utlösare, inställningar och YAML", optionsTitle: "Val", previewLoading: "Kollar vad som ändras…", previewReady: "Förhandsvisningen är klar.", previewFailed: "Kunde inte förhandsvisa: {e}", retryPreview: "Försök förhandsvisa igen", replaceDevice: "Byt enhet", doneReplaced: "{name} är utbytt", doneAttention: "Bytet behöver uppmärksamhet", receiptTitle: "Det här gjordes", receiptIds: "{n} entitets-ID:n överförda med sin historik", receiptOpen: "Kvar att göra", checkSuggest: "Utlös {name} och kontrollera att den uppdateras i Home Assistant.", openDevice: "Öppna enheten", viewActivity: "Visa aktivitet och ångra", activityEmpty: "Inget gjort än – byten, namnbyten och växlingar visas här, redo att ångras.",
     leftMaybe: "Kanske borta",
     leftMaybeHint: "Kan också vara en enhet som är avstängd, t.ex. en Chromecast eller TV – ta bara bort det du vet är borta.",
     refsTabLinks: "Döda hänvisningar",
@@ -1376,6 +1400,12 @@ const TEXT = {
     dryBack: "Tillbaka",
   },
   nl: {
+    pfReviewTitle: "Een opgeschreven apparaat verhuizen", pfPairs: "Entiteit-ID's die het terugkrijgt", pfTaken: "elders in gebruik – blijft ongemoeid", pfSkippedTitle: "Niet verhuisd", pfTranslate: "Knoptriggers worden vertaald naar de nieuwe integratie.",
+    bulkStale: "De namen zijn veranderd sinds het voorbeeld – bekijk eerst opnieuw het voorbeeld.", ghostUnmatched: "Sommige toepassingen kunnen niet veilig gekoppeld worden – pas ze eerst zelf aan. Er is niets gewijzigd.",
+    // Ghosts, proof, bulk rename, energy.
+    ghostsTab: "Verwijderd, nog gebruikt", ghostsTitle: "Al verwijderde apparaten die nog gebruikt worden", ghostsHint: "Automatiseringen en scripts die nog naar een apparaat wijzen dat niet meer bestaat. Laat ze naar het apparaat wijzen dat zijn plaats innam.", ghostsNone: "Geen automatisering of script gebruikt een verwijderd apparaat.", ghostNotice: "Verwijderde apparaten nog gebruikt: {n}", ghostName: "Verwijderd apparaat", ghostWhat: "Gebruikt voor", ghostWhere: "Gebruikt in", ghostPoint: "Naar een nieuw apparaat laten wijzen", ghostPick: "Welk apparaat neemt zijn plaats in?", ghostUses: "{n} automatiseringen en scripts gaan naar {name} wijzen.", ghostMatched: "{m} triggers en voorwaarden gekoppeld aan zijn entiteiten.", ghostLeft: "Zelf controleren", ghostApply: "Naar {name} laten wijzen", ghostDone: "Wijst nu naar {name}. Kan ongedaan gemaakt worden.", ghostUndone: "Ongedaan gemaakt – de oude regels zijn terug.", ghostUndoList: "Onlangs naar een nieuw apparaat laten wijzen", ghostErr: "Dat lukte niet ({e}). Zoek opnieuw.", verifyTitle: "Bewijs dat het werkt", verifyWaiting: "wacht tot het zich meldt", verifyReported: "gemeld", verifyAll: "Elke entiteit heeft zich sinds de vervanging gemeld.", verifyStopped: "Na 2 minuten gestopt met controleren. Activeer het apparaat en controleer opnieuw.", verifyAgain: "Opnieuw controleren", verifyChecking: "Controleert elke 10 seconden…", triggerNotOffered: "Het nieuwe apparaat biedt deze trigger niet – controleer de automatisering", triggerNoMatch: "Geen passende trigger op het nieuwe apparaat – controleer de automatisering", energyContinues: "Het energiedashboard gaat verder vanaf {hour}, totalen blijven behouden", energyNext: "het volgende hele uur", energyNumbers: "{entity}: oude meter {before} {unit} → nieuwe meter {after} {unit}", energyJumpOut: "{entity}: de sprong van {amount} {unit} wordt eruit gehaald", bulkStart: "Meerdere hernoemen", bulkPick: "Kies de apparaten om te hernoemen", bulkNext: "Volgende ({n})", bulkTitle: "{n} apparaten hernoemen", bulkPreview: "Voorbeeld", bulkDo: "{n} hernoemen", bulkLine: "{n} entiteit-ID's veranderen, {p} plekken worden bijgewerkt", bulkSame: "Zelfde naam – overgeslagen", bulkFailed: "Niet hernoemd: {e}", bulkDoneLine: "Hernoemd – {n} entiteit-ID's", bulkHint: "Ze worden een voor een hernoemd. Helpers en je eigen YAML-bestanden worden hier niet gewijzigd – het voorbeeld toont wat je zelf moet aanpassen.", bulkWorking: "Hernoemt {i} van {n}…",
+    // Redesign (stepper, Tools menu, review, receipt).
+    tools: "Hulpmiddelen", toolsActivity: "Activiteit en ongedaan maken", toolsChecks: "Apparaatcontrole", toolsRename: "Apparaat hernoemen", toolsStats: "Statistieken", toolsCleanup: "Opruimen", toolsMore: "Meer hulpmiddelen", startSub: "Koppel het nieuwe apparaat eerst in Home Assistant.", stepReview: "Controleren", stepsLabel: "Stappen", stepGo: "Terug naar stap {n}: {name}", filterBtn: "Filteren op integratie", pairFirst: "Zie je het nieuwe apparaat niet? Koppel het eerst in Home Assistant en vernieuw dan.", refreshDevices: "Apparaten vernieuwen", noDevices: "Nog geen apparaten. Voeg er een toe in Home Assistant en vernieuw dan.", noEligible: "Nog geen apparaat kan het overnemen. Koppel het nieuwe apparaat eerst in Home Assistant.", noHits: "Geen apparaten gevonden.", clearFilters: "Filters wissen", moreHits: "{n} van {t} getoond – zoek om de rest te vinden.", devicesFound: "{n} apparaten", loading: "Laden…", deadNotice: "Apparaten zonder verbinding: {n}", reviewTitle: "Vervanging controleren", matchesTitle: "Entiteiten", matchedOf: "{m} van {t} gekoppeld", editMatches: "Koppelingen wijzigen", doneEditing: "Klaar", noMatch: "Geen tegenhanger – wordt verwijderd", matchMore: "+{n} meer", whatMoves: "Wat er meegaat", movesAutomations: "Automatiseringen, scripts en scènes", movesDashboards: "Dashboards", movesHistory: "Geschiedenis", movesButtons: "Knoptriggers", refsToUpdate: "{n} verwijzingen bij te werken", refToUpdate: "1 verwijzing bij te werken", refsNoUpdate: "Niets bij te werken", buttonsToTranslate: "{n} te vertalen", historyContinues: "Gaat verder op {n} entiteit-ID's", needsAttention: "Vraagt aandacht", exactChanges: "Precieze ID's, scripts, scènes, triggers, instellingen en YAML", optionsTitle: "Opties", previewLoading: "Nagaan wat er verandert…", previewReady: "Voorbeeld klaar.", previewFailed: "Kon geen voorbeeld maken: {e}", retryPreview: "Voorbeeld opnieuw proberen", replaceDevice: "Apparaat vervangen", doneReplaced: "{name} vervangen", doneAttention: "Vervanging vraagt aandacht", receiptTitle: "Wat er gedaan is", receiptIds: "{n} entiteit-ID's overgenomen met hun geschiedenis", receiptOpen: "Nog te doen", checkSuggest: "Activeer {name} en controleer dat het bijwerkt in Home Assistant.", openDevice: "Apparaat openen", viewActivity: "Activiteit en ongedaan maken bekijken", activityEmpty: "Nog niets gedaan – vervangingen, hernoemingen en wissels verschijnen hier, klaar om ongedaan te maken.",
     leftMaybe: "Misschien weg",
     leftMaybeHint: "Kan ook een uitgeschakeld apparaat zijn, bijv. een Chromecast of tv – verwijder alleen wat zeker weg is.",
     refsTabLinks: "Dode verwijzingen",
@@ -1803,6 +1833,48 @@ class ReplaceDevicePanel extends HTMLElement {
     this.leftovers = null;
     this.leftSelected = new Set();
     this.refLimit = 12;
+    // Redesign: the device list is loading until the first answer; the Tools menu; the review's live preview.
+    this.loaded = false;
+    this.pickMode = "";
+    this.menuOpen = false;
+    this.filterOpen = false;
+    this.editMatches = false;
+    this.preview = null;
+    this.previewFor = null;
+    this.previewLoading = null;
+    this.previewErr = "";
+    this.applying = false;
+    // Deleted devices still used (ghosts.py), bulk rename, and the done screen's proof.
+    this.ghosts = null;
+    this.ghostUndos = [];
+    this.bulk = null;
+    this.verify = null;
+    // One polite live region, kept between renders, for loading and results.
+    this._live = document.createElement("div");
+    this._live.className = "sr-only";
+    this._live.setAttribute("role", "status");
+    this._live.setAttribute("aria-live", "polite");
+    this._docClick = (e) => {
+      if (!this.menuOpen) return;
+      if (e.composedPath().some((el) => el.classList?.contains("tools-wrap"))) return;
+      this.menuOpen = false;
+      this.render();
+    };
+  }
+
+  connectedCallback() {
+    document.addEventListener("click", this._docClick);
+  }
+
+  disconnectedCallback() {
+    document.removeEventListener("click", this._docClick);
+    clearTimeout(this._verT);
+  }
+
+  announce(msg) {
+    clearTimeout(this._liveT);
+    this._live.textContent = "";
+    this._liveT = setTimeout(() => (this._live.textContent = msg || ""), 80);
   }
 
   // What the user ticked in the test run: their own files and other integrations' settings.
@@ -1902,7 +1974,10 @@ class ReplaceDevicePanel extends HTMLElement {
     const first = !this._hass;
     this._hass = hass;
     if (this._sup) this._sup.hass = hass;
-    if (first) this.load();
+    if (first) {
+      this.render();  // row placeholders while the devices load
+      this.load();
+    }
     const menu = this.shadowRoot.querySelector("ha-menu-button");
     if (menu) menu.hass = hass;
   }
@@ -1932,16 +2007,23 @@ class ReplaceDevicePanel extends HTMLElement {
 
   async load() {
     try {
-      const [devices, history, pf] = await Promise.all([this.ws("devices"), this.ws("history"), this.ws("plan_first_list").catch(() => ({ items: [] }))]);
+      const [devices, history, pf, ghosts] = await Promise.all([this.ws("devices"), this.ws("history"), this.ws("plan_first_list").catch(() => ({ items: [] })),
+        this.ws("ghosts").catch(() => null)]);
+      if (ghosts) {
+        this.ghosts = ghosts.ghosts || [];
+        this.ghostUndos = ghosts.undo || [];
+      }
       this.devices = devices.devices;
       this.pfItems = pf.items || [];
       this.historyItems = history.history;
       this.reloadFailed = history.reload_failed || {};
       this.error = "";
-
+      if (!this.loaded && ["home", "pick"].includes(this.view)) this.announce(this.t("devicesFound", { n: this.devices.length }));
     } catch (e) {
       this.error = this.t("error", { e: e.message || e.code || e });
+      this.announce(this.error);
     }
+    this.loaded = true;
     this.render();
   }
 
@@ -1973,32 +2055,90 @@ class ReplaceDevicePanel extends HTMLElement {
       this.mapping = { ...this.plan.mapping };
       this.view = "match";
       this.error = "";
+      this.editMatches = false;
+      this.preview = null;
+      this.previewFor = null;
+      this._focus = true;
     } catch (e) {
       this.error = this.t("error", { e: e.message || e.code });
       this.view = back;
     }
     this.planning = false;
     this.render();
+    if (this.view === "match") this.refreshPreview();
+  }
+
+  // The review's preview: the existing test run (dry_run), redone whenever the matches or options change.
+  previewKey() {
+    return JSON.stringify([this.oldId, this.newId, this.mapping, this.removeOld, Boolean(this.plan?.new?.z2m && this.renameZ2m)]);
+  }
+
+  mappingValid() {
+    const picked = Object.values(this.mapping || {}).filter(Boolean);
+    return picked.length === new Set(picked).size;
+  }
+
+  previewReady() {
+    return Boolean(this.preview && this.previewFor === this.previewKey() && !this.previewLoading && !this.previewErr && this.mappingValid());
+  }
+
+  async refreshPreview() {
+    if (this.view !== "match" || !this.plan) return;
+    if (!this.mappingValid()) {
+      this.previewLoading = null;
+      this.error = this.t("duplicate");
+      this.announce(this.error);
+      return this.render();
+    }
+    const key = this.previewKey();
+    this.previewLoading = key;
+    this.previewErr = "";
+    this.render();
+    this.announce(this.t("previewLoading"));
+    try {
+      const r = await this.ws("dry_run", { old: this.oldId, new: this.newId, mapping: this.mapping, remove_old: this.removeOld, rename_z2m: Boolean(this.plan.new.z2m && this.renameZ2m) });
+      if (this.previewLoading !== key) return;
+      this.preview = r;
+      this.previewFor = key;
+      // The review shows the YAML lines it would change, so "Fix my own YAML files" may be sent.
+      this.yamlSeen = (r.own_yaml?.files || []).length > 0;
+      this.announce(this.t("previewReady"));
+    } catch (e) {
+      if (this.previewLoading !== key) return;
+      this.previewErr = this.t("previewFailed", { e: e.message || e.code || e });
+      this.announce(this.previewErr);
+    }
+    this.previewLoading = null;
+    if (this.view === "match") this.render();
   }
 
   async doReplace() {
-    const picked = Object.values(this.mapping).filter(Boolean);
-    if (picked.length !== new Set(picked).size) {
+    if (this.applying) return;  // never twice
+    if (!this.mappingValid()) {
       this.error = this.t("duplicate");
       return this.render();
     }
-    this.view = "working";
+    if (!this.previewReady()) return;
+    // Stays on the review (button busy), so a failure keeps every choice right where it was.
+    this.applying = true;
     this.render();
+    this.announce(this.t("working"));
     try {
       this.result = await this.ws("replace", { old: this.oldId, new: this.newId, mapping: this.mapping, remove_old: this.removeOld, rename_z2m: Boolean(this.plan.new.z2m && this.renameZ2m), fix: this.pickedFix() });
       this.result.name = this.plan.old.name;
+      this.result.new_id = this.newId;
       this.view = "done";
       this.error = "";
+      this._focus = true;
+      this.announce(this.t("doneReplaced", { name: this.result.name }));
     } catch (e) {
       this.view = "match";
       this.error = this.t("error", { e: e.message || e.code });
+      this.announce(this.error);
     }
+    this.applying = false;
     this.render();
+    if (this.view === "done") this.startVerify();
     this.load();
   }
 
@@ -2014,7 +2154,7 @@ class ReplaceDevicePanel extends HTMLElement {
   async undo(id, batch) {
     try {
       await this.ws("undo", batch ? { batch } : { record: id });
-      this.view = "home";
+      if (this.view !== "activity") this.view = "home";
     } catch (e) {
       this.error = this.t("error", { e: e.message || e.code });
     }
@@ -2062,8 +2202,77 @@ class ReplaceDevicePanel extends HTMLElement {
       <div class="actions"><button class="ghost" data-act="home">${this.t("back")}</button></div>`;
   }
 
-  homeView() {
-    const leftovers = this.devices.filter((d) => d.moved_to);
+  // ---------- the main path: Replace a device in 3 steps ----------
+
+  stepper(n) {
+    const names = [this.t("old"), this.t("new"), this.t("stepReview")];
+    const items = names.map((name, i) => {
+      const k = i + 1;
+      const state = k < n ? "done" : k === n ? "now" : "todo";
+      const inner = `<span class="st-dot">${k < n ? '<ha-icon icon="mdi:check"></ha-icon>' : k}</span><span class="st-label">${esc(name)}</span>`;
+      // Steps already done can be gone back to.
+      const back = k < n ? (k === 1 ? "changeOld" : "back") : "";
+      return `<li class="st ${state}" ${k === n ? 'aria-current="step"' : ""}>${back
+        ? `<button class="st-btn" data-act="${back}" aria-label="${esc(this.t("stepGo", { n: k, name }))}">${inner}</button>`
+        : `<span class="st-btn">${inner}</span>`}</li>`;
+    }).join("");
+    return `<ol class="stepper" aria-label="${esc(this.t("stepsLabel"))}">${items}</ol>`;
+  }
+
+  pageHead(step) {
+    return `<div class="page-head"><h1 class="title">${esc(this.t("start"))}</h1>${step === 1 ? `<p class="muted sub">${esc(this.t("startSub"))}</p>` : ""}</div>${this.stepper(step)}`;
+  }
+
+  // Quiet one-line notices on the start page: a plan with devices ready, devices without contact.
+  startNotices() {
+    const ready = (this.pfItems || []).filter((x) => x.status === "ready");
+    const waiting = (this.pfItems || []).filter((x) => x.status === "waiting");
+    const dead = this.devices.filter((d) => d.dead && !d.moved_to && !d.hidden);
+    const row = (act, k, icon, text, tone) => `<button class="notice ${tone}" data-act="${act}" ${k ? `data-k="${k}"` : ""}><ha-icon icon="${icon}"></ha-icon><span class="grow">${esc(text)}</span><ha-icon class="chev" icon="mdi:chevron-right"></ha-icon></button>`;
+    return [
+      ready.length ? row("pfOpen", "", "mdi:clipboard-list-outline", this.t("pfHome", { r: ready.length, w: waiting.length }), "ok") : "",
+      dead.length ? row("tool", "checks", "mdi:lan-disconnect", this.t("deadNotice", { n: dead.length }), "bad") : "",
+      this.ghosts?.length ? row("tool", "ghosts", "mdi:ghost-outline", this.t("ghostNotice", { n: this.ghosts.length }), "bad") : "",
+    ].join("");
+  }
+
+  // The Tools menu in the header: everything that isn't the main path.
+  toolsMenu() {
+    const needs = this.historyItems.filter((h) => !h.undone && !h.done && (h.todo?.buttons || h.todo?.ids)).length;
+    const dead = this.devices.filter((d) => d.dead && !d.moved_to && !d.hidden).length;
+    const left = this.devices.filter((d) => d.moved_to).length + (this.refs ? this.refs.filter((r) => !r.ignored).length : 0) + (this.ghosts?.length || 0);
+    const item = (k, icon, label, n, tone = "amber") => `<button role="menuitem" data-act="tool" data-k="${k}"><ha-icon icon="${icon}"></ha-icon><span class="grow">${esc(label)}</span>${n ? `<span class="count ${tone}">${n}</span>` : ""}</button>`;
+    return `<div class="menu" role="menu" aria-label="${esc(this.t("tools"))}">
+      ${item("activity", "mdi:history", this.t("toolsActivity"), needs)}
+      ${item("checks", "mdi:shield-check-outline", this.t("toolsChecks"), dead, "red")}
+      ${item("rename", "mdi:pencil-outline", this.t("toolsRename"))}
+      ${item("stats", "mdi:chart-line", this.t("toolsStats"))}
+      ${item("cleanup", "mdi:broom", this.t("toolsCleanup"), left)}
+      ${item("more", "mdi:dots-horizontal", this.t("toolsMore"))}</div>`;
+  }
+
+  // ---------- Tools: Activity & undo ----------
+
+  activityView() {
+    const rows = [];
+    const open = (h) => !h.undone && !h.done && (h.todo?.buttons || h.todo?.ids);
+    const needs = this.historyItems.filter(open);
+    for (const h of this.historyItems.filter((x) => !open(x))) {
+      const last = rows[rows.length - 1];
+      if (h.batch && last?.batch === h.batch) last.items.push(h);
+      else rows.push({ batch: h.batch, items: [h] });
+    }
+    const history = rows.map((g) => (g.items.length > 1 ? this.batchRow(g) : this.historyRow(g.items[0]))).join("");
+    return `<h1 class="title" tabindex="-1" data-focus>${esc(this.t("toolsActivity"))}</h1>
+      ${needs.length ? `<h2 class="sec">${this.t("needsAction")} <span class="count amber">${needs.length}</span></h2><div class="card list">${needs.map((h) => this.historyRow(h)).join("")}</div>` : ""}
+      ${history ? `<h2 class="sec" id="history">${esc(this.t(needs.length ? "historyDone" : "historyAll", { n: this.historyItems.length - needs.length }))}</h2><div class="card list">${history}</div>
+        <p class="muted small">${esc(this.t("undoHint"))}</p>`
+        : needs.length ? "" : `<div class="card empty"><ha-icon icon="mdi:history"></ha-icon>${esc(this.t("activityEmpty"))}</div>`}`;
+  }
+
+  // ---------- Tools: Device checks (no contact, hidden ones) ----------
+
+  checksView() {
     const quiet = this.devices.filter((d) => d.dead && !d.moved_to).sort((a, b) => (b.twins?.length || 0) - (a.twins?.length || 0));
     const shown = quiet.filter((d) => !d.hidden);
     const hidden = quiet.filter((d) => d.hidden);
@@ -2079,17 +2288,17 @@ class ReplaceDevicePanel extends HTMLElement {
             <div class="dot ${d.hidden ? "grey" : "red"}"></div>
             <div class="grow">
               <div class="dev-name">${esc(d.name)}</div>
-              <div class="muted">${esc([d.area, d.model, d.integration_title].filter(Boolean).join(" · "))}</div>
+              <div class="muted small">${esc([d.area, d.model, d.integration_title].filter(Boolean).join(" · "))}</div>
               <div class="muted small">${esc(this.t("deadFor", { t: d.dead_since ? this.ago(d.dead_since) : "?" }))}</div>
             </div>
           </div>
           ${why}
           ${twin ? `
             <div class="twin"><ha-icon icon="mdi:auto-fix"></ha-icon><div class="grow"><div class="small muted">${this.t("twin")}</div><b>${esc(twin.name)}</b></div></div>
-            <button class="primary full" data-act="plan" data-old="${d.id}" data-new="${twin.id}">${esc(this.t("replaceWith", { name: twin.name }))}</button>` : ""}
+            <button class="primary full" data-act="plan" data-old="${esc(d.id)}" data-new="${esc(twin.id)}">${esc(this.t("replaceWith", { name: twin.name }))}</button>` : ""}
           <div class="card-links">
-            ${twin ? "" : `<button class="link" data-act="pick" data-old="${d.id}">${this.t("pickReplacement")}</button>`}
-            <button class="link" data-act="${d.hidden ? "unhide" : "hide"}" data-id="${d.id}">${this.t(d.hidden ? "unhide" : "hide")}</button>
+            ${twin ? "" : `<button class="link" data-act="pick" data-old="${esc(d.id)}">${this.t("pickReplacement")}</button>`}
+            <button class="link" data-act="${d.hidden ? "unhide" : "hide"}" data-id="${esc(d.id)}">${this.t(d.hidden ? "unhide" : "hide")}</button>
           </div>
         </div>`;
     };
@@ -2100,38 +2309,338 @@ class ReplaceDevicePanel extends HTMLElement {
       ? `<p class="center-link"><button class="link" data-act="toggleHidden">${this.t(this.showHidden ? "hideHidden" : "showHidden", { n: hidden.length })}</button></p>
          ${this.showHidden ? `<div class="grid">${hidden.map(card).join("")}</div>` : ""}`
       : "";
-    const rows = [];
-    const open = (h) => !h.undone && !h.done && (h.todo?.buttons || h.todo?.ids);
-    const needs = this.historyItems.filter(open);
-    for (const h of this.historyItems.filter((x) => !open(x))) {
-      const last = rows[rows.length - 1];
-      if (h.batch && last?.batch === h.batch) last.items.push(h);
-      else rows.push({ batch: h.batch, items: [h] });
-    }
-    const history = rows.map((g) => (g.items.length > 1 ? this.batchRow(g) : this.historyRow(g.items[0]))).join("");
-    return `${this.pfHomeCard()}
-      <div class="hero card">
-        <div class="hero-icon"><ha-icon icon="mdi:swap-horizontal-circle"></ha-icon></div>
-        <div class="grow"><h2>${this.t("heroTitle")}</h2><p class="muted">${this.t("heroText")}</p>
-        <div class="btns"><button class="primary" data-act="pick">${this.t("start")}</button>
-        <button class="ghost" data-act="migrate"><ha-icon icon="mdi:transfer"></ha-icon>${this.t("migrateStart")}</button>
-        <button class="ghost" data-act="pfOpen"><ha-icon icon="mdi:clipboard-list-outline"></ha-icon>${this.t("pfStart")}</button>
-        <button class="ghost" data-act="renameStart"><ha-icon icon="mdi:rename"></ha-icon>${this.t("renameStart")}</button>
-        ${this.devices.some((d) => d.integration === "mobile_app") ? `<button class="ghost" data-act="phoneStart"><ha-icon icon="mdi:cellphone-arrow-down"></ha-icon>${this.t("phoneStart")}</button>` : ""}
-        <button class="ghost" data-act="swapStart"><ha-icon icon="mdi:swap-horizontal-bold"></ha-icon>${this.t("swapStart")}</button>
-        <button class="ghost" data-act="copyStart"><ha-icon icon="mdi:content-copy"></ha-icon>${this.t("copyStart")}</button>
-        ${this.historyItems.length ? `<button class="ghost" data-act="showHistory"><ha-icon icon="mdi:history"></ha-icon>${this.t("historyBtn")}</button>` : ""}</div></div>
-      </div>
-      ${this.refsCard()}
-      ${leftovers.length ? `<h3>${this.t("leftoversTitle")} <span class="count">${leftovers.length}</span></h3>
-        <p class="muted small section-hint">${this.t("leftoversHint")}</p>
-        <div class="grid">${leftovers.map((d) => this.leftoverCard(d)).join("")}</div>` : ""}
-      <h3>${this.t("dead")} ${shown.length ? `<span class="count">${shown.length}</span>` : ""}</h3>
+    return `<h1 class="title" tabindex="-1" data-focus>${esc(this.t("toolsChecks"))}</h1>
+      <h2 class="sec">${this.t("dead")} ${shown.length ? `<span class="count">${shown.length}</span>` : ""}</h2>
       <p class="muted small section-hint">${this.t("deadHint")}</p>
       <div class="grid">${deadCards}</div>
-      ${hiddenPart}
-      ${needs.length ? `<h3>${this.t("needsAction")} <span class="count amber">${needs.length}</span></h3><div class="card list">${needs.map((h) => this.historyRow(h)).join("")}</div>` : ""}
-      ${history ? `<details class="dmore hist-done" id="history" ${this.histOpen ? "open" : ""}><summary><ha-icon icon="mdi:check-circle"></ha-icon> ${esc(this.t(needs.length ? "historyDone" : "historyAll", { n: this.historyItems.length - needs.length }))}</summary><div class="card list">${history}</div></details>` : ""}`;
+      ${hiddenPart}`;
+  }
+
+  // ---------- Clean-up: devices already deleted, still used (ghosts.py) ----------
+
+  ghostChips(uses) {
+    return (uses || []).map((u) => `<span class="chip sm"><ha-icon icon="${u.kind === "script" ? "mdi:script-text-outline" : "mdi:robot-outline"}"></ha-icon>${esc(u.name)}</span>`).join("");
+  }
+
+  ghostsView() {
+    if (!this.ghosts) return `${this.refsTabs()}<div class="card working"><div class="spinner"></div><p>${this.t("refsScanning")}</p></div>`;
+    const row = (g) => `<div class="card ghost-card">
+        <div class="dev-head"><ha-icon class="gh-ic" icon="mdi:ghost-outline"></ha-icon>
+          <div class="grow"><div class="dev-name">${esc(this.t("ghostName"))}</div><code>${esc(g.device_id)}</code></div></div>
+        ${g.what?.length ? `<div class="small muted ref-used">${esc(this.t("ghostWhat"))}</div><div class="dchips">${g.what.map((w) => `<span class="chip sm">${esc(pressWords(w, (this._hass?.language || "en").split("-")[0]) || w)}</span>`).join("")}</div>` : ""}
+        <div class="small muted ref-used">${esc(this.t("ghostWhere"))}</div><div class="dchips">${this.ghostChips(g.uses)}</div>
+        <div class="btns ref-btns"><button class="primary" data-act="ghostPoint" data-id="${esc(g.device_id)}"><ha-icon icon="mdi:link-variant"></ha-icon>${esc(this.t("ghostPoint"))}</button></div></div>`;
+    return `${this.refsTabs()}
+      <div class="hero card"><div class="hero-icon"><ha-icon icon="mdi:ghost-outline"></ha-icon></div><div class="grow"><h2>${esc(this.t("ghostsTitle"))}</h2>
+        <p class="muted">${esc(this.t("ghostsHint"))}</p>
+        <div class="btns"><button class="ghost" data-act="ghostScan"><ha-icon icon="mdi:refresh"></ha-icon>${this.t("refsRescan")}</button></div></div></div>
+      ${this.refNote ? `<div class="card ok-note"><ha-icon icon="mdi:check-circle"></ha-icon>${esc(this.refNote)}</div>` : ""}
+      ${this.ghosts.length ? this.ghosts.map(row).join("") : `<div class="card empty"><ha-icon icon="mdi:check-circle"></ha-icon>${esc(this.t("ghostsNone"))}</div>`}
+      ${this.ghostUndos.length ? `<h2 class="sec">${esc(this.t("ghostUndoList"))}</h2><div class="card list">${this.ghostUndos.map((u) => `<div class="hist"><ha-icon icon="mdi:link-variant"></ha-icon>
+        <div class="grow"><b>${esc(this.t("ghostName"))}</b><div class="mono muted small">${esc(String(u.uses ?? ""))}</div></div>
+        <button class="ghost small-btn" data-act="ghostUndo" data-id="${esc(String(u.index))}">${this.t("undo")}</button></div>`).join("")}</div>` : ""}`;
+  }
+
+  // One ghost pointed at a new device: the preview, then the change (with undo).
+  ghostView() {
+    const g = this.ghost;
+    const name = this.device(g.new)?.name || "";
+    const head = `<h1 class="title" tabindex="-1" data-focus>${esc(this.t("ghostPoint"))}</h1>
+      <div class="card swapcard">
+        <div class="sw-side"><div class="muted small">${esc(this.t("ghostName"))}</div><code>${esc(g.gone)}</code></div>
+        <ha-icon class="sw-arrow" icon="mdi:arrow-right"></ha-icon>
+        <div class="sw-side"><div class="muted small">${esc(this.t("new"))}</div><div class="dev-name">${esc(name)}</div></div></div>`;
+    if (!g.plan) return `${head}<div class="card" aria-busy="true"><div class="skel-list in">${'<div class="skel-row"><span class="skel w60"></span><span class="skel w40"></span></div>'.repeat(3)}</div></div>`;
+    const p = g.plan;
+    if (p.error) return `${head}<div class="card error" role="alert"><ha-icon icon="mdi:alert-circle"></ha-icon>${esc(this.t("ghostErr", { e: p.error }))}</div>
+      <div class="actions"><button class="ghost" data-act="tool" data-k="ghosts">${this.t("back")}</button></div>`;
+    if (g.done) {
+      return `${head}<div class="card"><p class="ok-line"><ha-icon icon="mdi:check-circle"></ha-icon>${esc(g.undone ? this.t("ghostUndone") : this.t("ghostDone", { name }))}</p></div>
+        <div class="actions">${g.undone || g.done.undo == null ? "" : `<button class="ghost" data-act="ghostUndo" data-id="${esc(String(g.done.undo))}">${this.t("undo")}</button>`}
+          <button class="primary" data-act="tool" data-k="ghosts">${this.t("home")}</button></div>`;
+    }
+    return `${head}
+      <div class="card"><div class="checks">
+        <div class="check-line c-ok"><ha-icon icon="mdi:check-circle"></ha-icon><span>${esc(this.t("ghostUses", { n: (p.uses || []).length, name }))}</span></div>
+        <div class="check-line c-ok"><ha-icon icon="mdi:check-circle"></ha-icon><span>${esc(this.t("ghostMatched", { m: p.matched ?? 0 }))}</span></div></div>
+        <div class="dchips">${this.ghostChips(p.uses)}</div></div>
+      ${(p.left || []).length ? `<h2 class="sec"><ha-icon class="warn-text" icon="mdi:alert"></ha-icon>${esc(this.t("ghostLeft"))}</h2>
+        <div class="card warn"><div class="checks">${p.left.map((x) => `<div class="check-line c-warn"><ha-icon icon="mdi:alert"></ha-icon><span>${esc(x)}</span></div>`).join("")}</div></div>` : ""}
+      ${p.unmatched ? `<div class="card error" role="alert"><div class="checks"><div class="check-line c-bad"><ha-icon icon="mdi:alert-octagon"></ha-icon><span>${esc(this.t("ghostUnmatched"))}</span></div>
+        ${p.unmatched.map((x) => `<div class="check-line c-warn"><ha-icon icon="mdi:alert"></ha-icon><span>${esc(x)}</span></div>`).join("")}</div></div>
+        <div class="actions"><button class="ghost" data-act="tool" data-k="ghosts">${this.t("back")}</button></div>` : `<div class="actions sticky review-bar">
+        <button class="primary big wide" data-act="ghostApply" ${g.busy ? 'disabled aria-busy="true"' : ""}>${g.busy ? '<span class="btn-spin" aria-hidden="true"></span>' : '<ha-icon icon="mdi:link-variant"></ha-icon>'}${esc(this.t("ghostApply", { name }))}</button>
+        <button class="ghost" data-act="tool" data-k="ghosts">${this.t("cancel")}</button></div>`}`;
+  }
+
+  async ghostPreview(newId) {
+    this.ghost = { gone: this.ghostGone, new: newId, plan: null };
+    this.view = "ghost";
+    this._focus = true;
+    this.render();
+    try {
+      this.ghost.plan = await this.ws("ghost_reconnect", { gone: this.ghost.gone, new: newId });
+    } catch (e) {
+      this.ghost.plan = { error: e.message || e.code || e };
+    }
+    this.render();
+  }
+
+  async ghostApply() {
+    const g = this.ghost;
+    if (!g || g.busy || g.done) return;
+    g.busy = true;
+    this.render();
+    try {
+      const r = await this.ws("ghost_reconnect", { gone: g.gone, new: g.new, apply: true });
+      if (r.error === "unmatched") g.plan = { ...g.plan, unmatched: r.left || [] };
+      else if (r.error) g.plan = { error: r.error };
+      else g.done = r;
+      this.announce(r.error === "unmatched" ? this.t("ghostUnmatched") : r.error ? this.t("ghostErr", { e: r.error }) : this.t("ghostDone", { name: this.device(g.new)?.name || "" }));
+    } catch (e) {
+      this.error = this.t("error", { e: e.message || e.code || e });
+    }
+    g.busy = false;
+    this.render();
+    this.load();
+  }
+
+  async ghostUndo(index) {
+    try {
+      const r = await this.ws("ghost_undo", { index: Number(index) });
+      if (this.view === "ghost" && this.ghost) this.ghost.undone = r.undone;
+      else this.refNote = r.undone ? this.t("ghostUndone") : "";
+    } catch (e) {
+      this.error = this.t("error", { e: e.message || e.code || e });
+    }
+    await this.load();
+  }
+
+  // ---------- Rename several devices in one go (rename_dry_run / rename, one after the other) ----------
+
+  bulkView() {
+    const b = this.bulkRun;
+    const ids = b.ids;
+    const busy = b.busy;
+    const line = (id) => {
+      const d = this.device(id) || {};
+      const dry = b.dry?.[id];
+      const done = b.done?.[id];
+      const places = (r) => (r.users || []).length + (r.dashboards || []).length + (r.integrations || []).length + (r.yaml || []).length + (r.energy ? 1 : 0) + (r.esphome || []).length;
+      const status = done ? (done.error ? `<p class="small red-text">${esc(this.t("bulkFailed", { e: done.error }))}</p>`
+          : done.skipped ? `<p class="small muted">${esc(this.t("bulkSame"))}</p>`
+          : `<p class="small ok-text"><ha-icon icon="mdi:check-circle"></ha-icon> ${esc(this.t("bulkDoneLine", { n: done.entities.length }))}</p>`)
+        : dry ? (dry.error ? `<p class="small red-text">${esc(this.t("bulkFailed", { e: dry.error }))}</p>`
+          : dry.skipped ? `<p class="small muted">${esc(this.t("bulkSame"))}</p>`
+          : `<p class="small muted">${esc(this.t("bulkLine", { n: dry.entities.length, p: places(dry) }))}</p>
+            ${dry.entities.length || places(dry) ? `<details class="dmore"><summary>${esc(this.t("exactChanges"))}</summary>
+              ${dry.entities.length ? `<div class="drows">${dry.entities.map((c) => `<div class="drow"><ha-icon icon="${DOMAIN_ICON[c.from.split(".")[0]] || "mdi:shape"}"></ha-icon><div class="grow"><div class="mono small">${esc(c.from)} → ${esc(c.to)}</div></div></div>`).join("")}</div>` : ""}
+              ${this.renamePlaces(dry)}</details>` : ""}`) : "";
+      return `<div class="card bulk-row">
+        <label class="muted small" for="bulkname-${esc(id)}">${esc(d.name || id)}${d.area ? ` · ${esc(d.area)}` : ""}</label>
+        <input id="bulkname-${esc(id)}" class="name-input" type="text" data-bulkname="${esc(id)}" value="${esc(b.names[id] ?? d.name ?? "")}" autocomplete="off" ${b.done || b.busy ? "disabled" : ""}>
+        ${status}
+        ${done && !done.error && !done.skipped && done.id ? `<button class="ghost small-btn" data-act="undo" data-id="${esc(done.id)}">${this.t("undo")}</button>` : ""}</div>`;
+    };
+    const ready = b.dry && !b.done && ids.some((id) => b.dry[id] && !b.dry[id].error && !b.dry[id].skipped);
+    const n = b.dry ? ids.filter((id) => b.dry[id] && !b.dry[id].error && !b.dry[id].skipped).length : ids.length;
+    return `<h1 class="title" tabindex="-1" data-focus>${esc(this.t("bulkTitle", { n: ids.length }))}</h1>
+      <p class="muted small">${esc(this.t("bulkHint"))}</p>
+      ${b.stale ? `<div class="card error" role="alert"><ha-icon icon="mdi:alert-circle"></ha-icon>${esc(this.t("bulkStale"))}</div>` : ""}
+      ${ids.map(line).join("")}
+      <div class="actions sticky">
+        ${b.done ? `<button class="primary big" data-act="home">${this.t("home")}</button>`
+          : `<button class="ghost" data-act="bulkDry" ${busy ? "disabled" : ""}><ha-icon icon="mdi:test-tube"></ha-icon>${esc(this.t("bulkPreview"))}</button>
+             <button class="primary big" data-act="bulkDo" ${ready && !busy ? "" : "disabled"}>${busy ? '<span class="btn-spin" aria-hidden="true"></span>' : '<ha-icon icon="mdi:rename"></ha-icon>'}${esc(busy || this.t("bulkDo", { n }))}</button>`}</div>`;
+  }
+
+  async bulkRunAll(apply) {
+    const b = this.bulkRun;
+    if (b.busy) return;
+    for (const el of this.shadowRoot.querySelectorAll("input[data-bulkname]")) b.names[el.dataset.bulkname] = el.value;
+    if (apply) {
+      // Only names that were previewed are applied: anything typed since needs a new preview.
+      const changed = !b.previewed || b.ids.some((id) => (b.names[id] ?? "").trim() !== b.previewed[id]);
+      if (changed) {
+        b.dry = null;
+        b.stale = true;
+        this.render();
+        this.announce(this.t("bulkStale"));
+        return;
+      }
+    } else {
+      b.previewed = Object.fromEntries(b.ids.map((id) => [id, (b.names[id] ?? "").trim()]));
+      b.stale = false;
+    }
+    const out = {};
+    for (const [i, id] of b.ids.entries()) {
+      const name = apply ? b.previewed[id] : (b.names[id] ?? "").trim();
+      const was = this.device(id)?.name || "";
+      b.busy = this.t(apply ? "bulkWorking" : "dryWorking", { i: i + 1, n: b.ids.length });
+      this.render();
+      this.announce(b.busy);
+      if (!name || name === was) {
+        out[id] = { skipped: true };
+        continue;
+      }
+      if (apply && !(b.dry?.[id] && !b.dry[id].error && !b.dry[id].skipped)) {
+        out[id] = { skipped: true };
+        continue;
+      }
+      try {
+        out[id] = await this.ws(apply ? "rename" : "rename_dry_run", { device: id, name });
+      } catch (e) {
+        out[id] = { error: e.message || e.code || String(e) };
+      }
+    }
+    b.busy = "";
+    if (apply) b.done = out;
+    else b.dry = out;
+    this.render();
+    if (apply) this.load();
+  }
+
+  // ---------- Done screen: proof that the new device reports ----------
+
+  startVerify() {
+    clearTimeout(this._verT);
+    const id = this.result?.id;
+    if (!id) return;
+    this.verify = { record: id, entities: null, until: Date.now() + 120000, stopped: false };
+    const session = this.verify;
+    const live = () => this.verify === session && this.view === "done" && this.result?.id === id;
+    const tick = async () => {
+      if (!live()) return;
+      let r;
+      try {
+        r = await this.ws("verify", { record: id });
+      } catch (e) {
+        r = { found: false };
+      }
+      if (!live()) return;  // a newer check, or another screen, took over while waiting
+      Object.assign(session, r);
+      const over = session.all || session.found === false || session.undone;
+      if (!over && Date.now() < session.until) this._verT = setTimeout(tick, 10000);
+      else {
+        session.stopped = !session.all;
+        if (session.all) this.announce(this.t("verifyAll"));
+      }
+      this.updateVerify();
+    };
+    tick();
+  }
+
+  verifyInner() {
+    const v = this.verify;
+    if (!v || v.found === false) return "";
+    if (!v.entities) return `<div class="skel-list in">${'<div class="skel-row"><span class="skel w60"></span></div>'.repeat(2)}</div>`;
+    return `<div class="mlines">${v.entities.map((e) => `<div class="mline"><ha-icon class="mstate ${e.reported ? "m-ok" : "m-wait"}" icon="${e.reported ? "mdi:check-circle" : "mdi:timer-sand"}"></ha-icon>
+        <div class="grow"><div class="ename">${esc(e.name)}</div><div class="muted small ell">${e.reported ? `${esc(this.t("verifyReported"))}${e.state != null ? ` · ${esc(e.state)}` : ""}` : esc(this.t("verifyWaiting"))}</div></div></div>`).join("")}</div>
+      ${v.all ? `<p class="ok-line in"><ha-icon icon="mdi:check-circle"></ha-icon>${esc(this.t("verifyAll"))}</p>`
+        : v.stopped ? `<p class="muted small">${esc(this.t("verifyStopped"))}</p><button class="ghost small-btn" data-act="verifyAgain"><ha-icon icon="mdi:refresh"></ha-icon>${esc(this.t("verifyAgain"))}</button>`
+        : `<p class="muted small"><span class="btn-spin inline" aria-hidden="true"></span>${esc(this.t("verifyChecking"))}</p>`}`;
+  }
+
+  updateVerify() {
+    const box = this.shadowRoot.getElementById("verify");
+    if (!box) return;
+    const inner = this.verifyInner();
+    box.closest(".verify-wrap").hidden = !inner;
+    box.innerHTML = inner;
+    box.querySelectorAll("[data-act]").forEach((el) => el.addEventListener("click", () => this.act(el.dataset)));
+  }
+
+  // Plan first: what moving a written-down device to the new one does, before it is done (plan_first_preview).
+  pfReviewView() {
+    const f = this.pfReview;
+    const p = f.plan;
+    const oldName = p?.name || (this.pfItems || []).find((x) => x.id === f.id)?.name || "";
+    const newName = p?.new_name || this.device(f.new)?.name || "";
+    const head = `<h1 class="title" tabindex="-1" data-focus>${esc(this.t("pfReviewTitle"))}</h1>
+      <div class="card swapcard">
+        <div class="sw-side"><div class="muted small">${esc(this.t("old"))}</div><div class="dev-name">${esc(oldName)}</div></div>
+        <ha-icon class="sw-arrow" icon="mdi:arrow-right"></ha-icon>
+        <div class="sw-side"><div class="muted small">${esc(this.t("new"))}</div><div class="dev-name">${esc(newName)}</div></div></div>`;
+    if (f.error && !p) return `${head}<div class="card error" role="alert"><ha-icon icon="mdi:alert-circle"></ha-icon>${esc(f.error)}</div>
+      <div class="actions"><button class="ghost" data-act="pfOpen">${this.t("back")}</button>${p ? "" : `<button class="primary" data-act="pfReviewRetry">${esc(this.t("retryPreview"))}</button>`}</div>`;
+    if (!p) return `${head}<div class="card" aria-busy="true"><div class="skel-list in">${'<div class="skel-row"><span class="skel w60"></span><span class="skel w40"></span></div>'.repeat(3)}</div></div>`;
+    if (f.done) {
+      const r = f.done;
+      const open = r.unresolved || [];
+      return `${head}
+        <div class="card"><div class="checks">
+          <div class="check-line c-ok"><ha-icon icon="mdi:check-circle"></ha-icon><span>${esc(this.t("pfDone", { name: oldName, n: r.renamed ?? 0 }))}</span></div>
+          ${(r.translated || []).length ? `<div class="check-line c-ok"><ha-icon icon="mdi:check-circle"></ha-icon><span>${esc(this.t("triggersDone", { n: r.translated.length }))}</span></div>` : ""}</div></div>
+        ${open.length ? `<h2 class="sec"><ha-icon class="warn-text" icon="mdi:alert"></ha-icon>${esc(this.t("needsAttention"))}</h2>
+          <div class="card warn"><p class="small">${esc(this.t("triggersOpen"))}</p><div class="checks">${open.map((x) => `<div class="check-line c-warn"><ha-icon icon="mdi:alert"></ha-icon><span>${esc(x)}</span></div>`).join("")}</div></div>` : ""}
+        <div class="actions"><button class="ghost" data-act="pfUndo" data-id="${esc(f.id)}">${this.t("pfUndo")}</button><button class="primary big" data-act="pfOpen">${this.t("home")}</button></div>`;
+    }
+    const pairs = (p.pairs || []).map((x) => `<div class="drow ${x.taken ? "warnrow" : ""}"><ha-icon icon="${DOMAIN_ICON[String(x.new).split(".")[0]] || "mdi:shape"}"></ha-icon>
+        <div class="grow"><div class="dname">${esc(x.name || x.old)}</div><div class="mono muted small">${esc(x.new)} → ${esc(x.old)}</div>
+        ${x.taken ? `<span class="tag unsure">${esc(this.t("pfTaken"))}</span>` : ""}</div></div>`).join("");
+    const skipped = (p.skipped || []).map((x) => `<div class="drow gone"><ha-icon icon="mdi:minus-circle-outline"></ha-icon><div class="grow"><div class="dname">${esc(x.name || x.entity_id)}</div><div class="mono muted small">${esc(x.entity_id)}</div></div></div>`).join("");
+    return `${head}
+      <h2 class="sec">${esc(this.t("pfPairs"))} <span class="count grey">${(p.pairs || []).length}</span></h2>
+      <div class="card">${pairs ? `<div class="drows">${pairs}</div>` : `<p class="muted">${this.t("renameNone")}</p>`}</div>
+      ${skipped ? `<h2 class="sec">${esc(this.t("pfSkippedTitle"))}</h2><div class="card"><div class="drows">${skipped}</div></div>` : ""}
+      ${(p.users || []).length ? `<h2 class="sec">${esc(this.t("usedIn"))}</h2><div class="card"><div class="dchips">${p.users.map((u) => `<span class="chip sm"><ha-icon icon="${String(u).startsWith("script") ? "mdi:script-text-outline" : "mdi:robot-outline"}"></ha-icon>${esc(String(u).replace(/^(automation|script|scene): /, ""))}</span>`).join("")}</div></div>` : ""}
+      ${p.translate ? `<p class="hint"><ha-icon icon="mdi:gesture-tap-button"></ha-icon><span>${esc(this.t("pfTranslate"))}</span></p>` : ""}
+      <div class="actions sticky review-bar">
+        ${f.error ? `<div class="bar-error" role="alert"><ha-icon icon="mdi:alert-circle"></ha-icon><span class="grow">${esc(f.error)}</span></div>` : ""}
+        <button class="primary big wide" data-act="pfApply" ${f.busy ? 'disabled aria-busy="true"' : ""}>${f.busy ? '<span class="btn-spin" aria-hidden="true"></span>' : '<ha-icon icon="mdi:swap-horizontal"></ha-icon>'}${esc(f.busy ? this.t("working") : this.t("pfMove"))}</button></div>`;
+  }
+
+  async pfReviewOpen(id, newId) {
+    this.pfReview = { id, new: newId, plan: null };
+    this.view = "pfreview";
+    this._focus = true;
+    this.render();
+    this.announce(this.t("previewLoading"));
+    try {
+      this.pfReview.plan = await this.ws("plan_first_preview", { id, new: newId });
+      this.announce(this.t("previewReady"));
+    } catch (e) {
+      this.pfReview.error = this.t("error", { e: e.message || e.code || e });
+      this.announce(this.pfReview.error);
+    }
+    this.render();
+  }
+
+  async pfApply() {
+    const f = this.pfReview;
+    if (!f?.plan || f.busy || f.done) return;  // never twice
+    f.busy = true;
+    f.error = "";
+    this.render();
+    this.announce(this.t("working"));
+    try {
+      const r = await this.ws("plan_first_apply", { id: f.id, new: f.new });
+      if (r.items) this.pfItems = r.items;
+      f.done = r;
+      this.announce(this.t("pfDone", { name: f.plan.name || "", n: r.renamed ?? 0 }));
+    } catch (e) {
+      f.error = this.t("error", { e: e.message || e.code || e });
+      this.announce(f.error);
+    }
+    f.busy = false;
+    this.render();
+    this.load();
+  }
+
+  // ---------- Tools: More tools ----------
+
+  moreView() {
+    const row = (act, icon, label) => `<button class="navrow" data-act="${act}"><ha-icon icon="${icon}"></ha-icon><span class="grow">${esc(label)}</span><ha-icon class="chev" icon="mdi:chevron-right"></ha-icon></button>`;
+    return `<h1 class="title" tabindex="-1" data-focus>${esc(this.t("toolsMore"))}</h1>
+      ${this.pfHomeCard()}
+      <div class="navlist">
+        ${row("migrate", "mdi:transfer", this.t("migrateStart"))}
+        ${row("pfOpen", "mdi:clipboard-list-outline", this.t("pfStart"))}
+        ${this.devices.some((d) => d.integration === "mobile_app") ? row("phoneStart", "mdi:cellphone-arrow-down", this.t("phoneStart")) : ""}
+        ${row("swapStart", "mdi:swap-horizontal-bold", this.t("swapStart"))}
+        ${row("copyStart", "mdi:content-copy", this.t("copyStart"))}
+        ${row("help", "mdi:lifebuoy", supportText(this._hass, "help"))}
+      </div>`;
   }
 
   sub(key, k) {
@@ -2144,14 +2653,6 @@ class ReplaceDevicePanel extends HTMLElement {
     const code = (this._hass?.language || "en").split("-")[0];
     const lang = TEXT[code] ? code : code === "nb" || code === "nn" || code === "no" ? "da" : "en";
     return (TEXT[lang].refsKind || TEXT.en.refsKind)[k] || k;
-  }
-
-  refsCard() {
-    const open = this.refs ? this.refs.filter((r) => !r.ignored).length : null;
-    return `<div class="card refs-teaser" data-act="refs">
-        <div class="rt-icon"><ha-icon icon="mdi:link-variant-off"></ha-icon></div>
-        <div class="grow"><b>${esc(this.t("refsCard"))}${open ? ` <span class="count amber">${open}</span>` : ""}</b><div class="muted small">${esc(this.t("refsCardText"))}</div></div>
-        <button class="ghost small-btn" data-act="refs">${this.t("refsReview")}</button></div>`;
   }
 
   placeUrl(u) {
@@ -2221,7 +2722,8 @@ class ReplaceDevicePanel extends HTMLElement {
     const n = (x) => (x == null ? "" : ` <span>${x}</span>`);
     return `<div class="fchips tabs-refs">
       <button class="fchip ${this.refTab === "links" ? "on" : ""}" data-act="refTab" data-k="links"><ha-icon icon="mdi:link-variant-off"></ha-icon> ${this.t("refsTabLinks")}${n(this.refs?.filter((r) => !r.ignored).length)}</button>
-      <button class="fchip ${this.refTab === "left" ? "on" : ""}" data-act="refTab" data-k="left"><ha-icon icon="mdi:broom"></ha-icon> ${this.t("refsTabLeft")}${n(this.leftovers?.leftovers.filter((i) => i.sure !== false).length)}</button>
+      <button class="fchip ${this.refTab === "left" ? "on" : ""}" data-act="refTab" data-k="left"><ha-icon icon="mdi:broom"></ha-icon> ${this.t("refsTabLeft")}${n(this.leftovers ? this.leftovers.leftovers.filter((i) => i.sure !== false).length + this.devices.filter((d) => d.moved_to).length : null)}</button>
+      <button class="fchip ${this.refTab === "ghosts" ? "on" : ""}" data-act="refTab" data-k="ghosts"><ha-icon icon="mdi:ghost-outline"></ha-icon> ${this.t("ghostsTab")}${n(this.ghosts?.length)}</button>
       <button class="fchip ${this.refTab === "stats" ? "on" : ""}" data-act="refTab" data-k="stats"><ha-icon icon="mdi:chart-line"></ha-icon> ${this.t("statsTab")}${n(this.orphans?.length)}</button></div>`;
   }
 
@@ -2287,7 +2789,12 @@ class ReplaceDevicePanel extends HTMLElement {
     const maybePart = maybe.length
       ? `<details class="dmore"><summary>${esc(this.t("leftMaybe"))} <span class="count grey">${maybe.length}</span></summary>
           <div class="card left-group"><p class="small muted">${esc(this.t("leftMaybeHint"))}</p>${maybe.map(row).join("")}</div></details>` : "";
-    return `${this.refsTabs()}
+    // Devices already moved whose old integration still knows them (were on the start page before).
+    const moved = this.devices.filter((d) => d.moved_to);
+    const movedPart = moved.length ? `<h3>${this.t("leftoversTitle")} <span class="count">${moved.length}</span></h3>
+        <p class="muted small section-hint">${this.t("leftoversHint")}</p>
+        <div class="grid">${moved.map((d) => this.leftoverCard(d)).join("")}</div>` : "";
+    return `${this.refsTabs()}${movedPart}
       <div class="hero card"><div class="hero-icon"><ha-icon icon="mdi:broom"></ha-icon></div><div class="grow"><h2>${this.t("refsTabLeft")}</h2>
         <p class="muted">${this.t("leftHint")}</p>
         ${this.leftovers.settled ? "" : `<p class="small warn-text"><ha-icon icon="mdi:timer-sand"></ha-icon> ${this.t("leftSettling")}</p>`}
@@ -2301,6 +2808,7 @@ class ReplaceDevicePanel extends HTMLElement {
   refsView() {
     if (this.refTab === "left") return this.leftView();
     if (this.refTab === "stats") return this.statsView();
+    if (this.refTab === "ghosts") return this.ghostsView();
     if (!this.refs) return `${this.refsTabs()}<div class="card working"><div class="spinner"></div><p>${this.t("refsScanning")}</p></div>`;
     const open = this.refs.filter((r) => !r.ignored);
     const ignored = this.refs.filter((r) => r.ignored);
@@ -2484,28 +2992,49 @@ class ReplaceDevicePanel extends HTMLElement {
       <div class="batch-items">${g.items.map((h) => this.historyRow(h)).join("")}</div>`;
   }
 
+  // Bulk selection only belongs to the Rename picker.
+  bulkOn() {
+    return this.pickMode === "rename" && this.bulk ? this.bulk : null;
+  }
+
   pickView() {
     const old = this.oldId && this.device(this.oldId);
+    const wizard = !this.pickMode;
+    const step = old ? 2 : 1;
     const counts = new Map();
     for (const d of this.devices.filter((x) => x.integration)) counts.set(d.integration, [d.integration_title, (counts.get(d.integration)?.[1] || 0) + 1]);
     const sources = [...counts.entries()].sort((a, b) => b[1][1] - a[1][1]);
+    const filterOpen = this.filterOpen || Boolean(this.srcFilter);
+    const heading = this.pickMode === "rename" ? this.t(this.bulkOn() ? "bulkPick" : "renamePick")
+      : this.pickMode === "ghost" ? this.t("ghostPick")
+      : this.pickMode === "swap" ? this.t(old ? "swapPickB" : "swapPickA")
+      : this.pickMode === "copy" ? this.t(old ? "copyPickDst" : "copyPickSrc")
+      : old ? this.t("pickNew") : this.t("pickOld");
     return `
+      ${wizard ? this.pageHead(step) : ""}
+      ${wizard && step === 1 ? this.startNotices() : ""}
       ${old ? `<div class="card chosen"><div class="dev-head"><ha-icon icon="mdi:devices"></ha-icon><div class="grow"><div class="muted small">${this.t(this.pickMode === "swap" ? "swapFirst" : this.pickMode === "copy" ? "copyFrom" : "old")}</div><div class="dev-name">${esc(old.name)}</div>
         <div class="muted small">${esc([old.area, old.model, old.integration_title].filter(Boolean).join(" · "))}</div></div>
         <button class="ghost small-btn" data-act="changeOld">${this.t("change")}</button></div></div>` : ""}
-      <h3>${this.pickMode === "rename" ? this.t("renamePick")
-        : this.pickMode === "swap" ? this.t(old ? "swapPickB" : "swapPickA")
-        : this.pickMode === "copy" ? this.t(old ? "copyPickDst" : "copyPickSrc")
-        : old ? this.t("pickNew") : this.t("pickOld")}</h3>
+      ${this.pickMode === "ghost" ? `<div class="card chosen"><div class="dev-head"><ha-icon icon="mdi:ghost-outline"></ha-icon><div class="grow"><div class="muted small">${esc(this.t("ghostName"))}</div><code>${esc(this.ghostGone)}</code>
+        <div class="dchips">${this.ghostChips((this.ghosts || []).find((g) => g.device_id === this.ghostGone)?.uses)}</div></div></div></div>` : ""}
+      <div class="step-row"><h2 class="step-h" tabindex="-1" data-focus>${esc(heading)}</h2>
+        ${this.pickMode === "rename" ? `<button class="ghost small-btn" data-act="bulkToggle" aria-pressed="${Boolean(this.bulkOn())}"><ha-icon icon="${this.bulkOn() ? "mdi:close" : "mdi:checkbox-multiple-marked-outline"}"></ha-icon>${esc(this.bulkOn() ? this.t("cancel") : this.t("bulkStart"))}</button>` : ""}</div>
       <div class="filters">
-        <div class="search"><ha-icon icon="mdi:magnify"></ha-icon><input id="q" type="search" placeholder="${this.t("search")}" value="${esc(this.query)}"></div>
-        <select id="src"><option value="">${this.t("allIntegrations")}</option>${sources.map(([k, [v, n]]) => `<option value="${esc(k)}" ${k === this.srcFilter ? "selected" : ""}>${esc(v || k)} (${n})</option>`).join("")}</select>
+        <div class="search"><ha-icon icon="mdi:magnify"></ha-icon><input id="q" type="search" aria-label="${esc(this.t("search"))}" placeholder="${esc(this.t("search"))}" value="${esc(this.query)}" autocomplete="off"></div>
+        <button class="icon-btn ${this.srcFilter ? "on" : ""}" data-act="toggleFilter" aria-expanded="${filterOpen}" aria-controls="srcwrap" aria-label="${esc(this.t("filterBtn"))}" title="${esc(this.t("filterBtn"))}"><ha-icon icon="mdi:filter-variant"></ha-icon></button>
       </div>
+      ${filterOpen ? `<div class="filter-row" id="srcwrap"><select id="src" aria-label="${esc(this.t("filterBtn"))}"><option value="">${this.t("allIntegrations")}</option>${sources.map(([k, [v, n]]) => `<option value="${esc(k)}" ${k === this.srcFilter ? "selected" : ""}>${esc(v || k)} (${n})</option>`).join("")}</select></div>` : ""}
       <div class="pick-list" id="list">${this.pickList()}</div>
-      <div class="actions"><button class="ghost" data-act="home">${this.t("back")}</button></div>`;
+      ${wizard && step === 2 && this.loaded ? `<div class="pair-first"><ha-icon icon="mdi:information-outline"></ha-icon><span class="grow small">${esc(this.t("pairFirst"))}</span>
+        <button class="ghost small-btn" data-act="refreshDevices"><ha-icon icon="mdi:refresh"></ha-icon>${esc(this.t("refreshDevices"))}</button></div>` : ""}
+      ${this.bulkOn() ? `<div class="actions sticky"><button class="primary big" data-act="bulkNext" id="bulkNext" ${this.bulk.size ? "" : "disabled"}>${esc(this.t("bulkNext", { n: this.bulk.size }))}</button></div>`
+        : wizard ? "" : `<div class="actions"><button class="ghost" data-act="topBack">${this.t("back")}</button></div>`}`;
   }
 
   pickList() {
+    // Row placeholders until the device list has come.
+    if (!this.loaded) return `<div class="skel-list" aria-busy="true" aria-label="${esc(this.t("loading"))}">${'<div class="skel-row"><span class="skel w60"></span><span class="skel w40"></span></div>'.repeat(5)}</div>`;
     const old = this.oldId && this.device(this.oldId);
     const q = this.query.trim().toLowerCase();
     // Renaming: groups without a device of their own (light groups, ZHA groups) can be picked too.
@@ -2525,20 +3054,40 @@ class ReplaceDevicePanel extends HTMLElement {
       else if (d.created > day) out.push(`<span class="tag blue">${this.t("newTag")}</span>`);
       return out.join("");
     };
-    if (old) {
+    if (this.pickMode === "ghost") {
+      // A deleted device's place: devices that report, newest first.
+      list = list.filter((d) => !d.dead).sort((a, b) => b.created - a.created);
+    } else if (old) {
+      // Same hardware first, then the same model, then the newest.
       const score = (d) => (d.hardware?.some((k) => old.hardware?.includes(k)) ? 1e12 : 0) + (d.model && d.model === old.model ? 1e11 : 0) + d.created;
       list = list.filter((d) => d.id !== old.id && !d.dead).sort((a, b) => score(b) - score(a));
     } else {
       list = list.sort((a, b) => (b.dead - a.dead) || a.name.localeCompare(b.name));
     }
-    if (!list.length) return `<div class="card empty">${this.t("noResults")}</div>`;
+    if (!list.length) {
+      // Three different empties: nothing at all, nothing that can take over, nothing that fits the search.
+      const refresh = `<button class="ghost small-btn" data-act="refreshDevices"><ha-icon icon="mdi:refresh"></ha-icon>${esc(this.t("refreshDevices"))}</button>`;
+      if (!this.devices.length) return `<div class="empty-state"><ha-icon icon="mdi:devices"></ha-icon><p>${esc(this.t("noDevices"))}</p>${refresh}</div>`;
+      if (q || this.srcFilter) return `<div class="empty-state"><ha-icon icon="mdi:magnify-close"></ha-icon><p>${esc(this.t("noHits"))}</p><button class="ghost small-btn" data-act="clearFilters">${esc(this.t("clearFilters"))}</button></div>`;
+      if (old) return `<div class="empty-state"><ha-icon icon="mdi:link-variant-plus"></ha-icon><p>${esc(this.t("noEligible"))}</p>${refresh}</div>`;
+      return `<div class="empty-state"><p>${this.t("noResults")}</p></div>`;
+    }
+    const meta = (d) => (old
+      ? [d.area, [d.manufacturer, d.model].filter(Boolean).join(" "), d.integration_title]
+      : [d.area, d.integration_title]).filter(Boolean).join(" · ");
+    if (this.bulkOn()) {
+      return list.slice(0, 60).map((d) => `
+      <label class="devpick bulk"><input type="checkbox" data-bulk="${esc(d.id)}" ${this.bulk.has(d.id) ? "checked" : ""}><span class="box"></span>
+        <span class="grow"><span class="dev-name">${esc(d.name)}</span><span class="muted small">${esc(meta(d))}</span></span></label>`).join("")
+        + (list.length > 60 ? `<p class="muted small list-more">${esc(this.t("moreHits", { n: 60, t: list.length }))}</p>` : "");
+    }
     return list.slice(0, 60).map((d) => `
-      <button class="devpick" data-act="choose" data-id="${d.id}">
-        <span class="dot ${d.dead ? "red" : "green"}"></span>
+      <button class="devpick" data-act="choose" data-id="${esc(d.id)}">
         <span class="grow"><span class="dev-name">${esc(d.name)}</span>
-          <span class="muted small">${esc([d.area, [d.manufacturer, d.model].filter(Boolean).join(" "), d.integration_title].filter(Boolean).join(" · "))}</span></span>
-        <span class="tags">${tags(d)}</span><ha-icon icon="mdi:chevron-right"></ha-icon>
-      </button>`).join("");
+          <span class="muted small">${esc(meta(d))}</span></span>
+        <span class="tags">${tags(d)}</span><ha-icon class="chev" icon="mdi:chevron-right"></ha-icon>
+      </button>`).join("")
+      + (list.length > 60 ? `<p class="muted small list-more">${esc(this.t("moreHits", { n: 60, t: list.length }))}</p>` : "");
   }
 
   // Integrations with physical devices (Zigbee address, serial number or MAC), with how many.
@@ -2803,7 +3352,9 @@ class ReplaceDevicePanel extends HTMLElement {
         <button class="primary big" data-act="renameDo"><ha-icon icon="mdi:rename"></ha-icon>${this.t("renameDo")}</button></div>`;
   }
 
-  dryView() {
+  // One device of a test run, in parts: the test-run page shows them all, the review spreads them out.
+  // same: both devices use the same integration, so an open trigger is one the new model doesn't offer (triggers.py).
+  dryParts(d, same = false) {
     const code = (this._hass?.language || "en").split("-")[0];
     const press = (l) => esc(pressWords(l, code));
     const icon = (id) => esc(DOMAIN_ICON[String(id).split(".")[0]] || "mdi:shape");
@@ -2812,110 +3363,107 @@ class ReplaceDevicePanel extends HTMLElement {
       : `<div class="muted small">${this.t("notUsed")}</div>`;
     const section = (title, icon, body, extra = "") => body ? `<h3 class="dsec ${extra}"><ha-icon icon="${icon}"></ha-icon>${esc(title)}</h3><div class="drows">${body}</div>` : "";
     const userIcon = (u) => u.startsWith("script") ? "mdi:script-text" : u.startsWith("scene") ? "mdi:palette" : "mdi:robot";
-    const device = (d) => {
-      const tr = d.triggers || {};
-      const changes = tr.changes || [];
-      const auto = changes.filter((c) => !c.by_hand);
-      const byHand = changes.filter((c) => c.by_hand);
-      const open = (tr.unresolved || []).filter((u) => !byHand.some((c) => u.startsWith(`${c.automation} (`)));
-      const updated = [
-        ...d.users.map((u) => [userIcon(u), u.replace(/^(automation|script|scene): /, "")]),
-        ...d.dashboards.map((x) => ["mdi:view-dashboard", x]),
-      ];
-      const canFix = new Set((d.fixable?.entries || []).map((e) => e.title));
-      const fixing = new Set(this.fixYaml ? (d.own_yaml?.files || []).map((f) => f.file) : []);
-      const handFiles = (d.hand_files || []).filter((f) => !fixing.has(f.file));
-      const handInt = (d.integrations || []).filter((x) => !canFix.has(x));
-      const handPkg = (d.packages || []).filter((x) => !fixing.has(x) && !(d.hand_files || []).some((f) => f.file === x));
-      const handOther = [...handInt, ...handPkg, ...handFiles];
-      const toCheck = open.length + byHand.length + handOther.length;
-      const entityRow = (e) => `<div class="drow">
-          <ha-icon icon="${icon(e.to)}"></ha-icon>
-          <div class="grow"><div class="dname">${esc(e.name || e.to)}</div>
-            <div class="mono muted small">${esc(e.from)} → ${esc(e.to)}</div>${usedIn(e.used_in)}</div></div>`;
-      const all = d.entities || [];
-      const known = all.some((e) => Array.isArray(e.used_in));
-      const inUse = known ? all.filter((e) => e.used_in?.length) : all;
-      const unused = known ? all.filter((e) => !e.used_in?.length) : [];
-      const entities = inUse.map(entityRow).join("") + (unused.length
-        ? `<details class="dmore"><summary>${esc(this.t(inUse.length ? "dryMoreUnused" : "dryAllUnused", { n: unused.length }))}</summary><div class="drows">${unused.map(entityRow).join("")}</div></details>`
-        : "");
-      const dropped = (d.dropped_info || d.dropped.map((x) => ({ entity_id: x }))).map((e) => `<div class="drow gone">
-          <ha-icon icon="mdi:delete-outline"></ha-icon>
-          <div class="grow"><div class="dname">${esc(e.name || e.entity_id)}</div>
-            <div class="mono muted small">${esc(e.entity_id)}</div>${e.used_in ? usedIn(e.used_in) : ""}</div></div>`).join("");
-      const ownList = d.own_info || d.own.map((x) => ({ entity_id: x }));
-      const own = ownList.map((e) => `<div class="drow new">
-          <ha-icon icon="${icon(e.entity_id)}"></ha-icon>
-          <div class="grow"><div class="dname">${esc(e.name || e.entity_id)}</div><div class="mono muted small">${esc(e.entity_id)}${e.to ? ` → ${esc(e.to)}` : ""}</div></div></div>`).join("");
-      const buttons = auto.map((c) => `<div class="drow">
-          <ha-icon icon="mdi:gesture-tap-button"></ha-icon>
-          <div class="grow"><div class="dname">${esc(c.automation)}</div>
-            <div class="press"><span>${press(c.before)}</span><ha-icon icon="mdi:arrow-right"></ha-icon><span>${press(c.after)}</span></div>
-            <div class="mono muted small">${esc(c.before)} → ${esc(c.after)}</div></div></div>`).join("");
-      const checks = [
-        ...byHand.map((c) => `<div class="drow warnrow"><ha-icon icon="mdi:file-document-edit-outline"></ha-icon>
-          <div class="grow"><div class="dname">${esc(c.automation)}</div>
-            <div class="press"><span>${press(c.before)}</span><ha-icon icon="mdi:arrow-right"></ha-icon><span>${press(c.after)}</span></div>
-            <div class="muted small">${esc(this.t("byHand", { file: c.by_hand }))}</div></div></div>`),
-        ...handInt.map((x) => `<div class="drow warnrow"><ha-icon icon="mdi:puzzle"></ha-icon><div class="grow"><div class="dname">${esc(x)}</div><div class="muted small">${esc(this.t("otherIntegrations", { list: x }))}</div></div></div>`),
-        ...handPkg.map((x) => `<div class="drow warnrow"><ha-icon icon="mdi:file-document-edit-outline"></ha-icon><div class="grow"><div class="dname">${esc(x)}</div><div class="muted small">${esc(this.t("byHand", { file: x }))}</div></div></div>`),
-        ...open.map((u) => {
-          const at = u.indexOf(": ");
-          const [name, what] = at > 0 ? [u.slice(0, at), u.slice(at + 2)] : [u, ""];
-          return `<div class="drow warnrow"><ha-icon icon="mdi:alert"></ha-icon><div class="grow"><div class="dname">${esc(name)}</div>${what ? `<div class="press"><span>${press(what)}</span></div><div class="mono muted small">${esc(what)}</div>` : ""}</div></div>`;
-        }),
-      ].join("");
-      const tile = (n, label, cls = "") => `<div class="tile ${cls}"><div class="num">${n}</div><div class="small">${esc(label)}</div></div>`;
-      return `<div class="card">
-        <div class="dhead">
+    const tr = d.triggers || {};
+    const changes = tr.changes || [];
+    const auto = changes.filter((c) => !c.by_hand);
+    const byHand = changes.filter((c) => c.by_hand);
+    const open = (tr.unresolved || []).filter((u) => !byHand.some((c) => u.startsWith(`${c.automation} (`)));
+    const updated = [
+      ...d.users.map((u) => [userIcon(u), u.replace(/^(automation|script|scene): /, "")]),
+      ...d.dashboards.map((x) => ["mdi:view-dashboard", x]),
+    ];
+    const canFix = new Set((d.fixable?.entries || []).map((e) => e.title));
+    const fixing = new Set(this.fixYaml ? (d.own_yaml?.files || []).map((f) => f.file) : []);
+    const handFiles = (d.hand_files || []).filter((f) => !fixing.has(f.file));
+    const handInt = (d.integrations || []).filter((x) => !canFix.has(x));
+    const handPkg = (d.packages || []).filter((x) => !fixing.has(x) && !(d.hand_files || []).some((f) => f.file === x));
+    const handOther = [...handInt, ...handPkg, ...handFiles];
+    const toCheck = open.length + byHand.length + handOther.length;
+    const entityRow = (e) => `<div class="drow">
+        <ha-icon icon="${icon(e.to)}"></ha-icon>
+        <div class="grow"><div class="dname">${esc(e.name || e.to)}</div>
+          <div class="mono muted small">${esc(e.from)} → ${esc(e.to)}</div>${usedIn(e.used_in)}</div></div>`;
+    const all = d.entities || [];
+    const known = all.some((e) => Array.isArray(e.used_in));
+    const inUse = known ? all.filter((e) => e.used_in?.length) : all;
+    const unused = known ? all.filter((e) => !e.used_in?.length) : [];
+    const entities = inUse.map(entityRow).join("") + (unused.length
+      ? `<details class="dmore"><summary>${esc(this.t(inUse.length ? "dryMoreUnused" : "dryAllUnused", { n: unused.length }))}</summary><div class="drows">${unused.map(entityRow).join("")}</div></details>`
+      : "");
+    const dropped = (d.dropped_info || d.dropped.map((x) => ({ entity_id: x }))).map((e) => `<div class="drow gone">
+        <ha-icon icon="mdi:delete-outline"></ha-icon>
+        <div class="grow"><div class="dname">${esc(e.name || e.entity_id)}</div>
+          <div class="mono muted small">${esc(e.entity_id)}</div>${e.used_in ? usedIn(e.used_in) : ""}</div></div>`).join("");
+    const ownList = d.own_info || d.own.map((x) => ({ entity_id: x }));
+    const own = ownList.map((e) => `<div class="drow new">
+        <ha-icon icon="${icon(e.entity_id)}"></ha-icon>
+        <div class="grow"><div class="dname">${esc(e.name || e.entity_id)}</div><div class="mono muted small">${esc(e.entity_id)}${e.to ? ` → ${esc(e.to)}` : ""}</div></div></div>`).join("");
+    const buttons = auto.map((c) => `<div class="drow">
+        <ha-icon icon="mdi:gesture-tap-button"></ha-icon>
+        <div class="grow"><div class="dname">${esc(c.automation)}</div>
+          <div class="press"><span>${press(c.before)}</span><ha-icon icon="mdi:arrow-right"></ha-icon><span>${press(c.after)}</span></div>
+          <div class="mono muted small">${esc(c.before)} → ${esc(c.after)}</div></div></div>`).join("");
+    const checks = [
+      ...byHand.map((c) => `<div class="drow warnrow"><ha-icon icon="mdi:file-document-edit-outline"></ha-icon>
+        <div class="grow"><div class="dname">${esc(c.automation)}</div>
+          <div class="press"><span>${press(c.before)}</span><ha-icon icon="mdi:arrow-right"></ha-icon><span>${press(c.after)}</span></div>
+          <div class="muted small">${esc(this.t("byHand", { file: c.by_hand }))}</div></div></div>`),
+      ...handInt.map((x) => `<div class="drow warnrow"><ha-icon icon="mdi:puzzle"></ha-icon><div class="grow"><div class="dname">${esc(x)}</div><div class="muted small">${esc(this.t("otherIntegrations", { list: x }))}</div></div></div>`),
+      ...handPkg.map((x) => `<div class="drow warnrow"><ha-icon icon="mdi:file-document-edit-outline"></ha-icon><div class="grow"><div class="dname">${esc(x)}</div><div class="muted small">${esc(this.t("byHand", { file: x }))}</div></div></div>`),
+      ...open.map((u) => {
+        const at = u.indexOf(": ");
+        const [name, what] = at > 0 ? [u.slice(0, at), u.slice(at + 2)] : [u, ""];
+        return `<div class="drow warnrow"><ha-icon icon="mdi:alert"></ha-icon><div class="grow"><div class="dname">${esc(name)}</div>${what ? `<div class="press"><span>${press(what)}</span></div><div class="mono muted small">${esc(what)}</div>` : ""}
+          <div class="small warn-text">${esc(this.t(same ? "triggerNotOffered" : "triggerNoMatch"))}</div></div></div>`;
+      }),
+    ].join("");
+    const tile = (n, label, cls = "") => `<div class="tile ${cls}"><div class="num">${n}</div><div class="small">${esc(label)}</div></div>`;
+    return {
+      users: d.users.length, dashboards: d.dashboards.length, entities: d.entities.length, buttons: auto.length, toCheck,
+      head: `<div class="dhead">
           <div class="dpill"><div class="muted small">${this.t("dryNewName")}</div><b>${esc(d.device.from)}</b></div>
           <ha-icon icon="mdi:arrow-right-bold"></ha-icon>
           <div class="dpill main"><div class="muted small">${this.t("dryOldName")}</div><b>${esc(d.device.to)}</b></div>
-        </div>
-        <div class="dmeta">
+        </div>`,
+      meta: `<div class="dmeta">
           ${d.device.area ? `<span class="chip sm"><ha-icon icon="mdi:sofa"></ha-icon>${esc(d.device.area)}</span>` : ""}
           <span class="chip sm"><ha-icon icon="${d.remove_old ? "mdi:delete-outline" : "mdi:archive-outline"}"></ha-icon>${this.t(d.remove_old && !d.old_name ? "dryRemove" : "dryKeep")}</span>
           ${d.old_name ? `<span class="chip sm"><ha-icon icon="mdi:rename"></ha-icon>${esc(this.t("dryOldMarked", { name: d.old_name }))}</span>` : ""}
           ${d.z2m_name ? `<span class="chip sm"><ha-icon icon="mdi:zigbee"></ha-icon>${esc(this.t("dryZ2m", { name: d.z2m_name }))}</span>` : ""}
-        </div>
-        <div class="tiles">
+        </div>`,
+      tiles: `<div class="tiles">
           ${tile(d.entities.length, this.t("sumMoved"))}
           ${tile(updated.length, this.t("sumUpdated"))}
           ${tile(auto.length, this.t("sumButtons"))}
           ${tile(toCheck || "✓", toCheck ? this.t("sumCheck") : this.t("dryAllGood"), toCheck ? "amber" : "green")}
         </div>
-        <p class="muted small">${esc(this.t("dryPlain", { m: d.entities.length, u: updated.length, b: auto.length }))} <b>${esc(toCheck ? this.t("dryPlainCheck", { c: toCheck }) : this.t("dryPlainOk"))}</b></p>
-        ${section(this.t("dryCheck"), "mdi:alert", checks, "warn-text")}
-        ${this.handBlock(handFiles)}
-        ${this.ownYamlBlock(d.own_yaml)}
-        ${this.fixBlock(d.fixable)}
-        ${this.notesBlock(d)}
-        ${this.deviceSettingsBlock(d)}
-        ${section(this.t("dryEntities"), "mdi:swap-horizontal", entities)}
-        ${section(this.t("dryTriggers"), "mdi:gesture-tap-button", buttons)}
-        ${updated.length ? `<h3 class="dsec"><ha-icon icon="mdi:sync"></ha-icon>${this.t("dryUpdated")}</h3><div class="dchips">${updated.map(([i, x]) => `<span class="chip sm"><ha-icon icon="${i}"></ha-icon>${esc(x)}</span>`).join("")}</div>` : ""}
-        ${section(this.t("dryDropped"), "mdi:delete-outline", dropped, "red-text")}
-        ${section(this.t(ownList.some((e) => e.to) ? "dryOwnRenamed" : "dryOwn"), "mdi:new-box", own)}
-      </div>`;
+        <p class="muted small">${esc(this.t("dryPlain", { m: d.entities.length, u: updated.length, b: auto.length }))} <b>${esc(toCheck ? this.t("dryPlainCheck", { c: toCheck }) : this.t("dryPlainOk"))}</b></p>`,
+      checks: section(this.t("dryCheck"), "mdi:alert", checks, "warn-text"),
+      checkRows: checks,
+      hand: this.handBlock(handFiles),
+      own_yaml: this.ownYamlBlock(d.own_yaml),
+      fix: this.fixBlock(d.fixable),
+      notes: this.notesBlock(d),
+      notesNoEnergy: this.notesBlock({ ...d, energy: [] }),
+      settings: this.deviceSettingsBlock(d),
+      entityList: section(this.t("dryEntities"), "mdi:swap-horizontal", entities),
+      buttonList: section(this.t("dryTriggers"), "mdi:gesture-tap-button", buttons),
+      updatedList: updated.length ? `<h3 class="dsec"><ha-icon icon="mdi:sync"></ha-icon>${this.t("dryUpdated")}</h3><div class="dchips">${updated.map(([i, x]) => `<span class="chip sm"><ha-icon icon="${i}"></ha-icon>${esc(x)}</span>`).join("")}</div>` : "",
+      droppedList: section(this.t("dryDropped"), "mdi:delete-outline", dropped, "red-text"),
+      ownList: section(this.t(ownList.some((e) => e.to) ? "dryOwnRenamed" : "dryOwn"), "mdi:new-box", own),
+    };
+  }
+
+  dryView() {
+    const device = (d) => {
+      const x = this.dryParts(d);
+      return `<div class="card">${x.head}${x.meta}${x.tiles}${x.checks}${x.hand}${x.own_yaml}${x.fix}${x.notes}${x.settings}${x.entityList}${x.buttonList}${x.updatedList}${x.droppedList}${x.ownList}</div>`;
     };
     return `
       <div class="card hero"><ha-icon icon="mdi:test-tube"></ha-icon><div class="grow"><h2>${this.t("dryTitle")}</h2><p class="muted">${this.t("dryIntro")}</p></div></div>
       ${this.aiNote(this.dry.ai_error || this.dry.devices.map((d) => d.triggers?.ai_error).find(Boolean))}
       ${this.dry.devices.map(device).join("")}
       <div class="actions sticky"><button class="primary big" data-act="dryBack">${this.t("dryBack")}</button></div>`;
-  }
-
-  deviceCard(d, kind) {
-    return `
-      <div class="card devcard ${kind}">
-        <div class="dev-head"><ha-icon icon="${kind === "old" ? "mdi:devices" : "mdi:new-box"}"></ha-icon>
-          <div class="grow"><div class="dev-name">${esc(d.name)}</div><div class="muted small">${esc([d.manufacturer, d.model].filter(Boolean).join(" "))}</div>
-          <div class="muted small">${esc(d.integration_title || d.integration || "")}</div></div>
-          ${kind === "old" && d.dead ? `<span class="tag red">${this.t("deadTag")}</span>` : ""}
-          ${kind === "new" ? `<span class="tag blue">${this.t("tookOver")}</span>` : ""}
-        </div>
-      </div>`;
   }
 
   notesBlock(d) {
@@ -2928,10 +3476,40 @@ class ReplaceDevicePanel extends HTMLElement {
     return lines.length ? lines.map(([i, t]) => `<p class="hint left-hint"><ha-icon icon="${i}"></ha-icon><span>${esc(t)}</span></p>`).join("") : "";
   }
 
+  // Under "What moves" → History: the Energy dashboard goes on from the next written hour, with the meters' jump taken out.
+  energyLines(list) {
+    const lang = this._hass?.language || undefined;
+    const num = (v) => Number(v).toLocaleString(lang, { maximumFractionDigits: 2 });
+    const next = Math.ceil(Date.now() / 3600000) * 3600;
+    // The hour it goes on from: sent by the backend ("after"), else the next whole hour (when the jump is written).
+    const given = list.map((j) => Number(j.after)).filter((h) => h > 0);
+    const at = given.length ? Math.max(...given) : next;
+    const hour = Number.isFinite(at) ? new Date(at * 1000).toLocaleString(lang, { weekday: "short", hour: "2-digit", minute: "2-digit" }) : this.t("energyNext");
+    const one = (j) => {
+      // "new" is the new meter's real reading (for a meter that starts again from zero, amount is that reading).
+      const before = j.old;
+      const after = j.new;
+      return before != null && after != null
+        ? this.t("energyNumbers", { entity: j.entity_id, before: num(before), after: num(after), unit: j.unit || "" })
+        : this.t("energyJumpOut", { entity: j.entity_id, amount: num(j.amount ?? 0), unit: j.unit || "" });
+    };
+    return `<div class="mv-energy"><ha-icon icon="mdi:lightning-bolt"></ha-icon><div class="grow"><div>${esc(this.t("energyContinues", { hour }))}</div>
+      ${list.map((j) => `<div class="muted small">${esc(one(j))}</div>`).join("")}</div></div>`;
+  }
+
+  // Step 3, Review: old → new, the matches, what moves, what needs attention, and one button.
   matchView() {
     const p = this.plan;
     const taken = new Set(Object.values(this.mapping).filter(Boolean));
-    const rows = p.old_entities.map((o) => {
+    const unsure = new Set(p.unsure || []);
+    const ai = new Set(p.ai || []);
+    const total = p.old_entities.length;
+    const matched = p.old_entities.filter((o) => this.mapping[o.entity_id]).length;
+    // Unmatched and uncertain first; the order comes from the plan, so rows don't jump while editing.
+    const rank = (o) => (!p.mapping[o.entity_id] ? 0 : unsure.has(o.entity_id) ? 1 : 2);
+    const order = [...p.old_entities].sort((a, b) => rank(a) - rank(b));
+    const labels = (o, choice) => `${ai.has(o.entity_id) && choice === p.mapping[o.entity_id] ? ` <span class="tag ai">${this.t("aiTag")}</span>` : ""}${unsure.has(o.entity_id) && choice === p.mapping[o.entity_id] ? ` <span class="tag unsure">${this.t("unsureTag")}</span>` : ""}`;
+    const editRows = order.map((o) => {
       const choice = this.mapping[o.entity_id];
       const swap = ["switch", "light", "fan"];  // things to switch on and off may change kind (see matching.py)
       const options = p.new_entities.filter((n) => n.domain === o.domain || (swap.includes(n.domain) && swap.includes(o.domain)));
@@ -2939,43 +3517,105 @@ class ReplaceDevicePanel extends HTMLElement {
         <div class="row ${choice ? "ok" : "gone"}">
           <div class="side">
             <ha-icon icon="${this.icon(o)}"></ha-icon>
-            <div class="grow"><div class="ename">${esc(o.name || o.entity_id)}${(p.ai || []).includes(o.entity_id) && choice === p.mapping[o.entity_id] ? ` <span class="tag ai">${this.t("aiTag")}</span>` : ""}${(p.unsure || []).includes(o.entity_id) && choice === p.mapping[o.entity_id] ? ` <span class="tag unsure">${this.t("unsureTag")}</span>` : ""}</div><code>${esc(o.entity_id)}</code></div>
+            <div class="grow"><div class="ename">${esc(o.name || o.entity_id)}${labels(o, choice)}</div><code>${esc(o.entity_id)}</code></div>
           </div>
           <div class="mid"><ha-icon icon="${choice ? "mdi:arrow-left-bold" : "mdi:close"}"></ha-icon></div>
           <div class="side">
-            <select data-old="${o.entity_id}">
+            <select data-old="${esc(o.entity_id)}" aria-label="${esc(o.name || o.entity_id)}">
               <option value="">${this.t("removed")}</option>
-              ${options.map((n) => `<option value="${n.entity_id}" ${n.entity_id === choice ? "selected" : ""}>${esc(n.name || n.entity_id)}${n.state && n.state !== "unavailable" ? ` · ${esc(n.state)}${n.unit ? ` ${esc(n.unit)}` : ""}` : ""}</option>`).join("")}
+              ${options.map((n) => `<option value="${esc(n.entity_id)}" ${n.entity_id === choice ? "selected" : ""}>${esc(n.name || n.entity_id)}${n.state && n.state !== "unavailable" ? ` · ${esc(n.state)}${n.unit ? ` ${esc(n.unit)}` : ""}` : ""}</option>`).join("")}
             </select>
           </div>
         </div>`;
     }).join("");
+    const shortRows = order.slice(0, 5).map((o) => {
+      const choice = this.mapping[o.entity_id];
+      const n = choice && p.new_entities.find((x) => x.entity_id === choice);
+      const doubt = choice && unsure.has(o.entity_id) && choice === p.mapping[o.entity_id];
+      const [cls, ic] = !choice ? ["m-bad", "mdi:close-circle"] : doubt ? ["m-warn", "mdi:alert-circle"] : ["m-ok", "mdi:check-circle"];
+      return `<div class="mline"><ha-icon class="mstate ${cls}" icon="${ic}"></ha-icon><ha-icon class="mkind" icon="${this.icon(o)}"></ha-icon>
+        <div class="grow"><div class="ename">${esc(o.name || o.entity_id)}${labels(o, choice)}</div>
+        <div class="muted small ell">${choice ? `→ ${esc(n?.name || choice)}` : esc(this.t("noMatch"))}</div></div></div>`;
+    }).join("");
     const own = p.new_entities.filter((n) => !taken.has(n.entity_id));
-    return `
-      <div class="pair">
-        ${this.deviceCard(p.old, "old")}
-        <div class="pair-arrow"><ha-icon icon="mdi:arrow-right-thick"></ha-icon></div>
-        ${this.deviceCard(p.new, "new")}
-      </div>
-      <div class="card">
-        <h3 class="in">${this.t("matchTitle")}</h3>
-        <p class="muted">${this.t("matchText")}</p>
-        <div class="rows">${rows}</div>
+    const allOk = matched === total && !order.some((o) => unsure.has(o.entity_id) && this.mapping[o.entity_id] === p.mapping[o.entity_id]);
+    const matches = `<div class="card">
+        <div class="mhead"><div class="msum"><ha-icon class="mstate ${allOk ? "m-ok" : "m-warn"}" icon="${allOk ? "mdi:check-circle" : "mdi:alert-circle"}"></ha-icon><b>${esc(this.t("matchedOf", { m: matched, t: total }))}</b></div>
+          <button class="ghost small-btn" data-act="editMatches" aria-expanded="${this.editMatches}">${esc(this.t(this.editMatches ? "doneEditing" : "editMatches"))}</button></div>
+        ${this.editMatches
+          ? `<p class="muted small">${this.t("matchText")}</p><div class="rows">${editRows}</div>
+             ${own.length ? `<h3 class="dsec">${this.t("keepsOwn")}</h3><div class="chips">${own.map((n) => `<span class="chip"><ha-icon icon="${this.icon(n)}"></ha-icon>${esc(n.name || n.entity_id)}</span>`).join("")}</div>` : ""}`
+          : `<div class="mlines">${shortRows}</div>${order.length > 5 ? `<button class="link" data-act="editMatches">${esc(this.t("matchMore", { n: order.length - 5 }))}</button>` : ""}`}
         ${this.aiNote(p.ai_error)}
         ${!p.ai_enabled && p.old_entities.some((o) => !this.mapping[o.entity_id]) ? `<p class="hint"><ha-icon icon="mdi:robot-outline"></ha-icon><span>${this.t("aiHint")}</span></p>` : ""}
-      </div>
-      ${own.length ? `<div class="card"><h3 class="in">${this.t("keepsOwn")}</h3><div class="chips">${own.map((n) => `<span class="chip"><ha-icon icon="${this.icon(n)}"></ha-icon>${esc(n.name || n.entity_id)}</span>`).join("")}</div></div>` : ""}
-      ${this.checksCard(p.checks)}
-      ${p.uses_device.length ? `<div class="card warn"><h3 class="in"><ha-icon icon="mdi:robot"></ha-icon> ${this.t("usesDevice")}</h3><ul>${p.uses_device.map((n) => `<li>${esc(n)}</li>`).join("")}</ul><p class="muted small">${this.t("usesDeviceHint")}</p></div>` : ""}
-      <div class="card">
+      </div>`;
+
+    // The preview: only shown when it belongs to the current matches and options.
+    const ready = this.previewReady();
+    const d = ready ? this.preview : null;
+    const x = d ? this.dryParts(d, Boolean(p.old.integration && p.old.integration === p.new.integration)) : null;
+    const skel = this.previewErr ? "–" : `<span class="skel w30" aria-hidden="true"></span>`;
+    const refs = (n) => (n === 0 ? this.t("refsNoUpdate") : n === 1 ? this.t("refToUpdate") : this.t("refsToUpdate", { n }));
+    const mv = (icon, label, value) => `<div class="mv-row"><ha-icon icon="${icon}"></ha-icon><span class="grow">${esc(label)}</span><span class="mv-val muted">${value}</span></div>`;
+    // Dashboards have their own row under "What moves" (names in the exact changes).
+    const lines = this.checkLines({ ...(p.checks || {}), dashboards: [] });
+    const icon = { bad: "mdi:alert-octagon", warn: "mdi:alert", info: "mdi:information-outline" };
+    const line = ([k, txt]) => `<div class="check-line c-${k}"><ha-icon icon="${icon[k]}"></ha-icon><span>${esc(txt)}</span></div>`;
+    const moves = `<div class="card mv">
+        ${mv("mdi:robot-outline", this.t("movesAutomations"), x ? esc(refs(x.users)) : skel)}
+        ${mv("mdi:view-dashboard-outline", this.t("movesDashboards"), x ? esc(refs(x.dashboards)) : skel)}
+        ${mv("mdi:chart-timeline-variant", this.t("movesHistory"), x ? esc(this.t("historyContinues", { n: x.entities })) : skel)}
+        ${d?.energy?.length ? this.energyLines(d.energy) : ""}
+        ${x && x.buttons ? mv("mdi:gesture-tap-button", this.t("movesButtons"), esc(this.t("buttonsToTranslate", { n: x.buttons }))) : ""}
+        ${lines.some(([k]) => k === "info") ? `<div class="checks mv-notes">${lines.filter(([k]) => k === "info").map(line).join("")}</div>` : ""}
+        ${this.previewErr ? `<div class="inline-error" role="alert"><ha-icon icon="mdi:alert-circle"></ha-icon><span class="grow">${esc(this.previewErr)}</span><button class="ghost small-btn" data-act="retryPreview"><ha-icon icon="mdi:refresh"></ha-icon>${esc(this.t("retryPreview"))}</button></div>`
+          : !x ? `<p class="muted small mv-wait" aria-hidden="true">${esc(this.t("previewLoading"))}</p>` : ""}
+      </div>`;
+    const attention = [
+      ...lines.filter(([k]) => k !== "info").map(line),
+      x?.checkRows ? `<div class="drows">${x.checkRows}</div>` : "",
+      x ? x.hand : "",
+      x ? x.notesNoEnergy : "",
+    ].filter(Boolean).join("");
+    const attentionCard = attention
+      ? `<h2 class="sec"><ha-icon class="warn-text" icon="mdi:alert"></ha-icon>${esc(this.t("needsAttention"))}</h2><div class="card warn attention"><div class="checks">${attention}</div></div>`
+      : x ? `<p class="ok-line"><ha-icon icon="mdi:check-circle"></ha-icon>${esc(this.t("dryPlainOk"))}</p>` : "";
+    const options = `<div class="card">
         <label class="switch-row"><input type="checkbox" id="removeOld" ${this.removeOld ? "checked" : ""}><span class="switch"></span>
           <div class="grow"><b>${this.t("removeOld")}</b><div class="muted small">${this.t("removeOldHint")}</div></div></label>
         ${p.new.z2m ? `<label class="switch-row sep"><input type="checkbox" id="renameZ2m" ${this.renameZ2m ? "checked" : ""}><span class="switch"></span>
           <div class="grow"><b>${this.t("renameZ2m")}</b><div class="muted small">${this.t("renameZ2mHint")}</div></div></label>` : ""}
+        ${x && (x.own_yaml || x.fix) ? `<div class="opt-extra">${x.own_yaml}${x.fix}</div>` : ""}
+      </div>`;
+    const exact = x ? `<details class="dmore exact"><summary><ha-icon icon="mdi:format-list-bulleted"></ha-icon>${esc(this.t("exactChanges"))}</summary>
+        <div class="exact-body">${x.head}${x.meta}${x.tiles}${x.settings}${x.entityList}${x.buttonList}${x.updatedList}${x.droppedList}${x.ownList}
+        ${p.uses_device.length ? `<h3 class="dsec"><ha-icon icon="mdi:robot"></ha-icon>${this.t("usesDevice")}</h3><ul class="small">${p.uses_device.map((n) => `<li>${esc(n)}</li>`).join("")}</ul><p class="muted small">${this.t("usesDeviceHint")}</p>` : ""}
+        ${this.aiNote(d.triggers?.ai_error)}</div></details>` : "";
+    const busy = this.applying || this.previewLoading;
+    const can = ready && !this.applying;
+    return `
+      ${this.pageHead(3)}
+      <h2 class="step-h" tabindex="-1" data-focus>${esc(this.t("reviewTitle"))}</h2>
+      <div class="card swapcard">
+        <div class="sw-side"><div class="muted small">${esc(this.t("old"))}</div><div class="dev-name">${esc(p.old.name)}</div>
+          <div class="muted small ell">${esc([p.old.area, p.old.integration_title].filter(Boolean).join(" · "))}</div>${p.old.dead ? `<span class="tag red">${this.t("deadTag")}</span>` : ""}</div>
+        <ha-icon class="sw-arrow" icon="mdi:arrow-right"></ha-icon>
+        <div class="sw-side"><div class="muted small">${esc(this.t("new"))}</div><div class="dev-name">${esc(p.new.name)}</div>
+          <div class="muted small ell">${esc([[p.new.manufacturer, p.new.model].filter(Boolean).join(" "), p.new.integration_title].filter(Boolean).join(" · "))}</div></div>
       </div>
-      <div class="actions sticky"><button class="ghost" data-act="back">${this.t("back")}</button>
-        <button class="ghost" data-act="dryRun"><ha-icon icon="mdi:test-tube"></ha-icon>${this.t("dryRun")}</button>
-        <button class="primary big" data-act="replace"><ha-icon icon="mdi:swap-horizontal"></ha-icon>${esc(this.t("replace", { name: p.old.name }))}</button></div>`;
+      <h2 class="sec">${esc(this.t("matchesTitle"))}</h2>
+      ${matches}
+      <h2 class="sec">${esc(this.t("whatMoves"))}</h2>
+      ${moves}
+      ${attentionCard}
+      <h2 class="sec">${esc(this.t("optionsTitle"))}</h2>
+      ${options}
+      ${exact}
+      <div class="actions sticky review-bar">
+        ${this.error ? `<div class="bar-error" role="alert"><ha-icon icon="mdi:alert-circle"></ha-icon><span class="grow">${esc(this.error)}</span></div>` : ""}
+        <button class="primary big wide" data-act="replace" ${can ? "" : 'disabled aria-disabled="true"'} ${busy ? 'aria-busy="true"' : ""}>
+          ${busy ? '<span class="btn-spin" aria-hidden="true"></span>' : '<ha-icon icon="mdi:swap-horizontal"></ha-icon>'}${esc(this.applying ? this.t("working") : this.previewLoading ? this.t("previewLoading") : this.t("replaceDevice"))}</button>
+      </div>`;
   }
 
   editView() {
@@ -3152,59 +3792,97 @@ class ReplaceDevicePanel extends HTMLElement {
 
   workingView() {
     if (this.renaming) return `<div class="card center"><div class="spinner"></div><h2>${this.t(this.renaming === "dry" ? "dryWorking" : "renameWorking")}</h2></div>`;
-    if (this.planning) return `<div class="card center"><div class="spinner"></div><h2>${this.t("planning")}</h2><p class="muted small">${this.t("planningHint")}</p></div>`;
+    if (this.planning) {
+      // Getting the review ready: the stepper stays, with row placeholders and a short note.
+      return `${this.pageHead(3)}<h2 class="step-h">${esc(this.t("reviewTitle"))}</h2>
+        <div class="card" aria-busy="true"><p class="muted small">${this.t("planning")} ${this.t("planningHint")}</p>
+        <div class="skel-list in">${'<div class="skel-row"><span class="skel w60"></span><span class="skel w40"></span></div>'.repeat(4)}</div></div>`;
+    }
     return `<div class="card center"><div class="spinner"></div><h2>${this.t(this.testing ? "dryWorking" : "working")}</h2></div>`;
   }
 
+  // The receipt: what the replacement really did, from its answer, and what is still open.
   doneView() {
     const r = this.result;
+    const unresolved = r.triggers?.unresolved || r.unresolved || [];
+    const keptOld = this.removeOld && !r.removed;
+    const partial = Boolean(keptOld || r.failed?.length || unresolved.length || r.integrations?.length || r.hand_files?.length || r.packages?.length
+      || r.fixed?.failed?.length || r.settings?.failed?.length || r.zha?.failed?.length || r.own_yaml?.failed?.length);
+    const ok = (text) => `<div class="check-line c-ok"><ha-icon icon="mdi:check-circle"></ha-icon><span>${esc(text)}</span></div>`;
+    const deviceUrl = r.new_id ? `/config/devices/device/${encodeURIComponent(r.new_id)}` : "";
     return `
-      <div class="card center done">
-        <div class="check"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
-        <h2>${esc(this.t("doneTitle", { name: r.name }))}</h2>
-        <p class="muted">${this.t("doneText", { n: r.moved })}</p>
-        ${this.removeOld && !r.removed ? `<p class="warn-text">${this.t("keptOld")}</p>` : ""}
-        ${r.failed?.length ? `<p class="warn-text">${esc(this.t("notMoved", { list: r.failed.join(", ") }))}</p>` : ""}
-        ${(r.energy || []).map((j) => `<p class="hint left-hint"><ha-icon icon="mdi:lightning-bolt"></ha-icon><span>${esc(this.t("energyJump", { entity: j.entity_id, amount: Math.round(j.amount * 100) / 100, unit: j.unit || "" }))}</span></p>`).join("")}
-        ${r.triggers?.translated?.length ? `<p class="ok-text">${this.t("triggersDone", { n: r.triggers.translated.length })}</p>` : ""}
-        ${this.aiNote(r.ai_error || r.triggers?.ai_error)}
-        ${r.triggers?.translated?.length || r.translated ? `<p class="hint left-hint"><ha-icon icon="mdi:gesture-tap-button"></ha-icon><span>${this.t("pressOnce")}</span></p>` : ""}
-        ${r.integrations?.length ? `<p class="warn-text">${esc(this.t("otherIntegrations", { list: r.integrations.join(", ") }))}</p>` : ""}
-        ${r.hand_files?.length ? `<div class="card left">${this.handBlock(r.hand_files)}</div>` : r.packages?.length ? `<p class="warn-text">${esc(this.t("packagesByHand", { list: r.packages.join(", ") }))}</p>` : ""}
+      <div class="done-head">
+        ${partial
+          ? `<div class="done-icon attn"><ha-icon icon="mdi:alert-circle"></ha-icon></div>`
+          : `<div class="check"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>`}
+        <h1 class="title" tabindex="-1" data-focus>${esc(partial ? this.t("doneAttention") : this.t("doneReplaced", { name: r.name }))}</h1>
+        ${partial ? `<p class="muted">${esc(this.t("doneReplaced", { name: r.name }))}</p>` : ""}
+      </div>
+      <h2 class="sec">${esc(this.t("receiptTitle"))}</h2>
+      <div class="card receipt"><div class="checks">
+        ${ok(this.t("receiptIds", { n: r.moved }))}
+        ${r.triggers?.translated?.length ? ok(this.t("triggersDone", { n: r.triggers.translated.length })) : ""}
+        ${r.dashboards?.length ? ok(this.t("dashboardsUpdated", { list: r.dashboards.join(", ") })) : ""}
+      </div>
         ${this.fixResult(r.fixed)}
         ${this.doneExtras(r)}
-        ${r.dashboards?.length ? `<p class="ok-text">${esc(this.t("dashboardsUpdated", { list: r.dashboards.join(", ") }))}</p>` : ""}
-        ${(r.triggers?.unresolved || r.unresolved || []).length ? `<div class="card warn left"><b>${this.t("triggersOpen")}</b><ul>${(r.triggers?.unresolved || r.unresolved).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
-
-        ${this.checklist(r)}
-        <div class="actions"><button class="ghost" data-act="edit" data-id="${r.id}">${this.t("edit")}</button><button class="primary" data-act="home">${this.t("home")}</button></div>
-      </div>`;
+        ${(r.energy || []).map((j) => `<p class="hint left-hint"><ha-icon icon="mdi:lightning-bolt"></ha-icon><span>${esc(this.t("energyJump", { entity: j.entity_id, amount: Math.round(j.amount * 100) / 100, unit: j.unit || "" }))}</span></p>`).join("")}
+        ${this.aiNote(r.ai_error || r.triggers?.ai_error)}
+        ${r.triggers?.translated?.length || r.translated ? `<p class="hint left-hint"><ha-icon icon="mdi:gesture-tap-button"></ha-icon><span>${this.t("pressOnce")}</span></p>` : ""}
+      </div>
+      ${partial ? `<h2 class="sec"><ha-icon class="warn-text" icon="mdi:alert"></ha-icon>${esc(this.t("receiptOpen"))}</h2>
+      <div class="card warn">
+        ${keptOld ? `<p class="warn-text">${this.t("keptOld")}</p>` : ""}
+        ${r.failed?.length ? `<p class="warn-text">${esc(this.t("notMoved", { list: r.failed.join(", ") }))}</p>` : ""}
+        ${r.integrations?.length ? `<p class="warn-text">${esc(this.t("otherIntegrations", { list: r.integrations.join(", ") }))}</p>` : ""}
+        ${r.hand_files?.length ? this.handBlock(r.hand_files) : r.packages?.length ? `<p class="warn-text">${esc(this.t("packagesByHand", { list: r.packages.join(", ") }))}</p>` : ""}
+        ${unresolved.length ? `<b>${this.t("triggersOpen")}</b><ul>${unresolved.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      </div>` : ""}
+      <div class="verify-wrap" ${this.verify?.found === false ? "hidden" : ""}><h2 class="sec">${esc(this.t("verifyTitle"))}</h2><div class="card" id="verify"></div></div>
+      ${this.checklist(r, deviceUrl)}
+      <div class="actions done-actions"><button class="primary big" data-act="home">${this.t("home")}</button></div>
+      <p class="center-link"><button class="link" data-act="tool" data-k="activity">${esc(this.t("viewActivity"))}</button>
+        ${r.id ? `<button class="link" data-act="edit" data-id="${esc(r.id)}">${esc(this.t("editTitle"))}</button>` : ""}</p>`;
   }
 
   // After the replacement: the few things to look at, in order - and what undo can and can't put back.
-  checklist(r) {
+  checklist(r, deviceUrl = "") {
     const linked = (r.z2m?.binds || []).length || (r.zha?.out || []).length || (r.zha?.into || []).length;
     const items = [
+      this.t("checkSuggest", { name: r.name }),
       r.triggers?.translated?.length || r.translated || linked ? this.t("checkPress") : "",
       this.t("checkWorks", { name: r.name }),
       (r.energy || []).length ? this.t("checkEnergy") : "",
       Object.keys(r.notify || {}).length ? this.t("checkPhone") : "",
     ].filter(Boolean);
-    return `<div class="card left"><b>${esc(this.t("checkTitle"))}</b><ol class="small">${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>
+    return `<h2 class="sec">${esc(this.t("checkTitle"))}</h2><div class="card left"><ol class="small">${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>
+      ${deviceUrl ? `<a class="btn-link" href="${esc(deviceUrl)}"><ha-icon icon="mdi:devices"></ha-icon>${esc(this.t("openDevice"))}</a>` : ""}
       <p class="muted small">${esc(this.t("checkUndo"))}</p></div>`;
   }
 
   render() {
     if (!this._hass) return;
     const body = {
-      home: () => this.homeView(), pick: () => this.pickView(), match: () => this.matchView(), working: () => this.workingView(),
+      home: () => this.pickView(), pick: () => this.pickView(), match: () => this.matchView(), working: () => this.workingView(),
       done: () => this.doneView(), migrate: () => this.migrateView(), migrated: () => this.migrateDoneView(), pair: () => this.pairView(),
       edit: () => this.editView(), dry: () => this.dryView(), rename: () => this.renameView(),
       refs: () => this.refsView(), support: () => `<div id="support-slot"></div>`, planfirst: () => this.planFirstView(),
+      activity: () => this.activityView(), checks: () => this.checksView(), more: () => this.moreView(),
+      ghost: () => this.ghostView(), bulk: () => this.bulkView(), pfreview: () => this.pfReviewView(),
     }[this.view]();
+    // Every render rebuilds the page: remember what had the focus, to give it back afterwards.
+    const had = this.shadowRoot.activeElement;
+    const keep = !had ? null : had.id ? `#${CSS.escape(had.id)}` : had.hasAttribute("data-focus") ? "[data-focus]"
+      : had.dataset?.old ? `select[data-old="${CSS.escape(had.dataset.old)}"]`
+      : had.dataset?.act ? `[data-act="${CSS.escape(had.dataset.act)}"]${had.dataset.id ? `[data-id="${CSS.escape(had.dataset.id)}"]` : ""}${had.dataset.k ? `[data-k="${CSS.escape(had.dataset.k)}"]` : ""}` : null;
+    const back = this.view !== "home" && this.view !== "working" && this.view !== "done";
+    // The review shows its error next to the button; everywhere else it goes on top.
+    const error = this.error && this.view !== "match" ? `<div class="card error" role="alert"><ha-icon icon="mdi:alert-circle"></ha-icon>${esc(this.error)}</div>` : "";
     this.shadowRoot.innerHTML = `<style>${STYLE}</style>
-      <div class="toolbar">${customElements.get("ha-menu-button") ? "<ha-menu-button></ha-menu-button>" : ""}${this.view !== "home" && this.view !== "working" ? `<button class="tb-back" data-act="topBack" title="${this.t("back")}" aria-label="${this.t("back")}"><ha-icon icon="mdi:arrow-left"></ha-icon></button>` : ""}<div class="tb-title">${this.t("title")}</div>${this.view !== "support" ? `<button class="tb-help" data-act="help">🛟 ${supportText(this._hass, "help")}</button>` : ""}</div>
-      <div class="content">${this.error ? `<div class="card error"><ha-icon icon="mdi:alert-circle"></ha-icon>${esc(this.error)}</div>` : ""}${this.reloadNote()}${body}</div>`;
+      <div class="toolbar">${customElements.get("ha-menu-button") ? "<ha-menu-button></ha-menu-button>" : ""}${back ? `<button class="tb-back" data-act="topBack" title="${this.t("back")}" aria-label="${this.t("back")}"><ha-icon icon="mdi:arrow-left"></ha-icon></button>` : ""}<div class="tb-title">${this.t("title")}</div>
+        <div class="tools-wrap"><button class="tb-tools" data-act="tools" aria-haspopup="menu" aria-expanded="${this.menuOpen}" aria-label="${esc(this.t("tools"))}"><ha-icon class="tb-dots" icon="mdi:dots-vertical"></ha-icon><span class="tb-lbl">${esc(this.t("tools"))}</span><ha-icon class="tb-caret" icon="mdi:menu-down"></ha-icon></button>${this.menuOpen ? this.toolsMenu() : ""}</div></div>
+      <div class="content">${error}${this.reloadNote()}${body}</div>`;
+    this.shadowRoot.appendChild(this._live);
     const menu = this.shadowRoot.querySelector("ha-menu-button");
     if (menu) {
       menu.hass = this._hass;
@@ -3234,6 +3912,7 @@ class ReplaceDevicePanel extends HTMLElement {
         this.mapping[el.dataset.old] = el.value || null;
         this.error = "";
         this.render();
+        this.refreshPreview();
       }));
     this.shadowRoot.querySelectorAll("select.ref-select").forEach((el) =>
       el.addEventListener("change", () => {
@@ -3267,11 +3946,11 @@ class ReplaceDevicePanel extends HTMLElement {
     const refRemove = this.shadowRoot.getElementById("refRemoveOld");
     if (refRemove) refRemove.addEventListener("change", () => (this.refRemoveOld = refRemove.checked));
     const remove = this.shadowRoot.getElementById("removeOld");
-    if (remove) remove.addEventListener("change", () => (this.removeOld = remove.checked));
+    if (remove) remove.addEventListener("change", () => { this.removeOld = remove.checked; this.refreshPreview(); });
     const newName = this.shadowRoot.getElementById("newName");
     if (newName) newName.addEventListener("input", () => (this.renameName = newName.value));
     const rename = this.shadowRoot.getElementById("renameZ2m");
-    if (rename) rename.addEventListener("change", () => (this.renameZ2m = rename.checked));
+    if (rename) rename.addEventListener("change", () => { this.renameZ2m = rename.checked; this.refreshPreview(); });
     const q = this.shadowRoot.getElementById("q");
     if (q) {
       q.addEventListener("input", () => {
@@ -3331,16 +4010,97 @@ class ReplaceDevicePanel extends HTMLElement {
         else this.migrateSelected.delete(el.dataset.pair);
         this.render();
       }));
+    this.bindBulk(this.shadowRoot);
+    this.shadowRoot.querySelectorAll("input[data-bulkname]").forEach((el) =>
+      el.addEventListener("input", () => {
+        // A new name makes the preview stale: rename stays off until it is previewed again.
+        this.bulkRun.names[el.dataset.bulkname] = el.value;
+        if (this.bulkRun.dry) {
+          this.bulkRun.dry = null;
+          const go = this.shadowRoot.querySelector('[data-act="bulkDo"]');
+          if (go) go.disabled = true;
+          this.shadowRoot.querySelectorAll(".bulk-row > p, .bulk-row > details").forEach((x) => x.remove());
+        }
+      }));
+    if (this.view === "done") this.updateVerify();
+    const toolsMenu = this.shadowRoot.querySelector(".menu");
+    if (toolsMenu) {
+      // Arrow keys move between the items, Escape closes and goes back to the Tools button.
+      const items = [...toolsMenu.querySelectorAll("[role=menuitem]")];
+      toolsMenu.addEventListener("keydown", (e) => {
+        const i = items.indexOf(this.shadowRoot.activeElement);
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault();
+          items[(i + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length]?.focus();
+        } else if (e.key === "Home" || e.key === "End") {
+          e.preventDefault();
+          items[e.key === "Home" ? 0 : items.length - 1]?.focus();
+        } else if (e.key === "Escape" || e.key === "Tab") {
+          if (e.key === "Escape") e.preventDefault();
+          this.menuOpen = false;
+          this.render();
+          this.shadowRoot.querySelector(".tb-tools")?.focus();
+        }
+      });
+      if (this._menuFocus) items[0]?.focus();
+      this._menuFocus = false;
+    }
+    if (this._focus) {
+      // After moving between steps or pages, the new heading gets the focus.
+      this._focus = false;
+      this.shadowRoot.querySelector("[data-focus]")?.focus({ preventScroll: true });
+      this.scrollIntoView?.({ block: "start" });
+    } else if (keep && !toolsMenu) {
+      this.shadowRoot.querySelector(keep)?.focus({ preventScroll: true });
+    }
   }
 
   renderList() {
     const list = this.shadowRoot.getElementById("list");
     list.innerHTML = this.pickList();
     list.querySelectorAll("[data-act]").forEach((el) => el.addEventListener("click", () => this.act(el.dataset)));
+    this.bindBulk(list);
+  }
+
+  bindBulk(root) {
+    root.querySelectorAll("input[data-bulk]").forEach((el) =>
+      el.addEventListener("change", () => {
+        if (el.checked) this.bulk.add(el.dataset.bulk);
+        else this.bulk.delete(el.dataset.bulk);
+        const next = this.shadowRoot.getElementById("bulkNext");
+        if (next) {
+          next.disabled = !this.bulk.size;
+          next.textContent = this.t("bulkNext", { n: this.bulk.size });
+        }
+      }));
   }
 
   act(data) {
+    if (data.act === "tools") {  // open or close the Tools menu; the error stays
+      this.menuOpen = !this.menuOpen;
+      this._menuFocus = this.menuOpen;
+      return this.render();
+    }
     this.error = "";
+    this.menuOpen = false;
+    if (data.act === "tool") {
+      this._focus = true;
+      if (data.k === "activity") data = { act: "showHistory" };
+      else if (data.k === "checks" || data.k === "more") {
+        this.view = data.k;
+        return this.render();
+      } else if (data.k === "rename") data = { act: "renameStart" };
+      else if (data.k === "stats") {
+        this.view = "refs";
+        data = { act: "refTab", k: "stats" };
+      } else if (data.k === "ghosts") {
+        this.view = "refs";
+        data = { act: "refTab", k: "ghosts" };
+      } else if (data.k === "cleanup") {
+        this.refTab = "links";
+        data = { act: "refs" };
+      }
+    }
     if (data.act === "help") {
       this.view = "support";
       this.render();
@@ -3351,15 +4111,89 @@ class ReplaceDevicePanel extends HTMLElement {
       if (this.view === "pick" && this.oldId && this.pickMode !== "rename") data = { act: "changeOld" };
       else if (this.view === "match") data = { act: "back" };
       else if (this.view === "dry") data = { act: "dryBack" };
+      else if (this.view === "support") data = { act: "tool", k: "more" };
+      else if (this.view === "ghost" || (this.view === "pick" && this.pickMode === "ghost")) data = { act: "tool", k: "ghosts" };
+      else if (this.view === "bulk" && !this.bulkRun?.done) data = { act: "bulkBack" };
+      else if (this.view === "pfreview") data = { act: "pfOpen" };
       else data = { act: "home" };
+      if (data.act === "tool") return this.act(data);
     }
     if (data.act === "showHistory") {
-      this.view = "home";
-      this.histOpen = true;
+      this.view = "activity";
       this.render();
-      this.shadowRoot.getElementById("history")?.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
+    if (data.act === "toggleFilter") {
+      this.filterOpen = !(this.filterOpen || this.srcFilter);
+      if (!this.filterOpen && this.srcFilter) this.srcFilter = "";
+      this.render();
+      if (this.filterOpen) this.shadowRoot.getElementById("src")?.focus();
+      return;
+    }
+    if (data.act === "clearFilters") {
+      this.query = "";
+      this.srcFilter = "";
+      this.filterOpen = false;
+      this.render();
+      this.shadowRoot.getElementById("q")?.focus();
+      return;
+    }
+    if (data.act === "refreshDevices") {
+      this.loaded = false;
+      this.render();
+      this.announce(this.t("loading"));
+      this.load();
+      return;
+    }
+    if (data.act === "editMatches") {
+      this.editMatches = !this.editMatches;
+      return this.render();
+    }
+    if (data.act === "retryPreview") {
+      this.refreshPreview();
+      return;
+    }
+    if (data.act === "ghostScan") {
+      this.ghosts = null;
+      this.refNote = "";
+      this.render();
+      this.ws("ghosts").then((r) => { this.ghosts = r.ghosts || []; this.ghostUndos = r.undo || []; })
+        .catch((e) => { this.ghosts = []; this.error = this.t("error", { e: e.message || e.code || e }); })
+        .finally(() => this.render());
+      return;
+    }
+    if (data.act === "ghostPoint") {
+      this.bulk = null;
+      this.ghostGone = data.id;
+      this.pickMode = "ghost";
+      this.oldId = "";
+      this.query = "";
+      this.view = "pick";
+      this._focus = true;
+      return this.render();
+    }
+    if (data.act === "choose" && this.pickMode === "ghost") return this.ghostPreview(data.id);
+    if (data.act === "ghostApply") return this.ghostApply();
+    if (data.act === "ghostUndo") return this.ghostUndo(data.id);
+    if (data.act === "bulkToggle") {
+      this.bulk = this.bulk ? null : new Set();
+      return this.render();
+    }
+    if (data.act === "bulkNext" && this.bulkOn()?.size) {
+      const ids = [...this.bulk];
+      this.bulkRun = { ids, names: Object.fromEntries(ids.map((id) => [id, this.device(id)?.name || ""])), dry: null, done: null, busy: "" };
+      this.view = "bulk";
+      this._focus = true;
+      return this.render();
+    }
+    if (data.act === "bulkBack") {
+      this.view = "pick";
+      this.pickMode = "rename";
+      return this.render();
+    }
+    if (data.act === "bulkDry") return this.bulkRunAll(false);
+    if (data.act === "bulkDo") return this.bulkRunAll(true);
+    if (data.act === "verifyAgain") return this.startVerify();
     if (data.act === "refs" || data.act === "refScan") {
       this.view = "refs";
       this.refNote = "";
@@ -3377,6 +4211,7 @@ class ReplaceDevicePanel extends HTMLElement {
       this.refNote = "";
       if (data.k === "left" && !this.leftovers) data = { act: "leftScan" };
       else if (data.k === "stats" && !this.orphans) data = { act: "statsScan" };
+      else if (data.k === "ghosts" && !this.ghosts) data = { act: "ghostScan" };
       else return this.render();
     }
     if (data.act === "statsScan") {
@@ -3506,6 +4341,12 @@ class ReplaceDevicePanel extends HTMLElement {
     if (data.act === "home") {
       this.view = "home";
       this.oldId = this.newId = "";
+      this.pickMode = "";
+      this.query = "";
+      this.srcFilter = "";
+      this.filterOpen = false;
+      this.bulk = null;
+      this._focus = true;
       this.load();
     } else if (data.act === "pfOpen") {
       this.pfNote = "";
@@ -3516,11 +4357,14 @@ class ReplaceDevicePanel extends HTMLElement {
       if (!ids.length) return;
       this.ws("plan_first_save", { devices: ids }).then((r) => { this.pfItems = r.items; this.pfNote = this.t("pfSaved", { n: r.saved }); })
         .catch((e) => (this.error = this.t("error", { e: e.message || e.code || e }))).finally(() => this.render());
-    } else if (data.act === "pfMove") {
-      const name = (this.pfItems || []).find((x) => x.id === data.id)?.name || "";
-      this.ws("plan_first_apply", { id: data.id, new: data.new }).then((r) => { this.pfItems = r.items; this.pfNote = this.t("pfDone", { name, n: r.renamed }); return this.load(); })
-        .catch((e) => (this.error = this.t("error", { e: e.message || e.code || e }))).finally(() => this.render());
+    } else if (data.act === "pfMove") {  // first a review of what moves (plan_first_preview), then the move
+      this.pfReviewOpen(data.id, data.new);
+    } else if (data.act === "pfReviewRetry") {
+      this.pfReviewOpen(this.pfReview.id, this.pfReview.new);
+    } else if (data.act === "pfApply") {
+      this.pfApply();
     } else if (data.act === "pfUndo") {
+      if (this.view === "pfreview") this.view = "planfirst";
       this.ws("plan_first_undo", { id: data.id }).then((r) => { this.pfItems = r.items; return this.load(); })
         .catch((e) => (this.error = this.t("error", { e: e.message || e.code || e }))).finally(() => this.render());
     } else if (data.act === "pfRemove") {
@@ -3528,6 +4372,7 @@ class ReplaceDevicePanel extends HTMLElement {
         .catch((e) => (this.error = this.t("error", { e: e.message || e.code || e }))).finally(() => this.render());
     } else if (data.act === "phoneStart") {  // a new phone: the old one picked from the phones
       this.pickMode = "";
+      this.bulk = null;
       this.oldId = this.newId = "";
       this.query = "";
       this.srcFilter = "mobile_app";
@@ -3535,6 +4380,7 @@ class ReplaceDevicePanel extends HTMLElement {
       this.render();
     } else if (data.act === "pick") {
       this.pickMode = "";
+      this.bulk = null;
       this.oldId = data.old || "";
       this.newId = "";
       this.query = "";
@@ -3551,6 +4397,7 @@ class ReplaceDevicePanel extends HTMLElement {
       this.ws("mark_done", { record: data.id }).then(() => this.load());
     } else if (data.act === "renameStart") {
       this.pickMode = "rename";
+      this.bulk = null;
       this.ws("groups").then((r) => { this.groups = r.groups || []; if (this.view === "pick") this.render(); }).catch(() => {});
       this.oldId = "";
       this.query = "";
@@ -3559,9 +4406,12 @@ class ReplaceDevicePanel extends HTMLElement {
     } else if (data.act === "renameDry" || data.act === "renameDo") {
       this.doRename(data.act === "renameDo");
     } else if (data.act === "choose") {
+      if (this.planning) return;
       if (!this.oldId) {
         this.oldId = data.id;
         this.query = "";
+        this.view = "pick";
+        this._focus = true;
         this.render();
       } else if (this.pickMode === "swap" || this.pickMode === "copy") {
         this.openPair(this.oldId, data.id);
@@ -3570,6 +4420,7 @@ class ReplaceDevicePanel extends HTMLElement {
       }
     } else if (data.act === "swapStart" || data.act === "copyStart") {
       this.pickMode = data.act === "swapStart" ? "swap" : "copy";
+      this.bulk = null;
       this.oldId = "";
       this.query = "";
       this.view = "pick";
@@ -3581,9 +4432,12 @@ class ReplaceDevicePanel extends HTMLElement {
       this.render();
     } else if (data.act === "changeOld") {
       this.oldId = "";
+      if (this.view === "match") this.view = "pick";
+      this._focus = true;
       this.render();
     } else if (data.act === "back") {
       this.view = "pick";
+      this._focus = true;
       this.render();
     } else if (data.act === "migrate") {
       // Start with the source that has the most devices to move somewhere.
@@ -3642,140 +4496,244 @@ class ReplaceDevicePanel extends HTMLElement {
 }
 
 const STYLE = `
-:host{display:block;min-height:100vh;background:var(--primary-background-color,#f3f5f8);color:var(--primary-text-color,#1c2430);font-family:var(--paper-font-body1_-_font-family,Roboto,"Noto Sans",sans-serif);
-  --rd-red:var(--error-color,#db4437);--rd-green:var(--success-color,#43a047);--rd-blue:var(--primary-color,#03a9f4);--rd-amber:var(--warning-color,#ffa600)}
+:host{display:block;min-height:100vh;background:var(--primary-background-color);color:var(--primary-text-color);font-family:var(--paper-font-body1_-_font-family,Roboto,"Noto Sans",sans-serif);font-size:16px;line-height:1.45;
+  --rd-red:var(--error-color);--rd-green:var(--success-color);--rd-blue:var(--primary-color);--rd-amber:var(--warning-color);
+  --rd-radius:var(--ha-card-border-radius,12px);--rd-gutter:16px;--rd-surface:var(--primary-background-color);--rd-on-primary:var(--text-primary-color);
+  --rd-tint:color-mix(in srgb,var(--primary-color) 12%,transparent)}
 *{box-sizing:border-box}
-.toolbar{display:flex;align-items:center;height:56px;padding:0 12px;background:var(--app-header-background-color,var(--primary-color,#03a9f4));color:var(--app-header-text-color,#fff);position:sticky;top:0;z-index:2}
-.tb-title{font-size:20px;margin-left:8px}.tb-help{margin-left:auto;background:rgba(255,255,255,.18);border:0;color:inherit;font:inherit;font-weight:600;font-size:14px;padding:6px 14px;border-radius:99px;cursor:pointer}.tb-help:hover{background:rgba(255,255,255,.28)}.tb-back{background:none;border:0;color:inherit;padding:8px;margin-left:-4px;border-radius:50%;cursor:pointer;display:flex}.tb-back:hover{background:rgba(255,255,255,.15)}.tb-back ha-icon{--mdc-icon-size:24px}.beta{margin-left:10px;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.22)}
-.content{max-width:960px;margin:0 auto;padding:16px 16px 96px}
-.card{background:var(--card-background-color,#fff);border-radius:var(--ha-card-border-radius,12px);box-shadow:var(--ha-card-box-shadow,0 1px 4px rgba(0,0,0,.1));border:1px solid var(--divider-color,transparent);padding:16px;margin-bottom:16px}
-h2{margin:0 0 6px;font-size:22px}h3{margin:24px 4px 10px;font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px}h3.in{margin:0 0 6px}
-p{margin:4px 0 12px;line-height:1.45}.muted{color:var(--secondary-text-color,#6b7686)}.small{font-size:13px}.grow{flex:1;min-width:0}
-code{font-family:var(--code-font-family,monospace);font-size:12px;color:var(--secondary-text-color);word-break:break-all}
-button{font:inherit;font-weight:500;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-button.primary{background:var(--rd-blue);color:var(--text-primary-color,#fff)}button.primary:hover{filter:brightness(1.08)}
-button.ghost{background:transparent;color:var(--rd-blue);border-color:var(--divider-color,#d0d7e0)}
-button.full{width:100%;margin-top:12px}button.big{padding:13px 22px;font-size:16px}button.small-btn{padding:6px 12px;font-size:13px}
-.hero{display:flex;gap:16px;align-items:flex-start;background:linear-gradient(135deg,rgba(3,169,244,.10),transparent 60%),var(--card-background-color,#fff)}
-.hero-icon ha-icon{--mdc-icon-size:48px;color:var(--rd-blue)}
-.count{background:var(--rd-red);color:#fff;border-radius:99px;font-size:12px;padding:1px 8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}.grid .card{margin:0}
-.dev-head{display:flex;gap:12px;align-items:flex-start}.dev-name{font-weight:600;font-size:16px}
-.dot{width:12px;height:12px;border-radius:50%;margin-top:5px;flex:none}.dot.red{background:var(--rd-red);box-shadow:0 0 0 4px rgba(219,68,55,.15)}
-.twin{display:flex;gap:10px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(67,160,71,.10)}.twin ha-icon{color:var(--rd-green)}
-.empty{display:flex;gap:10px;align-items:center;color:var(--secondary-text-color)}
-.refs-teaser{display:flex;gap:14px;align-items:center;cursor:pointer;border-left:4px solid var(--rd-amber)}.refs-teaser:hover{filter:brightness(1.02)}
-.rt-icon{width:44px;height:44px;border-radius:12px;background:rgba(255,166,0,.15);color:var(--rd-amber);display:flex;align-items:center;justify-content:center;flex:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:focus-visible{outline:2px solid var(--primary-color);outline-offset:2px}
+[data-focus]:focus{outline:none}
+/* header: 56 px, HA menu button, back, title, Tools */
+.toolbar{display:flex;align-items:center;gap:4px;height:56px;padding:0 4px;background:var(--app-header-background-color,var(--primary-color));color:var(--app-header-text-color,var(--rd-on-primary));border-bottom:var(--app-header-border-bottom,none);position:sticky;top:0;z-index:4}
+.tb-title{font-size:20px;margin-left:12px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-back{background:none;border:0;color:inherit;width:48px;height:48px;min-height:0;padding:0;border-radius:50%;display:flex}.tb-back:hover{background:color-mix(in srgb,currentColor 12%,transparent)}.tb-back ha-icon{--mdc-icon-size:24px}
+.tools-wrap{position:relative;flex:none;margin-right:8px}
+.tb-tools{background:transparent;color:inherit;border:1px solid color-mix(in srgb,currentColor 40%,transparent);border-radius:99px;min-height:40px;padding:0 8px 0 16px;gap:2px;font-weight:500;font-size:15px}
+.tb-tools:hover,.tb-tools[aria-expanded=true]{background:color-mix(in srgb,currentColor 12%,transparent)}
+.tb-dots{display:none}.tb-caret{--mdc-icon-size:22px}
+.menu{position:absolute;right:0;top:calc(100% + 8px);width:max-content;min-width:240px;max-width:calc(100vw - 16px);padding:6px 0;background:var(--card-background-color);color:var(--primary-text-color);border:1px solid var(--divider-color);border-radius:var(--rd-radius);box-shadow:0 6px 24px color-mix(in srgb,var(--primary-text-color) 18%,transparent);z-index:5}
+.menu button{display:flex;width:100%;justify-content:flex-start;gap:16px;border-radius:0;background:none;color:inherit;min-height:48px;padding:0 16px;font-weight:400;border:0;text-align:left}
+.menu button:hover,.menu button:focus-visible{background:var(--secondary-background-color);outline:none}
+.menu ha-icon{color:var(--secondary-text-color);flex:none}
+/* one centred column; a bordered surface on desktop */
+.content{max-width:calc(640px + 2 * var(--rd-gutter));margin:0 auto;padding:var(--rd-gutter) var(--rd-gutter) calc(32px + env(safe-area-inset-bottom))}
+@media (min-width:600px){:host{--rd-gutter:24px}}
+@media (min-width:1024px){:host{--rd-gutter:32px;--rd-surface:var(--card-background-color)}
+  .content{max-width:calc(640px + 64px);margin:32px auto 48px;background:var(--card-background-color);border:1px solid var(--divider-color);border-radius:var(--rd-radius);padding:32px}
+  .content .card{box-shadow:none}}
+@media (max-width:599px){.tb-tools{border:0;width:48px;height:48px;padding:0;border-radius:50%;justify-content:center}.tb-lbl,.tb-caret{display:none}.tb-dots{display:inline-flex}.tools-wrap{margin-right:4px}}
+/* type */
+h1.title{font-size:26px;font-weight:600;line-height:1.25;margin:0 0 4px}h1.title+.card{margin-top:16px}
+h2{margin:0 0 6px;font-size:24px;font-weight:600;line-height:1.3}
+h2.sec,h2.step-h{font-size:18px;font-weight:600;margin:24px 0 12px;display:flex;align-items:center;gap:8px}h2.sec ha-icon{--mdc-icon-size:20px}
+h2.step-h{margin-top:24px}
+h3{margin:24px 0 10px;font-size:18px;font-weight:600;display:flex;align-items:center;gap:8px}h3.in{margin:0 0 6px}
+p{margin:4px 0 12px}.muted{color:var(--secondary-text-color)}.small{font-size:14px}.grow{flex:1;min-width:0}.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+code{font-family:var(--code-font-family,monospace);font-size:13px;color:var(--secondary-text-color);word-break:break-all}
+/* controls: at least 44 px */
+button{font:inherit;font-weight:500;border-radius:10px;min-height:44px;padding:8px 18px;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:inherit;background:none}
+button.primary{background:var(--rd-blue);color:var(--rd-on-primary)}button.primary:hover:not(:disabled){filter:brightness(1.08)}
+button.ghost{background:transparent;color:var(--rd-blue);border-color:var(--divider-color)}button.ghost:hover:not(:disabled){background:var(--rd-tint)}
+button.full{width:100%;margin-top:12px}button.big{padding:12px 22px;font-size:16px;min-height:48px}button.small-btn{padding:6px 14px;font-size:14px}
+button.link{background:none;border:0;color:var(--secondary-text-color);text-decoration:underline;font-size:14px;padding:6px 8px;font-weight:400}
+button.danger{background:var(--rd-red);color:var(--rd-on-primary)}
+button:disabled,button[disabled]{opacity:.45;cursor:default}
+select{width:100%;min-height:44px;font:inherit;padding:8px 12px;border-radius:10px;border:1px solid var(--divider-color);background:var(--card-background-color);color:var(--primary-text-color)}
+.btn-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;margin:4px 0 8px;border-radius:10px;border:1px solid var(--divider-color);color:var(--rd-blue);text-decoration:none;font-weight:500}.btn-link:hover{background:var(--rd-tint)}
+/* cards */
+.card{background:var(--card-background-color);border-radius:var(--rd-radius);box-shadow:var(--ha-card-box-shadow,none);border:1px solid var(--divider-color);padding:16px;margin-bottom:24px}
+.hero{display:flex;gap:16px;align-items:flex-start;background:linear-gradient(135deg,var(--rd-tint),transparent 60%),var(--card-background-color)}
+.hero-icon ha-icon,.hero>ha-icon{--mdc-icon-size:40px;color:var(--rd-blue);flex:none}
+.count{background:var(--rd-red);color:var(--rd-on-primary);border-radius:99px;font-size:12px;font-weight:600;padding:1px 8px;line-height:18px}
+.count.amber{background:var(--rd-amber)}.count.red{background:var(--rd-red)}.count.grey{background:var(--secondary-text-color)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-bottom:24px}.grid .card{margin:0}
+.dev-head{display:flex;gap:12px;align-items:flex-start}.dev-name{font-weight:600;font-size:16px;overflow-wrap:anywhere}
+.dot{width:12px;height:12px;border-radius:50%;margin-top:5px;flex:none}.dot.red{background:var(--rd-red);box-shadow:0 0 0 4px color-mix(in srgb,var(--rd-red) 15%,transparent)}
+.dot.amber{background:var(--rd-amber);box-shadow:0 0 0 4px color-mix(in srgb,var(--rd-amber) 18%,transparent)}.dot.green{background:var(--rd-green)}.dot.grey{background:var(--disabled-text-color,var(--secondary-text-color));box-shadow:none}
+.twin{display:flex;gap:10px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--rd-green) 10%,transparent)}.twin ha-icon{color:var(--rd-green)}
+.empty{display:flex;gap:10px;align-items:center;color:var(--secondary-text-color)}.empty ha-icon{color:var(--rd-green);flex:none}
+/* stepper */
+.page-head{margin:8px 0 20px}.page-head .sub{margin:4px 0 0}
+.stepper{display:flex;list-style:none;margin:0 0 8px;padding:0}
+.st{flex:1;position:relative;text-align:center;min-width:0}
+.st:not(:first-child)::before{content:"";position:absolute;top:21px;right:calc(50% + 24px);left:calc(-50% + 24px);height:2px;background:var(--divider-color)}
+.st.done:not(:first-child)::before,.st.now:not(:first-child)::before{background:var(--primary-color)}
+.st-btn{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;background:none;border:0;padding:5px 2px;min-height:44px;color:inherit;font-weight:400;border-radius:10px}
+button.st-btn:hover .st-dot{background:var(--rd-tint)}
+.st-dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--divider-color);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;background:var(--rd-surface);color:var(--secondary-text-color);position:relative}
+.st-dot ha-icon{--mdc-icon-size:18px}
+.st.now .st-dot{background:var(--primary-color);border-color:var(--primary-color);color:var(--rd-on-primary)}
+.st.done .st-dot{border-color:var(--primary-color);color:var(--primary-color)}
+.st-label{font-size:14px;color:var(--secondary-text-color);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.st.now .st-label{color:var(--primary-color);font-weight:600}.st.done .st-label{color:var(--primary-text-color)}
+/* start notices */
+.notice{display:flex;width:100%;gap:12px;align-items:center;justify-content:flex-start;text-align:left;min-height:52px;padding:8px 12px 8px 16px;margin:0 0 12px;border-radius:var(--rd-radius);border:1px solid var(--divider-color);background:var(--card-background-color);font-weight:400;font-size:15px}
+.notice>ha-icon:first-child{flex:none}.notice.bad>ha-icon:first-child{color:var(--rd-red)}.notice.ok>ha-icon:first-child{color:var(--rd-green)}.notice .chev,.chev{color:var(--secondary-text-color);flex:none}
+.notice:hover{background:var(--secondary-background-color)}
+/* search + filter */
+.filters{display:flex;gap:8px;margin-bottom:12px}
+.search{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:0 12px;min-height:48px;border-radius:10px;border:1px solid var(--divider-color);background:var(--card-background-color)}
+.search:focus-within{border-color:var(--primary-color)}
+.search ha-icon{color:var(--secondary-text-color);flex:none}.search input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:var(--primary-text-color);padding:11px 0;min-width:0}
+.icon-btn{flex:none;width:48px;min-height:48px;padding:0;border-radius:10px;border:1px solid var(--divider-color);background:var(--card-background-color);color:var(--secondary-text-color)}
+.icon-btn.on{color:var(--rd-on-primary);background:var(--rd-blue);border-color:var(--rd-blue)}
+.filter-row{margin:-4px 0 12px}
+/* device list */
+.pick-list{display:flex;flex-direction:column;border:1px solid var(--divider-color);border-radius:var(--rd-radius);background:var(--card-background-color);overflow:hidden;margin-bottom:16px}
+.devpick{width:100%;min-height:60px;text-align:left;display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:8px 8px 8px 16px;border:0;border-bottom:1px solid var(--divider-color);border-radius:0;background:transparent;color:var(--primary-text-color);font-weight:400}
+.devpick:last-of-type{border-bottom:0}.devpick:hover{background:var(--secondary-background-color)}
+.devpick .grow{display:flex;flex-direction:column;gap:2px;min-width:0}.devpick .dev-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.devpick .muted.small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tags{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;flex:none;max-width:45%}
+.list-more{padding:12px 16px;margin:0;border-top:1px solid var(--divider-color)}
+.empty-state{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:28px 16px;color:var(--secondary-text-color)}.empty-state p{margin:0;max-width:420px}.empty-state>ha-icon{--mdc-icon-size:36px}
+.pair-first{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-radius:var(--rd-radius);background:var(--rd-tint);margin-bottom:24px}.pair-first>ha-icon{color:var(--rd-blue);flex:none}.pair-first .grow{min-width:180px}
+.chosen{border-left:4px solid var(--rd-red)}.chosen .dev-head{align-items:center}.chosen .dev-head>ha-icon{color:var(--secondary-text-color);flex:none}
+/* placeholders */
+.skel{display:block;height:12px;border-radius:6px;background:var(--secondary-background-color);animation:pulse 1.4s ease-in-out infinite}
+.skel.w60{width:60%;height:14px}.skel.w40{width:40%}.skel.w30{display:inline-block;width:110px;vertical-align:middle}
+.skel-row{display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:60px;padding:0 16px;border-bottom:1px solid var(--divider-color)}.skel-row:last-child{border:0}.skel-list.in .skel-row{padding:0}
+@keyframes pulse{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.skel,.spinner,.btn-spin,.check svg{animation:none}}
+/* review */
+.swapcard{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
+.sw-side{min-width:0}.sw-side .tag{display:inline-block;margin-top:4px}.sw-arrow{color:var(--rd-blue)}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}.mhead>span{display:flex;gap:6px;flex:none}
+.msum{display:flex;align-items:center;gap:10px;font-size:16px}
+.mstate{flex:none}.mstate.m-ok{color:var(--rd-green)}.mstate.m-warn{color:var(--rd-amber)}.mstate.m-bad{color:var(--rd-red)}
+.mlines{display:flex;flex-direction:column}
+.mline{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 0;border-top:1px solid var(--divider-color)}
+.mline .mkind{color:var(--secondary-text-color);flex:none}
+.mv{padding:4px 16px}
+.mv-row{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;column-gap:14px;min-height:56px;padding:6px 0}.mv-row+.mv-row{border-top:1px solid var(--divider-color)}
+.mv-row>ha-icon{color:var(--secondary-text-color)}.mv-val{text-align:right;font-size:14px}
+.mv-notes{padding:8px 0 12px;border-top:1px solid var(--divider-color)}.mv-wait{margin:0 0 12px}
+.inline-error{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;padding:12px 0;color:var(--rd-red);border-top:1px solid var(--divider-color)}.inline-error>ha-icon{flex:none}.inline-error .grow{flex:1 1 calc(100% - 40px)}.inline-error button{margin-left:34px}
+.attention .drows{margin:4px 0}
+.ok-line{display:flex;gap:8px;align-items:center;color:var(--rd-green);margin:-8px 0 8px}
+.opt-extra{margin-top:14px;padding-top:6px;border-top:1px solid var(--divider-color)}
+.exact{margin:0 0 24px}.exact summary{display:flex;gap:8px;align-items:center;min-height:48px}.exact-body{padding:4px 2px}
+.actions{display:flex;gap:12px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+.actions.sticky{position:sticky;bottom:0;z-index:2;padding:16px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--rd-surface) 16px)}
+.review-bar{flex-direction:column;align-items:stretch;gap:8px;margin-top:8px}
+button.wide{width:100%}
+.bar-error{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--card-background-color);border:1px solid var(--rd-red);color:var(--rd-red);font-size:14px}.bar-error ha-icon{flex:none}
+.btn-spin{width:18px;height:18px;border-radius:50%;border:2px solid color-mix(in srgb,currentColor 35%,transparent);border-top-color:currentColor;animation:spin 1s linear infinite;flex:none}
+/* done */
+.done-head{text-align:center;padding:16px 0 4px}.done-head .title{margin-top:4px}
+.done-icon ha-icon{--mdc-icon-size:72px}.done-icon.attn ha-icon{color:var(--rd-amber)}
+.done-actions{justify-content:stretch}.done-actions button{flex:1}
+.check-line.c-ok ha-icon{color:var(--rd-green)}
+/* tools pages */
+.step-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.step-row .step-h{margin-bottom:12px}.step-row>button{margin:12px 0}
+.devpick.bulk{cursor:pointer}.devpick.bulk input{position:absolute;opacity:0;width:1px;height:1px}
+.ghost-card .gh-ic{color:var(--secondary-text-color);flex:none}.ghost-card code{display:block}
+.mstate.m-wait{color:var(--secondary-text-color)}.btn-spin.inline{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px}.ok-line.in{margin:12px 0 0}
+.mv-energy{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:14px;padding:4px 0 12px;font-size:15px}.mv-energy>ha-icon{color:var(--rd-green);--mdc-icon-size:20px;justify-self:center}.mv-energy .small{overflow-wrap:anywhere;margin-top:2px}
+#verify .mline:first-child{border-top:0}
+.bulk-row .name-input{margin:6px 0 4px}.bulk-row p{margin:6px 0 0}.bulk-row details{margin-top:8px}
+.navlist{display:flex;flex-direction:column;border:1px solid var(--divider-color);border-radius:var(--rd-radius);background:var(--card-background-color);overflow:hidden;margin-bottom:24px}
+.navrow{display:flex;width:100%;justify-content:flex-start;gap:16px;text-align:left;min-height:60px;padding:8px 8px 8px 16px;border:0;border-bottom:1px solid var(--divider-color);border-radius:0;font-weight:400;background:transparent}
+.navrow:last-child{border:0}.navrow:hover{background:var(--secondary-background-color)}.navrow>ha-icon:first-child{color:var(--secondary-text-color);flex:none}
+/* existing pieces */
+.refs-teaser{display:flex;gap:14px;align-items:center;cursor:pointer;border-left:4px solid var(--rd-amber)}
+.rt-icon{width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--rd-amber) 15%,transparent);color:var(--rd-amber);display:flex;align-items:center;justify-content:center;flex:none}
 .ref-card{display:flex;flex-direction:column}.ref-used{margin-top:12px}
 .link-chip{text-decoration:none;color:inherit;cursor:pointer}.link-chip:hover{border-color:var(--primary-color);color:var(--primary-color)}
 .link-chip .ext{--mdc-icon-size:13px;opacity:.6;margin-left:2px}
-.ref-search{display:flex;align-items:center;gap:6px;margin-top:8px;padding:6px 10px;border-radius:10px;border:1px solid var(--divider-color)}
+.ref-search{display:flex;align-items:center;gap:6px;margin-top:8px;padding:0 10px;min-height:44px;border-radius:10px;border:1px solid var(--divider-color)}
 .ref-search ha-icon{--mdc-icon-size:18px;color:var(--secondary-text-color)}
-.ref-find{flex:1;border:0;background:transparent;color:var(--primary-text-color);font:inherit;font-size:14px;outline:none;min-width:0}
-.ok-note .link{margin-left:auto}
-.ref-match{display:flex;gap:12px;align-items:center;margin-top:12px;padding:12px;border-radius:12px;background:var(--secondary-background-color,#f6f8fa)}
-.ref-match>ha-icon{--mdc-icon-size:28px;flex:none}.ref-match.green{background:rgba(67,160,71,.10)}.ref-match.green>ha-icon{color:var(--rd-green)}
-.ref-match.amber{background:rgba(255,166,0,.12)}.ref-match.amber>ha-icon{color:var(--rd-amber)}.ref-match.grey>ha-icon{color:var(--secondary-text-color)}
+.ref-find{flex:1;border:0;background:transparent;color:var(--primary-text-color);font:inherit;font-size:15px;outline:none;min-width:0;padding:10px 0}
+.ok-note{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--rd-green)}.ok-note .link{margin-left:auto}
+.ref-match{display:flex;gap:12px;align-items:center;margin-top:12px;padding:12px;border-radius:12px;background:var(--secondary-background-color)}
+.ref-match>ha-icon{--mdc-icon-size:28px;flex:none}.ref-match.green{background:color-mix(in srgb,var(--rd-green) 10%,transparent)}.ref-match.green>ha-icon{color:var(--rd-green)}
+.ref-match.amber{background:color-mix(in srgb,var(--rd-amber) 12%,transparent)}.ref-match.amber>ha-icon{color:var(--rd-amber)}.ref-match.grey>ha-icon{color:var(--secondary-text-color)}
 .ref-score{text-align:center;flex:none}
 .ring-s{--c:var(--rd-green);width:44px;height:44px;border-radius:50%;margin:0 auto 2px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;
-  background:radial-gradient(closest-side,var(--card-background-color,#fff) 76%,transparent 78%),conic-gradient(var(--c) calc(var(--p)*1%),var(--divider-color,#e3e7ec) 0)}
+  background:radial-gradient(closest-side,var(--card-background-color) 76%,transparent 78%),conic-gradient(var(--c) calc(var(--p)*1%),var(--divider-color) 0)}
 .ref-match.amber .ring-s{--c:var(--rd-amber)}.ref-match.grey .ring-s{--c:var(--secondary-text-color)}
-.fchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 14px;padding:2px}
-.fchip{flex:none;padding:8px 14px;border-radius:99px;border:1px solid var(--divider-color,#d6dce4);background:var(--card-background-color,#fff);color:var(--primary-text-color);font-size:14px;font-weight:500}
-.fchip span{color:var(--secondary-text-color);margin-left:2px}.fchip.on{background:var(--rd-blue);border-color:var(--rd-blue);color:#fff}.fchip.on span{color:#fff;opacity:.85}
-.dot.amber{background:var(--rd-amber);box-shadow:0 0 0 4px rgba(255,166,0,.18)}.count.amber{background:var(--rd-amber)}
+.fchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 16px;padding:2px}
+.fchip{flex:none;padding:6px 14px;border-radius:99px;border:1px solid var(--divider-color);background:var(--card-background-color);color:var(--primary-text-color);font-size:14px;font-weight:500}
+.fchip span{color:var(--secondary-text-color);margin-left:2px}.fchip.on{background:var(--rd-blue);border-color:var(--rd-blue);color:var(--rd-on-primary)}.fchip.on span{color:var(--rd-on-primary);opacity:.85}
 .why-tag{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px}
-.why-tag ha-icon{--mdc-icon-size:14px}.why-tag.fact{background:rgba(67,160,71,.14);color:var(--rd-green)}.why-tag.maybe{background:var(--secondary-background-color,#eef1f5);color:var(--secondary-text-color)}
+.why-tag ha-icon{--mdc-icon-size:14px}.why-tag.fact{background:color-mix(in srgb,var(--rd-green) 14%,transparent);color:var(--rd-green)}.why-tag.maybe{background:var(--secondary-background-color);color:var(--secondary-text-color)}
 .tabs-refs{margin-bottom:16px}.tabs-refs .fchip{display:inline-flex;align-items:center;gap:6px}.tabs-refs ha-icon{--mdc-icon-size:18px}
-.left-group h3{margin-bottom:4px}.lg-icon{width:32px;height:32px;border-radius:9px;background:rgba(219,68,55,.12);color:var(--rd-red);display:inline-flex;align-items:center;justify-content:center}
-.lg-icon ha-icon{--mdc-icon-size:18px}.count.grey{background:var(--secondary-text-color,#6b7686);color:#fff}.warn-text{color:var(--rd-amber)}
-button:disabled{opacity:.45;cursor:default}
+.left-group h3{margin-bottom:4px}.lg-icon{width:32px;height:32px;border-radius:9px;background:color-mix(in srgb,var(--rd-red) 12%,transparent);color:var(--rd-red);display:inline-flex;align-items:center;justify-content:center}
+.lg-icon ha-icon{--mdc-icon-size:18px}.warn-text{color:var(--rd-amber)}
 .refgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr))}
 .ref-select{margin-top:8px}.stats-select{margin-top:8px}.ref-btns{margin-top:auto;padding-top:12px;display:flex;gap:8px;flex-wrap:wrap}.ref-btns button{flex:1 1 auto;white-space:nowrap}
-.ok-note{display:flex;gap:10px;align-items:center;color:var(--rd-green)}
-.dot.grey{background:var(--secondary-text-color)}.empty ha-icon{color:var(--rd-green)}
-.list{padding:4px 16px}.hist{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--divider-color,#e6e9ee)}.hist:last-child{border:0}
-.tag{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--secondary-background-color,#eef1f5);white-space:nowrap}
-.tag.red{background:rgba(219,68,55,.14);color:var(--rd-red)}.tag.blue{background:rgba(3,169,244,.14);color:var(--rd-blue)}
-.pick label{display:block;font-size:13px;color:var(--secondary-text-color);margin:16px 0 6px}
-select{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--divider-color,#d0d7e0);background:var(--card-background-color,#fff);color:var(--primary-text-color)}
-.arrow-down{text-align:center;margin-top:12px;color:var(--secondary-text-color)}
-.actions{display:flex;gap:12px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
-.actions.sticky{position:sticky;bottom:0;padding:12px 0;background:linear-gradient(transparent,var(--primary-background-color,#f3f5f8) 30%)}
+.card>h3:first-child{margin-top:0}
+.list{padding:4px 16px}.hist{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;min-height:56px;padding:10px 0;border-bottom:1px solid var(--divider-color)}.hist .grow{flex:1 1 60%}.hist>.tag{margin-left:auto}.hist:last-child{border:0}.hist>ha-icon{color:var(--secondary-text-color);flex:none}
+.tag{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--secondary-background-color);white-space:nowrap}
+.tag.red{background:color-mix(in srgb,var(--rd-red) 14%,transparent);color:var(--rd-red)}.tag.blue{background:color-mix(in srgb,var(--rd-blue) 14%,transparent);color:var(--rd-blue)}.tag.green{background:color-mix(in srgb,var(--rd-green) 14%,transparent);color:var(--rd-green)}
+.tag.unsure{background:color-mix(in srgb,var(--rd-amber) 18%,transparent);color:var(--rd-amber);font-size:11px;padding:1px 7px}
+.tag.ai{background:color-mix(in srgb,var(--purple-color,var(--rd-blue)) 14%,transparent);color:var(--purple-color,var(--rd-blue));font-size:11px;padding:1px 7px}
+.pick label{display:block;font-size:14px;color:var(--secondary-text-color);margin:16px 0 6px}
 .pair{display:flex;gap:12px;align-items:stretch}.pair .card{flex:1;margin-bottom:16px}
 .pair-arrow{align-self:center;color:var(--rd-blue);margin-bottom:16px}.pair-arrow ha-icon{--mdc-icon-size:32px}
 .devcard.old{opacity:.75}.devcard.new{border:2px solid var(--rd-blue)}
 .rows{display:flex;flex-direction:column;gap:8px}
-.row{display:grid;grid-template-columns:1fr 36px 1fr;align-items:center;gap:8px;padding:10px;border-radius:10px;border-left:4px solid var(--rd-green);background:var(--secondary-background-color,#f6f8fa)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr);align-items:center;gap:8px;padding:10px;border-radius:10px;border-left:4px solid var(--rd-green);background:var(--secondary-background-color)}
 .row.gone{border-left-color:var(--rd-red)}.row.gone .side:first-child .ename{text-decoration:line-through;opacity:.7}
 .side{display:flex;gap:10px;align-items:center;min-width:0}.side ha-icon{color:var(--secondary-text-color);flex:none}
 .mid{text-align:center;color:var(--rd-green)}.row.gone .mid{color:var(--rd-red)}
-.ename{font-weight:500;overflow:hidden;text-overflow:ellipsis}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chip{display:inline-flex;gap:6px;align-items:center;padding:6px 12px;border-radius:99px;background:var(--secondary-background-color,#eef1f5);font-size:13px}.chip ha-icon{--mdc-icon-size:16px}
+.ename{font-weight:500;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chip{display:inline-flex;gap:6px;align-items:center;padding:6px 12px;border-radius:99px;background:var(--secondary-background-color);font-size:14px;max-width:100%;overflow-wrap:anywhere}.chip ha-icon{--mdc-icon-size:16px;flex:none}
 .warn{border-left:4px solid var(--rd-amber)}.warn ul{margin:6px 0;padding-left:20px}
-.error{display:flex;gap:10px;align-items:center;border-left:4px solid var(--rd-red);color:var(--rd-red)}
-.switch-row{display:flex;gap:14px;align-items:center;cursor:pointer}.switch-row input{display:none}
-.switch{width:44px;height:24px;border-radius:12px;background:var(--divider-color,#c4cbd4);position:relative;flex:none;transition:.2s}
-.switch:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
-input:checked+.switch{background:var(--rd-blue)}input:checked+.switch:after{left:23px}
+.error{display:flex;gap:10px;align-items:center;border-left:4px solid var(--rd-red);color:var(--rd-red)}.error ha-icon{flex:none}
+.switch-row{display:flex;gap:14px;align-items:center;cursor:pointer;min-height:44px}.switch-row input{position:absolute;opacity:0;width:1px;height:1px}
+.switch{width:44px;height:24px;border-radius:12px;background:var(--divider-color);position:relative;flex:none;transition:.2s}
+.switch:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--card-background-color);box-shadow:0 1px 2px color-mix(in srgb,var(--primary-text-color) 30%,transparent);transition:.2s}
+input:checked+.switch{background:var(--rd-blue)}input:checked+.switch:after{left:23px}input:focus-visible+.switch,input:focus-visible+.box{outline:2px solid var(--primary-color);outline-offset:2px}
+.switch-row.sep{margin-top:14px;padding-top:14px;border-top:1px solid var(--divider-color)}
 .center{text-align:center;padding:40px 20px}.center .actions{justify-content:center}
-.spinner{width:48px;height:48px;margin:0 auto 16px;border-radius:50%;border:4px solid var(--divider-color,#e0e0e0);border-top-color:var(--rd-blue);animation:spin 1s linear infinite}
+.spinner{width:48px;height:48px;margin:0 auto 16px;border-radius:50%;border:4px solid var(--divider-color);border-top-color:var(--rd-blue);animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.check svg{width:84px;height:84px;margin-bottom:12px;animation:pop .5s cubic-bezier(.3,1.6,.6,1)}
-.check circle{fill:rgba(67,160,71,.12);stroke:var(--rd-green);stroke-width:3}
+.check svg{width:72px;height:72px;margin-bottom:8px;animation:pop .5s cubic-bezier(.3,1.6,.6,1)}
+.check circle{fill:color-mix(in srgb,var(--rd-green) 12%,transparent);stroke:var(--rd-green);stroke-width:3}
 .check path{fill:none;stroke:var(--rd-green);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 @keyframes pop{from{transform:scale(.5)}}
-.warn-text{color:var(--rd-amber)}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 4px}.tile{padding:10px 6px;border-radius:12px;background:var(--secondary-background-color,#f6f8fa);text-align:center}.tile .num{font-size:24px;font-weight:600;line-height:1.2}.tile.amber{background:rgba(255,166,0,.16);color:#b36b00}.tile.green{background:rgba(67,160,71,.14);color:var(--rd-green)}
-@media (max-width:520px){.tiles{grid-template-columns:repeat(2,1fr)}}
-.dhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.dhead>ha-icon{color:var(--rd-blue);flex:none}.dpill{flex:1;min-width:120px;padding:10px 12px;border-radius:12px;background:var(--secondary-background-color,#f6f8fa)}.dpill.main{background:rgba(3,169,244,.12)}.dpill b{display:block;overflow-wrap:anywhere}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 4px}.tile{padding:10px 6px;border-radius:12px;background:var(--secondary-background-color);text-align:center;min-width:0;overflow-wrap:anywhere}.tile .num{font-size:24px;font-weight:600;line-height:1.2}
+.tile.amber{background:color-mix(in srgb,var(--rd-amber) 16%,transparent);color:var(--rd-amber)}.tile.green{background:color-mix(in srgb,var(--rd-green) 14%,transparent);color:var(--rd-green)}
+.dhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.dhead>ha-icon{color:var(--rd-blue);flex:none}.dpill{flex:1;min-width:120px;padding:10px 12px;border-radius:12px;background:var(--secondary-background-color)}.dpill.main{background:var(--rd-tint)}.dpill b{display:block;overflow-wrap:anywhere}
 .dmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.dsec{display:flex;align-items:center;gap:8px;font-size:15px;margin:18px 0 8px}.dsec ha-icon{--mdc-icon-size:20px}.red-text{color:var(--rd-red)}
-.drows{display:flex;flex-direction:column;gap:6px}.drow{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:10px;background:var(--secondary-background-color,#f6f8fa);border-left:4px solid var(--rd-green)}.drow>ha-icon{flex:none;--mdc-icon-size:20px;margin-top:1px;color:var(--secondary-text-color)}
+.dsec{display:flex;align-items:center;gap:8px;font-size:16px;margin:18px 0 8px}.dsec ha-icon{--mdc-icon-size:20px;flex:none}.red-text{color:var(--rd-red)}
+.drows{display:flex;flex-direction:column;gap:6px}.drow{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:10px;background:var(--secondary-background-color);border-left:4px solid var(--rd-green)}.drow>ha-icon{flex:none;--mdc-icon-size:20px;margin-top:1px;color:var(--secondary-text-color)}
 .drow.gone{border-left-color:var(--rd-red)}.drow.new{border-left-color:var(--rd-blue)}.drow.warnrow{border-left-color:var(--rd-amber)}.drow.warnrow>ha-icon{color:var(--rd-amber)}
-.name-input{width:100%;box-sizing:border-box;margin-top:4px;padding:12px;border-radius:10px;border:1px solid var(--divider-color,#d0d7e0);background:var(--card-background-color,#fff);color:var(--primary-text-color);font-size:16px}
-.count.amber{background:var(--rd-amber)}.hist-done summary{display:flex;align-items:center;gap:8px;margin:16px 0 8px}.hist-done summary ha-icon{color:var(--rd-green);--mdc-icon-size:18px}.link.small{font-size:13px;padding:2px 0}
-.dmore{margin-top:6px}.dmore summary{cursor:pointer;padding:10px;border-radius:10px;background:var(--secondary-background-color,#f6f8fa);color:var(--rd-blue);font-size:14px;list-style:none}.dmore summary::-webkit-details-marker{display:none}.dmore[open] summary{margin-bottom:6px}
-.dname{font-weight:500;overflow-wrap:anywhere}.mono{font-family:var(--code-font-family,monospace);font-size:12px;overflow-wrap:anywhere}
+.name-input{width:100%;min-height:48px;margin-top:4px;padding:12px;border-radius:10px;border:1px solid var(--divider-color);background:var(--card-background-color);color:var(--primary-text-color);font-size:16px}
+.hist-done summary{display:flex;align-items:center;gap:8px;margin:16px 0 8px}.hist-done summary ha-icon{color:var(--rd-green);--mdc-icon-size:18px}.link.small{font-size:14px;padding:2px 0}
+.dmore{margin-top:6px}.dmore summary{cursor:pointer;padding:10px 12px;border-radius:10px;background:var(--secondary-background-color);color:var(--rd-blue);font-size:15px;list-style:none}.dmore summary::-webkit-details-marker{display:none}.dmore[open] summary{margin-bottom:6px}
+.dname{font-weight:500;overflow-wrap:anywhere}.mono{font-family:var(--code-font-family,monospace);font-size:13px;overflow-wrap:anywhere}
 .dchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.chip.sm{padding:3px 10px;font-size:12px}.chip.sm ha-icon{--mdc-icon-size:14px}
-.press{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:2px 0}.press span{padding:2px 8px;border-radius:8px;background:var(--card-background-color,#fff);font-size:13px}.press ha-icon{--mdc-icon-size:16px;color:var(--rd-blue)}
-.tag.unsure{background:rgba(255,166,0,.18);color:#b36b00;font-size:11px;padding:1px 7px}
+.press{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:2px 0}.press span{padding:2px 8px;border-radius:8px;background:var(--card-background-color);font-size:14px}.press ha-icon{--mdc-icon-size:16px;color:var(--rd-blue)}
 .left-hint{text-align:left}
 .leftover{border-left:4px solid var(--rd-amber)}.leftover .dev-head>ha-icon{color:var(--rd-amber)}
 .why{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px;color:var(--secondary-text-color)}.why ha-icon{--mdc-icon-size:18px}.why.low{color:var(--rd-amber);font-weight:500}
-.card-links{display:flex;justify-content:space-between;gap:8px;margin-top:8px}.dot.grey{background:var(--disabled-text-color,#9aa3ad);box-shadow:none}.is-hidden{opacity:.7}.section-hint{margin:-4px 4px 12px}
-.batch-items{padding-left:22px;border-left:2px solid var(--divider-color,#e3e7ec);margin:0 0 6px 10px}.batch-head{border-bottom:0}
-button.link{background:none;border:0;color:var(--secondary-text-color);text-decoration:underline;font-size:13px;padding:6px}.center-link{text-align:center;margin-top:18px}
-button.danger{background:var(--rd-red);color:#fff}.give-back{margin-top:16px}
-.checks{display:flex;flex-direction:column;gap:8px;margin-top:8px}.check-line{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4}.check-line ha-icon{flex:none;--mdc-icon-size:18px}.check-line.c-warn ha-icon{color:var(--rd-amber)}.check-line.c-bad ha-icon{color:var(--rd-red)}.check-line.c-info ha-icon{color:var(--rd-blue)}.card .card.warn{box-shadow:none;margin:8px 0 0;padding:10px}.pick-row{cursor:pointer;align-items:flex-start}.pick-row input{margin-top:4px;flex:none;width:18px;height:18px;accent-color:var(--primary-color)}.reload-note{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.reload-note>ha-icon{color:var(--rd-amber);flex:none}
-.ok-text{color:var(--rd-green)}.tag.ai{background:rgba(156,39,176,.14);color:#8e24aa;font-size:11px;padding:1px 7px}.card.left{text-align:left;margin-top:12px}
-.btns{display:flex;gap:10px;flex-wrap:wrap}
-.hint{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;padding:12px;border-radius:10px;background:rgba(3,169,244,.08)}.hint ha-icon{color:var(--rd-blue);flex:none}
-.chosen{border-left:4px solid var(--rd-red)}
-.filters{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}.filters select{width:auto;flex:0 1 220px}
-.search{flex:1 1 240px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:10px;border:1px solid var(--divider-color,#d0d7e0);background:var(--card-background-color,#fff)}
-.search ha-icon{color:var(--secondary-text-color)}.search input{flex:1;border:0;outline:0;background:transparent;font:inherit;color:var(--primary-text-color);padding:11px 0;min-width:0}
-.pick-list{display:flex;flex-direction:column;gap:8px}
-.devpick{width:100%;text-align:left;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--card-background-color,#fff);border:1px solid var(--divider-color,#e3e7ec);color:var(--primary-text-color);font-weight:400}
-.devpick:hover{border-color:var(--rd-blue)}.devpick .grow{display:flex;flex-direction:column;gap:2px}.devpick>ha-icon{color:var(--secondary-text-color)}
-.devpick .dot{margin-top:0}.dot.green{background:var(--rd-green)}
-.tags{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.tag.green{background:rgba(67,160,71,.14);color:var(--rd-green)}
-.fromto{display:flex;align-items:flex-end;gap:12px}.fromto>div{flex:1}.fromto>ha-icon{margin-bottom:12px;color:var(--rd-blue)}
-.fromto label{display:block;font-size:13px;color:var(--secondary-text-color);margin-bottom:6px}
-.mhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.mhead>span{display:flex;gap:6px;flex:none}
+.card-links{display:flex;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}.is-hidden{opacity:.7}.section-hint{margin:-4px 0 12px}
+.batch-items{padding-left:22px;border-left:2px solid var(--divider-color);margin:0 0 6px 10px}.batch-head{border-bottom:0}
+.center-link{text-align:center;margin-top:12px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.give-back{margin-top:16px}
+.checks{display:flex;flex-direction:column;gap:8px;margin-top:4px}.check-line{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4}.check-line span{min-width:0;overflow-wrap:anywhere}.check-line ha-icon{flex:none;--mdc-icon-size:20px}.check-line.c-warn ha-icon{color:var(--rd-amber)}.check-line.c-bad ha-icon{color:var(--rd-red)}.check-line.c-info ha-icon{color:var(--rd-blue)}
+.card .card.warn{box-shadow:none;margin:8px 0 0;padding:10px}.pick-row{cursor:pointer;align-items:flex-start}.pick-row input{margin-top:4px;flex:none;width:18px;height:18px;accent-color:var(--primary-color)}
+.reload-note{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.reload-note>ha-icon{color:var(--rd-amber);flex:none}
+.ok-text{color:var(--rd-green)}.card.left{text-align:left}.card.left ol{margin:0 0 8px;padding-left:22px}.card.left li{margin:4px 0}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.hint{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;padding:12px;border-radius:10px;background:var(--rd-tint)}.hint ha-icon{color:var(--rd-blue);flex:none}
+.fromto{display:flex;align-items:flex-end;gap:12px}.fromto>div{flex:1;min-width:0}.fromto>ha-icon{margin-bottom:12px;color:var(--rd-blue)}
+.fromto label{display:block;font-size:14px;color:var(--secondary-text-color);margin-bottom:6px}
 .mrows{display:flex;flex-direction:column}
-.mrow{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--divider-color,#eceff3);cursor:pointer}.mrow:last-child{border:0}
+.mrow{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 4px;border-bottom:1px solid var(--divider-color);cursor:pointer}.mrow:last-child{border:0}
 .fixrow{align-items:flex-start}.fixrow .box{margin-top:2px}.fixline{margin-top:6px;overflow-wrap:anywhere;word-break:break-word}.handfile summary{cursor:pointer;padding:8px 0;overflow-wrap:anywhere}
-.mrow input{display:none}.mrow .grow{display:flex;flex-direction:column;gap:2px}
-.box{width:22px;height:22px;border-radius:6px;border:2px solid var(--divider-color,#b8c0ca);flex:none;position:relative}
-input:checked+.box{background:var(--rd-blue);border-color:var(--rd-blue)}input:checked+.box:after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.switch-row.sep{margin-top:14px;padding-top:14px;border-top:1px solid var(--divider-color,#eceff3)}
-button[disabled]{opacity:.45;cursor:default}
-@media (max-width:600px){
-  .content{padding:12px 12px 96px}.hero{flex-direction:column}.pair{flex-direction:column;gap:0}.pair-arrow{transform:rotate(90deg);margin:-8px auto 8px}
+.mrow input{position:absolute;opacity:0;width:1px;height:1px}.mrow .grow{display:flex;flex-direction:column;gap:2px}
+.box{width:22px;height:22px;border-radius:6px;border:2px solid var(--divider-color);flex:none;position:relative}
+input:checked+.box{background:var(--rd-blue);border-color:var(--rd-blue)}input:checked+.box:after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid var(--rd-on-primary);border-width:0 2px 2px 0;transform:rotate(45deg)}
+@media (max-width:599px){
+  h1.title{font-size:24px}.hero{flex-direction:column}.pair{flex-direction:column;gap:0}.pair-arrow{transform:rotate(90deg);margin:-8px auto 8px}
   .row{grid-template-columns:1fr;gap:6px}.mid{display:none}.actions.sticky button{flex:1}
   .fromto{flex-direction:column;align-items:stretch;gap:4px}.fromto>ha-icon{transform:rotate(90deg);align-self:center;margin:4px 0 0}
-  .filters select{flex:1 1 100%}.devpick .tags{display:none}.devpick .tags:has(.green){display:flex}
+  .devpick .tags{display:none}.devpick .tags:has(.green),.devpick .tags:has(.red){display:flex}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .mv-row{grid-template-columns:24px minmax(0,1fr);row-gap:2px}.mv-row>ha-icon{grid-row:span 2}.mv-val{grid-column:2;text-align:left}
+  .swapcard{gap:8px;padding:12px}.swapcard .dev-name{font-size:15px}
 }
 `;
 

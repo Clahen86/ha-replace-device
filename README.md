@@ -6,11 +6,13 @@
 
 **A sensor died? Pair the new one – it takes over the old one's name, entity IDs and history. Your automations and dashboards keep working.**
 
+[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Clahen86&repository=ha-replace-device&category=integration) [![Add the integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=replace_device)
+
 ![Replace Device](docs/hero.png)
 
-> **Feedback welcome.** It has been tested on real moves between ZHA, Zigbee2MQTT, HomeKit and Matter, and checked against how Hue, Z-Wave JS and Shelly name their devices – but not yet on real Hue, Z-Wave or Shelly devices, and every home is different. If something doesn't move over as it should, please [open an issue](https://github.com/Clahen86/ha-replace-device/issues/new/choose) and say which integration you moved from and to. You can always fix names afterwards with **Change**.
+> **Feedback welcome.** It has been tested on real moves between ZHA, Zigbee2MQTT, HomeKit and Matter, and checked against how Hue, Z-Wave JS and Shelly name their devices – but not yet on real Hue, Z-Wave or Shelly devices, and every home is different. If something doesn't move over as it should, please [open an issue](https://github.com/Clahen86/ha-replace-device/issues/new/choose) and say which integration you moved from and to. See [what has been tested](docs/compatibility.md). You can always fix names afterwards with **Change**.
 
-[English](#english) · [Dansk](#dansk)
+[English](#english) · [Dansk](#dansk) · [Deutsch](#deutsch-kurzanleitung) · [Svenska](#svenska-snabbstart) · [Nederlands](#nederlands-snelstart)
 
 ## English
 
@@ -72,8 +74,9 @@ Connect any AI Task entity (e.g. Google Gemini, free) under **Settings → Devic
 
 ### Installation
 
-1. Open **HACS**, search for **Replace Device** → **Download**, and restart Home Assistant.
-2. **Settings → Devices & services → Add integration → Replace Device → Submit.**
+1. Press **Open in HACS** above (or open **HACS** and search for **Replace Device**) → **Download**, and restart Home Assistant.
+2. Press **Add the integration** above (or **Settings → Devices & services → Add integration → Replace Device**) → **Submit**.
+3. Open **Replace Device** in the sidebar and pick the old device. That's all – the three steps guide you.
 
 Can't find it in the HACS search? Add it as a custom repository first: **HACS** → ⋮ → **Custom repositories** → `https://github.com/Clahen86/ha-replace-device`, type **Integration** → **Add**.
 
@@ -207,8 +210,9 @@ Tilslut en AI Task-enhed, fx Google Gemini, som er gratis, under **Indstillinger
 
 ### Installation
 
-1. Åbn **HACS**, søg efter **Replace Device** → **Download**, og genstart Home Assistant.
-2. **Indstillinger → Enheder og tjenester → Tilføj integration → Udskift enhed → Send.**
+1. Tryk **Open in HACS** øverst (eller åbn **HACS** og søg efter **Replace Device**) → **Download**, og genstart Home Assistant.
+2. Tryk **Add the integration** øverst (eller **Indstillinger → Enheder og tjenester → Tilføj integration → Udskift enhed**) → **Send**.
+3. Åbn **Udskift enhed** i sidemenuen og vælg den gamle enhed. Så guider de tre trin dig.
 
 Kan du ikke finde den i HACS-søgningen? Tilføj den først som brugerdefineret repository: **HACS** → ⋮ → **Brugerdefinerede repositories** → `https://github.com/Clahen86/ha-replace-device`, type **Integration** → **Tilføj**.
 
@@ -287,4 +291,28 @@ Tryk på **🛟 Hjælp** øverst i panelet for at skrive, hvad der er galt, og v
 ## License
 
 MIT
+
+## Deutsch: Kurzanleitung
+
+Ein Gerät ist kaputt? Das neue übernimmt Namen, Entity-IDs und Verlauf des alten – Automationen und Dashboards laufen weiter.
+
+1. Oben **Open in HACS** drücken (oder in HACS nach **Replace Device** suchen) → **Herunterladen**, Home Assistant neu starten.
+2. Oben **Add the integration** drücken (oder **Einstellungen → Geräte & Dienste → Integration hinzufügen → Replace Device**).
+3. Das neue Gerät in Home Assistant anlernen, dann **Gerät ersetzen** in der Seitenleiste öffnen: altes Gerät wählen → neues Gerät → prüfen und ersetzen. **Rückgängig** ist immer möglich.
+
+## Svenska: snabbstart
+
+En enhet gick sönder? Den nya tar över den gamlas namn, entitets-id och historik – automationer och instrumentpaneler fortsätter att fungera.
+
+1. Tryck **Open in HACS** överst (eller sök efter **Replace Device** i HACS) → **Ladda ner**, starta om Home Assistant.
+2. Tryck **Add the integration** överst (eller **Inställningar → Enheter och tjänster → Lägg till integration → Replace Device**).
+3. Para den nya enheten i Home Assistant och öppna **Byt enhet** i sidomenyn: välj den gamla → den nya → granska och byt. **Ångra** går alltid.
+
+## Nederlands: snelstart
+
+Een apparaat kapot? Het nieuwe neemt de naam, entity-ID's en geschiedenis van het oude over – automatiseringen en dashboards blijven werken.
+
+1. Druk bovenaan op **Open in HACS** (of zoek **Replace Device** in HACS) → **Downloaden**, herstart Home Assistant.
+2. Druk bovenaan op **Add the integration** (of **Instellingen → Apparaten & diensten → Integratie toevoegen → Replace Device**).
+3. Koppel het nieuwe apparaat in Home Assistant en open **Apparaat vervangen** in de zijbalk: kies het oude → het nieuwe → controleer en vervang. **Ongedaan maken** kan altijd.
 

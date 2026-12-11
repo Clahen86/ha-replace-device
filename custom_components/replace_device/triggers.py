@@ -58,7 +58,7 @@ _WORDS: dict[str, tuple[str, ...]] = {
     "with": (),
 }
 # Keys of a trigger that belong to the automation, not to the device.
-_OWN_KEYS = ("id", "alias", "enabled", "variables")
+_OWN_KEYS = ("id", "alias", "enabled", "variables", "for")  # "for": a hold time stays when the trigger is translated
 _MIN_SCORE = 0.5
 
 
@@ -148,6 +148,10 @@ async def async_translate(
     and nothing is saved. cache keeps the AI's answers, so a dry run and the replacement ask only once."""
     empty: dict[str, Any] = {"translated": [], "unresolved": [], "changes": [], "saved": []}
     if moved.old_domain == moved.new_domain:
+        # The same integration: nothing to translate - but the new model may not offer every button/trigger the old
+        # one had (a 4-button remote replaced by a 2-button one): those would look moved and never fire.
+        if ids is not None:
+            empty["unresolved"] = await _not_offered(hass, moved, ids)
         return empty
     places = await hass.async_add_executor_job(_places, hass.config.path(), ids)
 
@@ -227,7 +231,8 @@ async def async_translate(
                 unresolved.append(f"{name} ({place.label}): {before} → {label(choice)}")
                 changes.append({"automation": name, "before": before, "after": label(choice), "by_hand": place.label})
                 continue
-            own = {k: trigger[k] for k in _OWN_KEYS if k in trigger}
+            own = {k: trigger[k] for k in _OWN_KEYS if k in trigger and not (k == "for" and choice.get("domain") == "mqtt")}
+            # (an MQTT device trigger has no hold time: "for" would make the automation invalid)
             trigger.clear()
             trigger.update(
                 {"trigger": "device", **{k: v for k, v in choice.items() if k not in ("platform", "metadata")}, **own}
@@ -246,6 +251,22 @@ async def async_translate(
     if ai_error:
         result["ai_error"] = ai_error
     return result
+
+
+async def _not_offered(hass: HomeAssistant, moved: Moved, ids: dict[str, str]) -> list[str]:
+    """Device triggers (as the replacement would leave them) that the new device doesn't offer."""
+    # the old device's own triggers, as written now (not the new device's own, which already fit it)
+    olds = {k for k, v in ids.items() if v == moved.new_device_id}
+    places = await hass.async_add_executor_job(_places, hass.config.path(), None)
+    used = [(name, t) for place in places for _kind, name, item in place.items for t in _triggers_in(item)
+            if (t.get("trigger") or t.get("platform")) == "device" and t.get("device_id") in olds]
+    if not used:
+        return []
+    offered = (await async_get_device_automations(hass, DeviceAutomationType.TRIGGER, [moved.new_device_id])).get(moved.new_device_id, [])
+    have = {(o.get("domain"), o.get("type"), o.get("subtype")) for o in offered}
+    if not have:
+        return []  # the integration lists none: nothing to compare with
+    return sorted({f"{name}: {label(t)}" for name, t in used if (t.get("domain"), t.get("type"), t.get("subtype")) not in have})
 
 
 def _old_meaning(trigger: dict[str, Any], moved: Moved) -> dict[str, Any] | None:

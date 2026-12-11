@@ -21,6 +21,7 @@ from .remembered import remembered
 from .replace import Plan, Replacer, _can_take_over, async_plan, async_remove_device, device_name
 from .suggest import is_dead
 from . import deadrefs, facts
+from .hardware import pairs
 
 
 @callback
@@ -67,6 +68,11 @@ def async_setup(hass: HomeAssistant) -> None:
         ws_plan_first_apply,
         ws_plan_first_undo,
         ws_plan_first_remove,
+        ws_ghosts,
+        ws_ghost_reconnect,
+        ws_ghost_undo,
+        ws_verify,
+        ws_plan_first_preview,
     ):
         websocket_api.async_register_command(hass, command)
 
@@ -553,7 +559,7 @@ def _devices_from(hass: HomeAssistant, key: str) -> list[dr.DeviceEntry]:
         if d.entry_type is None
         and source(hass, d)[0] == key
         and (d.model or "").lower() != "group"
-        and not any(str(v).startswith("zigbee2mqtt_bridge_") for _, v, *_ in d.identifiers)
+        and not any(str(v).startswith("zigbee2mqtt_bridge_") for _, v in pairs(d.identifiers))
         and er.async_entries_for_device(entities, d.id)
     ]
 
@@ -1013,3 +1019,76 @@ async def ws_plan_first_remove(hass: HomeAssistant, connection: websocket_api.Ac
         return _not_loaded(connection, msg)
     p.remove(msg["id"])
     connection.send_result(msg["id"], {"items": p.status()})
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/ghosts"})
+@websocket_api.async_response
+async def ws_ghosts(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Devices already deleted that automations and scripts still use (ghosts.py)."""
+    from . import ghosts
+
+    replacer = _replacer(hass)
+    undo = [{"index": i, "uses": u.get("gone")} for i, u in enumerate(getattr(getattr(replacer, "ghosts", None), "undo", None) or [])]
+    connection.send_result(msg["id"], {"ghosts": await ghosts.async_scan(hass), "undo": undo})
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/ghost_reconnect", vol.Required("gone"): str,
+                                  vol.Required("new"): str, vol.Optional("apply", default=False): bool})
+@websocket_api.async_response
+async def ws_ghost_reconnect(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Point a deleted device's uses at a new device: a preview, or with apply the change (with undo)."""
+    replacer = _replacer(hass)
+    if replacer is None or getattr(replacer, "ghosts", None) is None:
+        connection.send_error(msg["id"], "not_loaded", "Replace Device is not set up")
+        return
+    connection.send_result(msg["id"], await replacer.ghosts.async_reconnect(msg["gone"], msg["new"], msg["apply"]))
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/ghost_undo", vol.Required("index"): int})
+@websocket_api.async_response
+async def ws_ghost_undo(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    replacer = _replacer(hass)
+    ok = bool(replacer and getattr(replacer, "ghosts", None) and await replacer.ghosts.async_undo(msg["index"]))
+    connection.send_result(msg["id"], {"undone": ok})
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/verify", vol.Required("record"): str})
+@websocket_api.async_response
+async def ws_verify(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """After a replacement: has each of the new device's entities reported since? (the done screen's proof)"""
+    replacer = _replacer(hass)
+    rec = next((r for r in (replacer.history if replacer else []) if r.get("id") == msg["record"]), None)
+    dev_id = ((rec or {}).get("new_device") or {}).get("id")
+    if not rec or not dev_id:
+        connection.send_result(msg["id"], {"entities": [], "found": False})
+        return
+    at = float(rec.get("at") or 0)
+    out = []
+    for e in er.async_entries_for_device(er.async_get(hass), dev_id):
+        st = hass.states.get(e.entity_id)
+        fresh = bool(st and st.state not in ("unavailable", "unknown") and st.last_reported.timestamp() >= at)
+        out.append({"entity_id": e.entity_id, "state": st.state if st else None, "reported": fresh,
+                    "name": e.name or e.original_name or e.entity_id})
+    connection.send_result(msg["id"], {"found": True, "entities": out, "all": all(x["reported"] for x in out) if out else False,
+                                       "undone": bool(rec.get("undone"))})
+
+
+@websocket_api.websocket_command(
+    {vol.Required("type"): f"{DOMAIN}/plan_first_preview", vol.Required("id"): str, vol.Required("new"): str}
+)
+@websocket_api.require_admin
+@websocket_api.async_response
+async def ws_plan_first_preview(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """What moving a written-down device to the new one would do - shown before it is done."""
+    if (p := _plan_first(hass)) is None:
+        return _not_loaded(connection, msg)
+    try:
+        res = await p.async_preview(_replacer(hass), msg["id"], msg["new"])
+    except ValueError as err:
+        connection.send_error(msg["id"], str(err), str(err))
+        return
+    connection.send_result(msg["id"], res)

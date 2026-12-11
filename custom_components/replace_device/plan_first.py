@@ -33,6 +33,11 @@ _FIELDS = ("entity_id", "unique_id", "platform", "domain", "device_class", "orig
            "original_name", "name", "icon", "area_id", "unit_of_measurement", "entity_category")
 
 
+def _integration(hass: HomeAssistant, device: dr.DeviceEntry) -> str | None:
+    entry = hass.config_entries.async_get_entry(device.primary_config_entry) if device.primary_config_entry else None
+    return entry.domain if entry else None
+
+
 class PlanFirst:
     def __init__(self, hass: HomeAssistant) -> None:
         self.hass = hass
@@ -57,7 +62,9 @@ class PlanFirst:
             "id": device.id, "name": device.name_by_user or device.name or "", "name_by_user": device.name_by_user,
             "area_id": device.area_id, "labels": sorted(device.labels), "keys": sorted(hardware_keys(device)),
             "model": device.model, "manufacturer": device.manufacturer, "taken": time.time(),
-            "entities": [{**{f: getattr(e, f, None) for f in _FIELDS}, "labels": sorted(e.labels),
+            # the integration it is in now: after the move, its triggers are translated to the new one's
+            "integration": _integration(self.hass, device),
+            "entities": [{**{f: getattr(e, f, None) for f in _FIELDS}, "labels": sorted(e.labels), "reg_id": e.id,
                           # in Home Assistant's own order; a computed name among them kept as None
                           "aliases": [a if isinstance(a, str) else None for a in e.aliases]} for e in ents],
         }
@@ -111,6 +118,47 @@ class PlanFirst:
         out.sort(key=lambda x: ({"ready": 0, "waiting": 1, "still_here": 2, "moved": 3}[x["status"]], x["name"].lower()))
         return out
 
+    def _mapping(self, snap: dict[str, Any], new: dr.DeviceEntry) -> tuple[list[Any], dict[str, str]]:
+        olds = [SimpleNamespace(**{**{f: None for f in _FIELDS}, "labels": [], "aliases": [], "reg_id": None, **e}) for e in snap["entities"]]
+        news = er.async_entries_for_device(er.async_get(self.hass), new.id, include_disabled_entities=True)
+        return olds, (match(olds, news) if olds and news else {})
+
+    async def async_preview(self, replacer: Replacer | None, snap_id: str, new_id: str) -> dict[str, Any]:
+        """What a move would do, before it is done: which entity takes which old ID, what is left, and where the old
+        device is used (automations, scripts) - the same review as a normal replacement, from the written-down copy."""
+        from .replace import _users_of_ids
+
+        snap = self.data["devices"].get(snap_id)
+        new = dr.async_get(self.hass).async_get(new_id)
+        if snap is None or new is None:
+            raise ValueError("not_found")
+        ereg = er.async_get(self.hass)
+        olds, mapping = self._mapping(snap, new)
+        pairs, skipped = [], []
+        for o in olds:
+            n_id = mapping.get(o.entity_id)
+            n = ereg.async_get(n_id) if n_id else None
+            if n is None or n.domain != o.domain:
+                skipped.append({"entity_id": o.entity_id, "name": o.name or o.original_name or ""})
+            else:
+                taken = o.entity_id != n_id and ereg.async_get(o.entity_id) is not None
+                pairs.append({"old": o.entity_id, "new": n_id, "name": o.name or o.original_name or "", "taken": taken})
+        ids = self._ids(snap, new, mapping)
+        users = await self.hass.async_add_executor_job(_users_of_ids, self.hass.config.path(), ids)
+        return {"name": snap["name"], "new_name": new.name_by_user or new.name or "", "pairs": pairs, "skipped": skipped,
+                "users": users, "translate": bool(snap.get("integration") and snap.get("integration") != _integration(self.hass, new))}
+
+    def _ids(self, snap: dict[str, Any], new: dr.DeviceEntry, mapping: dict[str, str]) -> dict[str, str]:
+        """The old device id and the old entities' registry ids (device triggers and conditions name those) -> new."""
+        ereg = er.async_get(self.hass)
+        ids = {snap["id"]: new.id}
+        for e in snap["entities"]:
+            n_id = mapping.get(e.get("entity_id"))
+            n = ereg.async_get(n_id) if n_id else None
+            if e.get("reg_id") and n is not None and n.domain == e.get("domain"):
+                ids[e["reg_id"]] = n.id
+        return ids
+
     async def async_apply(self, replacer: Replacer | None, snap_id: str, new_id: str) -> dict[str, Any]:
         """The written-down device's names, IDs and place given to the new device."""
         from .replace import _settings
@@ -126,9 +174,8 @@ class PlanFirst:
             raise ValueError("still_here")  # the old device is there: the usual replacement does it better
         if not set(snap["keys"]) & hardware_keys(new):
             raise ValueError("not_same")
-        olds = [SimpleNamespace(**e) for e in snap["entities"]]
-        news = er.async_entries_for_device(ereg, new.id, include_disabled_entities=True)
-        mapping = match(olds, news) if olds and news else {}
+        olds, mapping = self._mapping(snap, new)
+        ids = self._ids(snap, new, mapping)  # before the new entities take the old IDs (looked up by their own)
         renamed, kept, skipped = [], [], []
         for o in olds:
             n_id = mapping.get(o.entity_id)
@@ -163,14 +210,28 @@ class PlanFirst:
                                  labels=set(snap.get("labels") or []) | set(new.labels))
         lines: dict[str, list[Any]] = {}
         changed = []
-        if replacer is not None:  # automations and scripts that stored the old device's id
+        translated: dict[str, Any] = {}
+        if replacer is not None:  # automations and scripts that stored the old device's (and its entities') ids
             try:
-                changed = await replacer._rewrite({snap_id: new.id}, lines=lines)
+                changed = await replacer._rewrite(ids, lines=lines)
             except Exception:  # noqa: BLE001 - shown as nothing changed
                 changed = []
-        snap["applied"] = {"new_id": new.id, "renamed": renamed, "device": dev_before, "lines": lines, "when": time.time()}
+            # moved to another integration: its button triggers are translated, as in a normal replacement
+            old_dom, new_dom = snap.get("integration"), _integration(self.hass, new)
+            if old_dom and new_dom and old_dom != new_dom:
+                from . import triggers
+
+                try:
+                    translated = await triggers.async_translate(
+                        self.hass, triggers.Moved(new_device_id=new.id, old_domain=old_dom, new_domain=new_dom), replacer.ai_entity)
+                    if translated.get("saved"):
+                        await replacer.async_reload(set(translated["saved"]))
+                except Exception:  # noqa: BLE001 - the ids are moved; the triggers are listed to check
+                    translated = {"unresolved": ["?"]}
+        snap["applied"] = {"new_id": new.id, "renamed": renamed, "device": dev_before, "lines": lines, "ids": ids, "when": time.time()}
         await self.async_flush()
-        return {"renamed": len(renamed), "kept": kept, "skipped": skipped, "files": changed}
+        return {"renamed": len(renamed), "kept": kept, "skipped": skipped, "files": changed,
+                "translated": translated.get("translated", []), "unresolved": translated.get("unresolved", [])}
 
     async def async_undo(self, replacer: Replacer | None, snap_id: str) -> bool:
         """The new entities get their own IDs and names back; the device its own name and area."""
@@ -196,7 +257,7 @@ class PlanFirst:
             dreg.async_update_device(a["new_id"], name_by_user=d["name_by_user"], area_id=d["area_id"], labels=set(d["labels"]))
         if replacer is not None and a.get("lines"):
             try:
-                await replacer._rewrite({a["new_id"]: snap_id}, only=a["lines"])
+                await replacer._rewrite({v: k for k, v in (a.get("ids") or {snap_id: a["new_id"]}).items()}, only=a["lines"])
             except Exception:  # noqa: BLE001
                 pass
         snap["applied"] = None

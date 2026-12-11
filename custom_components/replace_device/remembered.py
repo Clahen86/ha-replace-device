@@ -5,6 +5,7 @@ are found again by the device's address inside their unique ID. Their entity IDs
 entities can take them – and with them the history, which the recorder keeps by entity ID."""
 
 from __future__ import annotations
+from .hardware import pairs
 
 import re
 from typing import Any
@@ -43,7 +44,7 @@ def _needles(device: dr.DeviceEntry) -> list[tuple[str, ...]]:
     """Parts of the device's identifiers that its entities' unique IDs contain (all parts of a tuple must; a tuple
     starting with "^" is a prefix)."""
     needles: list[tuple[str, ...]] = []
-    for _domain, value, *_ in device.identifiers:
+    for _domain, value in pairs(device.identifiers):
         value = str(value).lower()
         if ":aid:" in value:
             # HomeKit: unique IDs start with "<bridge accessory id>_<accessory number>_".
@@ -57,7 +58,7 @@ def _needles(device: dr.DeviceEntry) -> list[tuple[str, ...]]:
         value = re.sub(r"^(?:zigbee2mqtt_|deviceid_|serial_)|-matternodedevice$", "", value)
         if len(value) >= 8:
             needles.append((value,))
-    for kind, value, *_ in device.connections:
+    for kind, value in pairs(device.connections):
         if kind in (dr.CONNECTION_ZIGBEE, dr.CONNECTION_NETWORK_MAC) and len(value) >= 8:
             needles.append((value.lower(),))
             # Shelly writes its MAC without colons in unique IDs: "C45BBE6C7B2C-switch:0".

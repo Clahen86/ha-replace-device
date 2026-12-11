@@ -58,8 +58,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ReplaceDeviceConfigEntry
 
     support = Support(hass, DOMAIN, "replace-device", _TITLES.get(hass.config.language.split("-")[0], "Replace device"),
                       summary=lambda: {"replacements": len(replacer.history), "ai": bool(replacer.ai_entity)},
-                      setup=lambda: setup_info(replacer))
+                      setup=lambda: setup_info(replacer), share_default=False)  # new installs: reports only after a yes
     await support.async_setup()
+    replacer.support = support  # (the diagnostics download shows its recent errors)
+    from .ghosts import Ghosts
+
+    replacer.ghosts = Ghosts(hass, replacer)  # devices already deleted that automations still use
+    await replacer.ghosts.async_load()
     entry.async_on_unload(support.unload)
     version = (await async_get_integration(hass, DOMAIN)).version
     # Also the file's time, so the browser fetches the panel again after a fix without a new version.

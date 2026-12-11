@@ -73,3 +73,38 @@ async def test_still_there_is_refused(hass: HomeAssistant) -> None:
 
     with pytest.raises(ValueError, match="still_here"):
         await replacer.plan_first.async_apply(replacer, old.id, new.id)
+
+
+async def test_preview_and_entity_registry_ids_in_device_conditions_follow(hass: HomeAssistant) -> None:
+    """A device condition names the old entity's registry id: it follows to the new one; a preview comes first."""
+    replacer = await _setup(hass)
+    plan = replacer.plan_first
+    dreg, ereg = dr.async_get(hass), er.async_get(hass)
+    old, _ = _device(hass, "zha", "Porch", [("temperature", "temperature", "°C")])
+    old_reg = ereg.async_get("sensor.porch_temperature").id
+    auto = f"""- id: '9'
+  alias: Porch cold
+  triggers: []
+  conditions:
+  - condition: device
+    device_id: {old.id}
+    entity_id: {old_reg}
+    domain: sensor
+    type: is_temperature
+    below: 5
+  actions: []
+"""
+    path = hass.config.path("automations.yaml")
+    await hass.async_add_executor_job(lambda: open(path, "w").write(auto))
+    await plan.async_save([old.id])
+    dreg.async_remove_device(old.id)
+    await hass.async_block_till_done()
+    new, _ = _device(hass, "zha", "0x00158d0001020304", [("temperature", "temperature", "°C")])
+    pre = await plan.async_preview(replacer, old.id, new.id)
+    assert pre["pairs"][0]["old"] == "sensor.porch_temperature" and pre["users"]
+    await plan.async_apply(replacer, old.id, new.id)
+    new_reg = ereg.async_get("sensor.porch_temperature").id
+    text = await hass.async_add_executor_job(lambda: open(path).read())
+    assert new.id in text and new_reg in text and old_reg not in text
+    assert await plan.async_undo(replacer, old.id)
+    assert await hass.async_add_executor_job(lambda: open(path).read()) == auto

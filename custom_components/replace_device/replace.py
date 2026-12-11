@@ -39,6 +39,7 @@ from .const import AUTOMATIONS_FILE, CHECK_AFTER, DOMAIN, SCENES_FILE, SCRIPTS_F
 from .hardware import z2m_base_topic, z2m_ieee, z2m_name
 from .matching import match, same_kind, unsure
 from .remembered import remembered
+from .hardware import pairs
 
 _LOGGER = logging.getLogger(__name__)
 _KEEP_DAYS = 30
@@ -410,7 +411,7 @@ class Replacer:
             ),
             "fixed": record.get("fixed"),
             "failed": record["failed"],
-            "energy": [{"entity_id": j["statistic_id"], "amount": j["amount"], "unit": j["unit"]} for j in energy],
+            "energy": [{"entity_id": j["statistic_id"], "amount": j["amount"], "unit": j["unit"], "old": j.get("old"), "new": j.get("new"), "after": j.get("after")} for j in energy],
             "settings": record.get("settings"),
             "z2m": record.get("z2m"),
             "zha": record.get("zha"),
@@ -474,7 +475,7 @@ class Replacer:
                                  "into": [zha_todo["names"].get(i, i) for i in zha_todo["into"]],
                                  "unread": zha_todo["unread"], "group_binds": len(zha_todo["group_binds"])},
             "own_yaml": own,
-            "energy": [{"entity_id": j["statistic_id"], "amount": j["amount"], "unit": j["unit"]} for j in energy],
+            "energy": [{"entity_id": j["statistic_id"], "amount": j["amount"], "unit": j["unit"], "old": j.get("old"), "new": j.get("new"), "after": j.get("after")} for j in energy],
             "entities": [
                 {
                     "from": n.entity_id,
@@ -1478,7 +1479,7 @@ def _moved(hass: HomeAssistant, plan: Plan, rename_z2m: bool) -> triggers.Moved:
         new_device_id=plan.new.id,
         old_domain=_domain(hass, plan.old),
         new_domain=_domain(hass, plan.new),
-        old_ieee=next((v for k, v, *_ in plan.old.connections if k == dr.CONNECTION_ZIGBEE), None),
+        old_ieee=next((v for k, v in pairs(plan.old.connections) if k == dr.CONNECTION_ZIGBEE), None),
         old_z2m_name=plan.old.name if z2m_ieee(plan.old) else None,
         old_z2m_ieee=z2m_ieee(plan.old),
         old_base=z2m_base_topic(hass, plan.old, Z2M_BASE_TOPIC) if z2m_ieee(plan.old) else None,
@@ -1648,7 +1649,7 @@ async def _energy_jump(
     amount = reading if cls == "total_increasing" and reading < 0.9 * last else reading - last
     if abs(amount) < 0.01:
         return None
-    return {"statistic_id": target, "amount": round(amount, 4), "unit": unit, "old": last, "after": hour, "done": False}
+    return {"statistic_id": target, "amount": round(amount, 4), "unit": unit, "old": last, "new": reading, "after": hour, "done": False}
 
 
 def _can_take_over(
@@ -1891,7 +1892,7 @@ async def _remove_device(hass: HomeAssistant, device: dr.DeviceEntry) -> bool:
 
 
 async def _remove_from_zha(hass: HomeAssistant, device: dr.DeviceEntry) -> bool:
-    ieee = next((value for kind, value, *_ in device.connections if kind == dr.CONNECTION_ZIGBEE), None)
+    ieee = next((value for kind, value in pairs(device.connections) if kind == dr.CONNECTION_ZIGBEE), None)
     if ieee is None or not hass.services.has_service("zha", "remove"):
         return False
     try:

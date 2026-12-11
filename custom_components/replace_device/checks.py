@@ -11,6 +11,7 @@ from . import references
 from .const import Z2M_BASE_TOPIC
 from .hardware import z2m_base_topic, z2m_ieee
 from .replace import Plan, _domain
+from .hardware import pairs
 
 # Lists of allowed values, where an automation may test for one by name.
 _VALUE_LISTS = (
@@ -91,7 +92,7 @@ async def async_checks(
 def _needles(hass: HomeAssistant, plan: Plan) -> list[str]:
     """How code outside Home Assistant would refer to the old device."""
     needles = [plan.old.id]
-    for kind, value, *_ in plan.old.connections:
+    for kind, value in pairs(plan.old.connections):
         if kind == dr.CONNECTION_ZIGBEE:
             needles += [value, "0x" + value.replace(":", "")]
     if ieee := z2m_ieee(plan.old):

@@ -9,6 +9,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr, entity_registry as er
 
 from .hardware import Z2M_SOURCE
+from .hardware import pairs
 
 _NOISE = re.compile(r"\b(?:zha|z2m|zigbee2mqtt|group|groups|gruppe|grupper|0x[0-9a-f]+)\b")
 
@@ -27,7 +28,7 @@ def group_entities(hass: HomeAssistant, source: str) -> list[tuple[str, er.Regis
             if (
                 device
                 and (device.model or "").lower() == "group"
-                and any(str(value).startswith("zigbee2mqtt_") for _, value, *_ in device.identifiers)
+                and any(str(value).startswith("zigbee2mqtt_") for _, value in pairs(device.identifiers))
             ):
                 found.append((device.name_by_user or device.name or entry.entity_id, entry))
     return found

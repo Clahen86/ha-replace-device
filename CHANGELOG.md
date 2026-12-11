@@ -6,6 +6,20 @@ Like it? A coffee helps me keep making it – thank you! ☕
 
 Newest first. Each version lists what changed since the one before.
 
+## 1.17.0 – 2026-12-11
+
+- New look: replace a device in three steps (old → new → review), with a receipt afterwards; every other tool is under Tools
+- Proof it works: after a replacement, each new entity gets a tick when it has reported
+- Devices already deleted, still used: found in automations and scripts and pointed at a new device, with undo (only when every use can be matched safely)
+- Plan first shows a review before it moves anything, moves the entity references in device triggers and conditions too, and translates button triggers when the integration changed
+- A trigger the new model doesn't offer (a 4-button remote replaced by a 2-button one) is flagged in the review, and a hold time stays when a trigger is translated
+- Rename several devices at once
+- The energy dashboard's carry-over is shown in the review
+- Download diagnostics (counts only, no names)
+- New installations send no error reports until you turn "Send errors anonymously" on under Help
+- Fixed: a device with a one-part identifier (#4) no longer stops the panel from opening
+- Install buttons and a short start guide in German, Swedish and Dutch; a page of what has been tested
+
 ## 1.16.2 – 2026-12-09
 
 - An automation saved in the editor while a replacement updates the same file is no longer written over - the file is read again and updated afresh

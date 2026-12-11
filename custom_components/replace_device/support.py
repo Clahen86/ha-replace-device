@@ -6,7 +6,7 @@
   installation's own id (nobody else can read it), shown in the panel, and gives one notification in Home Assistant per
   new comment. The user can write back on a help report and close an answer ("Close"); a closed issue goes away after a
   week, a seen answer after two weeks, and a new comment brings it back.
-- Errors in the app (on unless turned off): the kind of error and where in the code - never the message, which may hold
+- Errors in the app (on unless turned off - or, with share_default=False, off until turned on): the kind of error and where in the code - never the message, which may hold
   names - once a day per error.
 
 - Updates: the daily question also carries the app's version, and the answer the newest release. A card in the panel
@@ -89,8 +89,12 @@ NEW_MESSAGE = {
 
 class Support:
     def __init__(self, hass: HomeAssistant, domain: str, app: str, name: str,
-                 summary: Callable[[], dict[str, Any]] | None = None, setup: Callable[[], dict[str, Any]] | None = None) -> None:
+                 summary: Callable[[], dict[str, Any]] | None = None, setup: Callable[[], dict[str, Any]] | None = None,
+                 share_default: bool = True) -> None:
         self.hass, self.domain, self.app, self.name, self.summary, self.setup = hass, domain, app, name, summary, setup
+        # A new installation starts with error reports on - or off until the user says yes (share_default=False):
+        # installations from before keep what they had.
+        self.share_default = share_default
         self.store = Store(hass, 1, f"{domain}.support")
         self.d: dict[str, Any] = {}
         self._errors_sent: dict[str, str] = {}
@@ -103,6 +107,8 @@ class Support:
         self.d = await self.store.async_load() or {}
         if not self.d.get("install"):
             self.d["install"] = uuid.uuid4().hex
+            if not self.share_default:
+                self.d["share"] = False
             await self.store.async_save(self.d)
         self._handler = _ErrorHandler(self)
         logging.getLogger(f"custom_components.{self.domain}").addHandler(self._handler)
