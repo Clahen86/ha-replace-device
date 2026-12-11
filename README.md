@@ -18,7 +18,7 @@
 
 When a device breaks and you buy a new one, Home Assistant sees a stranger: new entity IDs, no history, and every automation, script and dashboard still points at the dead one. Replace Device moves everything over in one go – for one device, or for a whole network moving from ZHA to Zigbee2MQTT.
 
-<p><img src="docs/panel-home.png" alt="Dead devices with a suggested replacement" width="300"> <img src="docs/panel-match.png" alt="Old and new device side by side, with what to check" width="520"></p>
+<p><img src="docs/panel-home.png" alt="Step 1: pick the old device" width="300"> <img src="docs/panel-match.png" alt="Step 3: review – the matches and what moves" width="300"></p>
 
 ### What moves over
 
@@ -29,15 +29,15 @@ When a device breaks and you buy a new one, Home Assistant sees a stranger: new 
 | **Your settings** | Names, icons, areas, labels, categories, voice aliases, display precision and unit settings. |
 | **The device** | The new device gets the old one's name and area – also in Zigbee2MQTT, if you want. If the old device stays (its integration won't let go, or you keep it), it's renamed "… (old – can be deleted)" so it's easy to spot. |
 | **Automations and scripts** | Everything that points at the old device by ID in `automations.yaml`, `scripts.yaml` and `scenes.yaml`. |
-| **Your own YAML files** | `configuration.yaml` and what it includes, `packages/`, YAML dashboards, AppDaemon's `apps.yaml` and ESPHome files are changed only with **Fix my own YAML files** ticked in **Test first** (on by default, after you've seen every line, before → after). Only whole IDs change, each file is backed up next to itself first (`.bak-replace-device-…`) and only written if it still loads the same. **Undo** puts them back. ESPHome files must be installed on the device again, and changes at `configuration.yaml` level may need a restart. `secrets.yaml`, Python and Node-RED are never changed – they are listed line by line. |
-| **The device's own settings** | Same model (or same integration and the same setting): values like motion sensitivity, LED brightness, power-on behaviour and occupancy timeout are set on the new device, from the old one's last known value. Reset, identify, firmware and calibration are never copied. **Test first** shows each value. **Undo** doesn't change the device back. |
+| **Your own YAML files** | `configuration.yaml` and what it includes, `packages/`, YAML dashboards, AppDaemon's `apps.yaml` and ESPHome files are changed only with **Fix my own YAML files** ticked in the review (on by default, after you've seen every line, before → after). Only whole IDs change, each file is backed up next to itself first (`.bak-replace-device-…`) and only written if it still loads the same. **Undo** puts them back. ESPHome files must be installed on the device again, and changes at `configuration.yaml` level may need a restart. `secrets.yaml`, Python and Node-RED are never changed – they are listed line by line. |
+| **The device's own settings** | Same model (or same integration and the same setting): values like motion sensitivity, LED brightness, power-on behaviour and occupancy timeout are set on the new device, from the old one's last known value. Reset, identify, firmware and calibration are never copied. The review shows each value. **Undo** doesn't change the device back. |
 | **Zigbee2MQTT bindings and calibration** | From Zigbee2MQTT to Zigbee2MQTT: the old device's bindings (a remote bound directly to a bulb, or a remote bound to the old bulb) are made again on the new one, and calibration (`temperature_calibration` …) is copied. Battery devices take it when they wake up – press a button. **Undo** unbinds and puts the calibration back. |
 | **ZHA groups and bindings** | From ZHA to ZHA: the new device joins the groups the old one was in, and its direct bindings (a remote bound to a lamp, a lamp bound from a plug) are made again. A sleeping remote that can't be read is said, so it can be bound again with one button press. **Undo** takes them off again. |
 | **Energy, two meters at once** | When both meters counted some of the same hours, pick the hour the new one takes over: the hours before come from the old meter, the rest from the new, and the total goes on without a jump. A Wh meter joins a kWh one. |
 | **Entity IDs of new entities** | Entities only the new device has (e.g. Zigbee2MQTT's extra sensors) get IDs after the device's name, like `sensor.kitchen_sensor_linkquality` instead of `sensor.0x00158d…_linkquality`. For replacements made before, use **Edit → Tidy up entity IDs**. |
 | **Button triggers** | Triggers with other names in the new integration are translated (ZHA `remote_button_short_press` → Zigbee2MQTT `action: single`), and so are `zha_event` triggers and Zigbee2MQTT MQTT topics – also in `wait_for_trigger` and in `scripts.yaml`. In `packages/` and YAML dashboards, which are your own files, it lists what to change by hand. |
 | **Blueprints** | Inputs meant for the old integration are moved to the right ones – e.g. a "ZHA / Zigbee2MQTT" remote blueprint gets the Zigbee2MQTT name and base topic instead of the ZHA device. |
-| **Dashboards and other integrations** | Dashboards made in the UI are updated. Other integrations that store the device (e.g. Battery Notes) are listed; helpers with a settings form can be ticked in **Test first** and are then changed through that form. |
+| **Dashboards and other integrations** | Dashboards made in the UI are updated. Other integrations that store the device (e.g. Battery Notes) are listed; helpers with a settings form can be ticked in the review and are then changed through that form. |
 | **Zigbee groups** | Make the group again in the new integration with the same name, and it takes over the old group's entity ID and history. |
 
 A note is added to the logbook, and if the new device sends no values after 10 minutes, you get a repair.
@@ -66,7 +66,7 @@ Moving to another integration where the old devices disappear before the new one
 
 Moving from **ZHA to Zigbee2MQTT** (or any integration to another)? Pair the devices in the new integration, then tap **Move many devices** in the panel and pick *from* and *to*. Every device found in both is paired by what doesn't change: the **Zigbee address** (IEEE), the **serial number** (Matter) or the **MAC address** (Wi-Fi). Names don't matter. Untick the ones to leave, and move them all with one tap.
 
-<p><img src="docs/panel-migrate.png" alt="Move many devices from ZHA to Zigbee2MQTT" width="300"></p>
+<p><img src="docs/panel-tools.png" alt="Tools: activity and undo, checks, rename, statistics, clean-up and more – bulk moves are under More tools" width="300"></p>
 
 ### Optional AI help
 
@@ -83,11 +83,12 @@ Can't find it in the HACS search? Add it as a custom repository first: **HACS** 
 ### How to replace a device
 
 1. Pair the new device as you normally would.
-2. Open **Replace device** in the sidebar. Devices without contact are listed with a hint – the last battery level ("change the battery first") or "switched off at the wall?" – and a likely replacement when one is found: tap **Replace with …**. A bulb that is only switched off can be hidden. Or tap **Replace a device**, search for the old one, then the new one. The same physical device or the same model is shown first.
-3. The old and the new device are shown side by side. Each old entity has its match picked (temperature to temperature, battery to battery) – also when the names are in different languages, by comparing the integration's own feature names. Several channels of the same kind (L1/L2, buttons 1–3) pair in order, even when the numbers differ between integrations. A close call is marked **check**. Change one if it's wrong, or pick "— removed". Things you switch on and off may change kind: a plug that was a switch and is now a light keeps its name as `light.…`, and automations and dashboards follow.
-4. Read what to check. Not sure? Tap **Test first**: it shows exactly what would happen – which entity IDs change, which automations, scripts and dashboards are updated, and how each button trigger is translated – without changing anything. It works for **Move many devices** too.
+2. Open **Replace device** in the sidebar. **Step 1 – old device:** pick the one that's being replaced. Devices without contact are marked, with a hint – the last battery level ("change the battery first") or "switched off at the wall?".
+3. **Step 2 – new device:** the same physical device or the same model is shown first. Not there yet? Pair it in Home Assistant and tap **Refresh devices**.
+4. **Step 3 – review:** each old entity has its match picked (temperature to temperature, battery to battery) – also when the names are in different languages, by comparing the integration's own feature names. Several channels of the same kind (L1/L2, buttons 1–3) pair in order. A close call is marked **check** – change it with **Edit matches**, or pick "— removed". **What moves** shows the automations, scripts and dashboards to update, the history that carries over (and where the energy dashboard continues), and **Needs attention** lists what to check by hand – a button trigger the new model doesn't offer, for example. Nothing changes until you tap **Replace device**.
+5. A receipt shows what was done, and **Proof it works** ticks each new entity as soon as it reports. Undo is under **Tools → Activity & undo**.
 
-<p><img src="docs/panel-dry.png" alt="Test first: what would happen, without changing anything" width="300"></p>
+<p><img src="docs/panel-done.png" alt="After a replacement: what was done, and proof that each new entity reports" width="300"></p>
 
 ### When entity IDs change by themselves
 
@@ -100,7 +101,11 @@ Both can be undone in the list. Changes Replace Device makes itself, and IDs not
 
 ### Dead references
 
-**Dead references** on the front page lists every entity ID that automations, scripts, scenes and dashboards still use, but that is gone – with the best replacement and how sure it is. Tap **Move here** to point every place at the replacement (with undo in the history), **Remove the old one** for a forgotten entity, or **Ignore**. **Fix all sure ones** only moves matches that are clearly the same thing – never two different lamps or people with similar names. Your own YAML files and code outside Home Assistant are listed line by line under **See every place**.
+**Tools → Clean-up → Dead references** lists every entity ID that automations, scripts, scenes and dashboards still use, but that is gone – with the best replacement and how sure it is. Tap **Move here** to point every place at the replacement (with undo in the history), **Remove the old one** for a forgotten entity, or **Ignore**. **Fix all sure ones** only moves matches that are clearly the same thing – never two different lamps or people with similar names. Your own YAML files and code outside Home Assistant are listed line by line under **See every place**.
+
+**Already deleted the old device?** Its automations and scripts still point at it. **Tools → Clean-up → Deleted, still used** lists each one with what it was used for (a motion trigger, a battery condition …). Tap **Point to a new device**, pick the new one and check the preview: the device and its triggers and conditions move over – only when every use can be matched safely – and **Undo** puts them back.
+
+<p><img src="docs/panel-ghosts.png" alt="Devices already deleted that automations still use, with Point to a new device" width="300"></p>
 
 ### Swap two devices
 
@@ -122,14 +127,13 @@ Home Assistant can rename a device and its entity IDs, but automations, scripts,
 - dashboards made in the UI and the energy dashboard
 - the name in Zigbee2MQTT
 
-The rest is your own files or other integrations' settings. Your own files are never changed: **Test first** shows every line to change (before → after) so you can do it by hand. Helpers with a settings form can be ticked, and are then changed through that form: helpers and other integrations that store the ID, `packages/` and other YAML files that `configuration.yaml` includes, the voice assistant's `custom_sentences/`, ESPHome files, and code outside Home Assistant (Node-RED, AppDaemon).
+The rest is your own files or other integrations' settings. Your own files are never changed: the preview shows every line to change (before → after) so you can do it by hand. Helpers with a settings form can be ticked, and are then changed through that form: helpers and other integrations that store the ID, `packages/` and other YAML files that `configuration.yaml` includes, the voice assistant's `custom_sentences/`, ESPHome files, and code outside Home Assistant (Node-RED, AppDaemon).
 
-History and statistics follow by themselves. Tap **Test first** to see every change before it happens, and **Undo** in the list puts it all back.
+History and statistics follow by themselves. The preview shows every change before it happens, and **Undo** in the list puts it all back.
 
-<p><img src="docs/panel-rename.png" alt="Rename a device: the entity IDs that change, what is updated and the lines to change by hand" width="300"></p>
+<p><img src="docs/panel-rename.png" alt="Rename several devices at once: a preview per device before anything changes" width="300"></p>
 
-The list on the front page shows what still **needs a look** first (button triggers to check, entity IDs to tidy up). The rest is folded away under **Done**.
-5. Tap **Replace now**.
+**Tools → Activity & undo** shows what still **needs a look** first (button triggers to check, entity IDs to tidy up). The rest is folded away under **Done**.
 
 Got two names mixed up (temperature and humidity, say)? Tap **Change** next to the replacement under *Replaced* and move the names to the right entities. Only names change – the device stays where it is.
 
@@ -144,7 +148,7 @@ The same is available without the panel: **Settings → Devices & services → R
 - Dead devices are found by being unavailable for an hour. In Zigbee2MQTT that needs **availability** turned on (Settings → Availability); without it, a dead device keeps its last value.
 - If one step fails (a broken dashboard, a file it can't read), the rest still runs and the replacement can still be undone; the log says what was skipped.
 - A replacement can't move a device back to its old integration – that takes pairing it there again (and then a new replacement the other way). Under **Change** you can give the new device its own names back, but the old device doesn't return and automations using the old names stop working, so you're warned first. **Do again** redoes it.
-- Not moved: Zigbee bindings (a remote bound directly to a bulb) and calibration set in ZHA, or when moving between ZHA and Zigbee2MQTT – within Zigbee2MQTT they move over. If the old device is already gone from Zigbee2MQTT, **Test first** says its bindings and calibration can't be read. Code outside Home Assistant is only reported, not changed.
+- Not moved: Zigbee bindings (a remote bound directly to a bulb) and calibration set in ZHA, or when moving between ZHA and Zigbee2MQTT – within Zigbee2MQTT they move over. If the old device is already gone from Zigbee2MQTT, the review says its bindings and calibration can't be read. Code outside Home Assistant is only reported, not changed.
 - Everything runs locally. Only with the AI help turned on are names and types of the entities and triggers sent to the AI you picked.
 - Available in English, Danish, German, Swedish and Dutch – it follows your Home Assistant language. Better wording or a new language is very welcome as a pull request.
 
@@ -158,7 +162,7 @@ Press **🛟 Help** at the top of the panel to write what's wrong and attach up 
 
 Når en enhed går i stykker, og du køber en ny, ser Home Assistant en fremmed. Den får nye entity-id'er og ingen historik, og alle automatiseringer, scripts og dashboards peger stadig på den døde. Udskift enhed flytter det hele over i ét hug. Det virker for én enhed eller for et helt netværk, der flytter fra ZHA til Zigbee2MQTT.
 
-<p><img src="docs/panel-home-da.png" alt="Døde enheder med en foreslået afløser, og planen" width="300"></p>
+<p><img src="docs/panel-home-da.png" alt="Trin 1: vælg den gamle enhed" width="300"> <img src="docs/panel-match-da.png" alt="Trin 3: gennemse – match og hvad der flyttes" width="300"></p>
 
 ### Det flyttes over
 
@@ -167,15 +171,15 @@ Når en enhed går i stykker, og du køber en ny, ser Home Assistant en fremmed.
 - **Dine indstillinger:** Navne, ikoner, områder, etiketter, kategorier, stemme-aliasser, antal decimaler og enheder.
 - **Enheden:** Den nye enhed får den gamles navn og område, og hvis du vil, også i Zigbee2MQTT. Bliver den gamle enhed liggende (fordi integrationen ikke vil slippe den, eller fordi du beholder den), får den navnet "… (gammel – kan slettes)", så den er nem at finde.
 - **Automatiseringer og scripts:** Alt, der peger på den gamle enhed via id, i `automations.yaml`, `scripts.yaml` og `scenes.yaml`.
-- **Dine egne YAML-filer:** `configuration.yaml` og det, den inkluderer, `packages/`, YAML-dashboards, AppDaemons `apps.yaml` og ESPHome-filer bliver kun rettet, når **Ret mine egne YAML-filer** er slået til i **Test først** (slået til som standard, efter du har set hver linje, før → efter). Kun hele id'er ændres, hver fil får en backup ved siden af sig selv først (`.bak-replace-device-…`), og den skrives kun, hvis den stadig indlæses på samme måde. **Fortryd** sætter dem tilbage. ESPHome-filer skal installeres på enheden igen, og ændringer på `configuration.yaml`-niveau kan kræve en genstart. `secrets.yaml`, Python og Node-RED ændres aldrig – de vises linje for linje.
-- **Enhedens egne indstillinger:** Samme model (eller samme integration og samme indstilling): værdier som bevægelsesfølsomhed, LED-lysstyrke, opførsel ved strøm på og tid før "ingen bevægelse" sættes på den nye enhed ud fra den gamles sidst kendte værdi. Nulstilling, identificér, firmware og kalibrering kopieres aldrig. **Test først** viser hver værdi. **Fortryd** ændrer ikke enheden tilbage.
+- **Dine egne YAML-filer:** `configuration.yaml` og det, den inkluderer, `packages/`, YAML-dashboards, AppDaemons `apps.yaml` og ESPHome-filer bliver kun rettet, når **Ret mine egne YAML-filer** er slået til i gennemsynet (slået til som standard, efter du har set hver linje, før → efter). Kun hele id'er ændres, hver fil får en backup ved siden af sig selv først (`.bak-replace-device-…`), og den skrives kun, hvis den stadig indlæses på samme måde. **Fortryd** sætter dem tilbage. ESPHome-filer skal installeres på enheden igen, og ændringer på `configuration.yaml`-niveau kan kræve en genstart. `secrets.yaml`, Python og Node-RED ændres aldrig – de vises linje for linje.
+- **Enhedens egne indstillinger:** Samme model (eller samme integration og samme indstilling): værdier som bevægelsesfølsomhed, LED-lysstyrke, opførsel ved strøm på og tid før "ingen bevægelse" sættes på den nye enhed ud fra den gamles sidst kendte værdi. Nulstilling, identificér, firmware og kalibrering kopieres aldrig. Gennemsynet viser hver værdi. **Fortryd** ændrer ikke enheden tilbage.
 - **Zigbee2MQTT-bindinger og kalibrering:** Fra Zigbee2MQTT til Zigbee2MQTT: den gamle enheds bindinger (en fjernbetjening bundet direkte til en pære, eller en fjernbetjening bundet til den gamle pære) laves igen på den nye, og kalibrering (`temperature_calibration` osv.) kopieres. Batterienheder tager imod, når de vågner – tryk på en knap. **Fortryd** fjerner bindingerne og sætter kalibreringen tilbage.
 - **ZHA-grupper og -bindinger:** Fra ZHA til ZHA: den nye enhed kommer med i de grupper, den gamle var i, og dens direkte bindinger (en fjernbetjening bundet til en lampe, en lampe bundet fra et stik) laves igen. En sovende fjernbetjening, der ikke kan læses, bliver nævnt, så den kan bindes igen med ét tryk på en knap. **Fortryd** fjerner dem igen.
 - **Energi, to målere på én gang:** Har begge målere talt nogle af de samme timer, vælger du den time, hvor den nye tager over: timerne før kommer fra den gamle måler, resten fra den nye, og totalen fortsætter uden spring. En Wh-måler kan samles med en kWh-måler.
 - **Entity-id'er på nye entiteter:** Entiteter, som kun den nye enhed har (fx Zigbee2MQTT's ekstra sensorer), får id'er efter enhedens navn, fx `sensor.kokken_sensor_linkquality` i stedet for `sensor.0x00158d…_linkquality`. Ved tidligere udskiftninger: **Ret → Ryd op i entity-id'er**.
 - **Knaptriggere:** Triggere, der hedder noget andet i den nye integration, bliver oversat (ZHA `remote_button_short_press` → Zigbee2MQTT `action: single`). Det samme gælder `zha_event`-triggere og Zigbee2MQTT-MQTT-emner, også i `wait_for_trigger` og i `scripts.yaml`. I `packages/` og YAML-dashboards, som er dine egne filer, viser den, hvad du selv skal rette.
 - **Blueprints:** Felter til den gamle integration bliver flyttet til de rigtige. Fx får en "ZHA / Zigbee2MQTT"-fjernbetjeningsblueprint Zigbee2MQTT-navnet og base topic i stedet for ZHA-enheden.
-- **Dashboards og andre integrationer:** Dashboards lavet i brugerfladen bliver rettet. Andre integrationer, der gemmer enheden (fx Battery Notes), bliver vist. Hjælpere med en indstillingsside kan du sætte flueben ved i **Test først**, og så bliver de rettet via den side.
+- **Dashboards og andre integrationer:** Dashboards lavet i brugerfladen bliver rettet. Andre integrationer, der gemmer enheden (fx Battery Notes), bliver vist. Hjælpere med en indstillingsside kan du sætte flueben ved i gennemsynet, og så bliver de rettet via den side.
 - **Zigbee-grupper:** Lav gruppen igen i den nye integration med samme navn, så overtager den den gamle gruppes entity-id og historik.
 
 Der kommer en note i logbogen. Sender den nye enhed ingen værdier efter 10 minutter, får du en reparation.
@@ -219,11 +223,12 @@ Kan du ikke finde den i HACS-søgningen? Tilføj den først som brugerdefineret 
 ### Sådan udskifter du en enhed
 
 1. Par den nye enhed, som du plejer.
-2. Åbn **Udskift enhed** i sidemenuen. Her ser du enheder uden kontakt med et hint, fx det sidste batteriniveau ("skift batteriet først") eller "slukket på kontakten?". Har den fundet en sandsynlig afløser, står den der: Tryk **Udskift med …**. En pære, der bare er slukket, kan skjules. Du kan også trykke **Udskift en enhed**, søge den gamle frem og derefter den nye. Den samme fysiske enhed eller samme model står øverst.
-3. Den gamle og den nye enhed vises side om side. For hver gammel entitet er den matchende valgt, fx temperatur til temperatur og batteri til batteri. Det virker også, når navnene er på forskellige sprog, fordi integrationernes egne navne for funktionerne sammenlignes. Flere kanaler af samme slags (L1/L2, knap 1–3) parres i rækkefølge, også når numrene er forskellige i de to integrationer. Et usikkert valg er markeret med **tjek**. Ret den, hvis den er forkert, eller vælg "— fjernes".
-4. Læs, hvad du skal tjekke. I tvivl? Tryk **Test først**. Den viser præcis, hvad der ville ske: hvilke entity-id'er der skifter, hvilke automatiseringer, scripts og dashboards der opdateres, og hvordan hver knaptrigger oversættes. Intet bliver ændret. Det virker også ved **Flyt mange enheder**.
+2. Åbn **Udskift enhed** i sidemenuen. **Trin 1 – gammel enhed:** vælg den, der skal udskiftes. Enheder uden kontakt er markeret med et hint, fx det sidste batteriniveau ("skift batteriet først") eller "slukket på kontakten?".
+3. **Trin 2 – ny enhed:** den samme fysiske enhed eller samme model står øverst. Er den der ikke endnu? Par den i Home Assistant og tryk **Opdater enheder**.
+4. **Trin 3 – gennemse:** for hver gammel entitet er den matchende valgt, fx temperatur til temperatur og batteri til batteri – også når navnene er på forskellige sprog. Flere kanaler af samme slags (L1/L2, knap 1–3) parres i rækkefølge. Et usikkert valg er markeret med **tjek** – ret det med **Ret match**, eller vælg "— fjernes". **Det flyttes** viser de automatiseringer, scripts og dashboards, der rettes, den historik, der følger med (og hvor energi-dashboardet fortsætter), og **Kræver handling** viser, hvad du selv skal tjekke – fx en knaptrigger, den nye model ikke har. Intet ændres, før du trykker **Udskift enhed**.
+5. En kvittering viser, hvad der blev gjort, og **Bevis for at det virker** sætter flueben ved hver ny entitet, så snart den melder sig. Fortryd ligger under **Værktøjer → Aktivitet og fortryd**.
 
-<p><img src="docs/panel-dry-da.png" alt="Test først: hvad der ville ske, uden at noget ændres" width="300"></p>
+<p><img src="docs/panel-done-da.png" alt="Efter en udskiftning: hvad der blev gjort, og bevis for at hver ny entitet melder sig" width="300"></p>
 
 ### Når entity-id'er skifter af sig selv
 
@@ -236,7 +241,9 @@ Begge dele kan fortrydes i listen. Ændringer, Udskift enhed selv laver, og id'e
 
 ### Døde referencer
 
-**Døde referencer** på forsiden viser alle entity-id'er, som automationer, scripts, scener og dashboards stadig bruger, men som er væk – med den bedste afløser og hvor sikker den er. Tryk **Flyt hertil** for at rette alle steder (kan fortrydes i historikken), **Slet den gamle** for en glemt entitet, eller **Ignorér**. **Ret alle sikre** flytter kun dem, der tydeligt er det samme – aldrig to forskellige lamper eller personer med næsten samme navn. Dine egne YAML-filer og kode uden for Home Assistant vises linje for linje under **Se alle steder**.
+**Værktøjer → Oprydning → Døde referencer** viser alle entity-id'er, som automationer, scripts, scener og dashboards stadig bruger, men som er væk – med den bedste afløser og hvor sikker den er. Tryk **Flyt hertil** for at rette alle steder (kan fortrydes i historikken), **Slet den gamle** for en glemt entitet, eller **Ignorér**. **Ret alle sikre** flytter kun dem, der tydeligt er det samme – aldrig to forskellige lamper eller personer med næsten samme navn. Dine egne YAML-filer og kode uden for Home Assistant vises linje for linje under **Se alle steder**.
+
+**Har du allerede slettet den gamle enhed?** Dens automationer og scripts peger stadig på den. **Værktøjer → Oprydning → Slettet, men stadig brugt** viser hver af dem og hvad de blev brugt til (en bevægelsestrigger, en batteribetingelse …). Tryk **Peg på en ny enhed**, vælg den nye og se forhåndsvisningen: enheden og dens triggere og betingelser flyttes over – kun når alt kan matches sikkert – og **Fortryd** sætter dem tilbage.
 
 ### Byt to enheder
 
@@ -258,14 +265,13 @@ Home Assistant kan omdøbe en enhed og dens entity-id'er, men automatiseringer, 
 - dashboards lavet i brugerfladen og energi-dashboardet
 - navnet i Zigbee2MQTT
 
-Resten er dine egne filer eller andre integrationers indstillinger. Dine egne filer bliver aldrig ændret: **Test først** viser hver linje, du skal rette (før → efter). Hjælpere med en indstillingsside kan du sætte flueben ved, og så bliver de rettet via den side: hjælpere og andre integrationer, der gemmer id'et, `packages/` og andre YAML-filer, som `configuration.yaml` inkluderer, stemmeassistentens `custom_sentences/`, ESPHome-filer og kode uden for Home Assistant (Node-RED, AppDaemon).
+Resten er dine egne filer eller andre integrationers indstillinger. Dine egne filer bliver aldrig ændret: forhåndsvisningen viser hver linje, du skal rette (før → efter). Hjælpere med en indstillingsside kan du sætte flueben ved, og så bliver de rettet via den side: hjælpere og andre integrationer, der gemmer id'et, `packages/` og andre YAML-filer, som `configuration.yaml` inkluderer, stemmeassistentens `custom_sentences/`, ESPHome-filer og kode uden for Home Assistant (Node-RED, AppDaemon).
 
-Historik og statistik følger med af sig selv. Tryk **Test først** for at se alle ændringer, før de sker, og **Fortryd** i listen sætter det hele tilbage.
+Historik og statistik følger med af sig selv. Forhåndsvisningen viser alle ændringer, før de sker, og **Fortryd** i listen sætter det hele tilbage.
 
-<p><img src="docs/panel-rename.png" alt="Omdøb en enhed: de entity-id'er der skifter, hvad der rettes, og de linjer du selv skal rette" width="300"></p>
+<p><img src="docs/panel-rename.png" alt="Omdøb flere enheder på én gang: en forhåndsvisning pr. enhed, før noget ændres" width="300"></p>
 
-Listen på forsiden viser øverst, hvad der stadig **kræver handling** (knaptriggere, der skal tjekkes, entity-id'er, der kan ryddes op). Resten er foldet sammen under **Færdige**.
-5. Tryk **Udskift nu**.
+**Værktøjer → Aktivitet og fortryd** viser øverst, hvad der stadig **kræver handling** (knaptriggere, der skal tjekkes, entity-id'er, der kan ryddes op). Resten er foldet sammen under **Færdige**.
 
 Har to navne byttet plads, fx temperatur og fugt? Tryk **Ret** ved udskiftningen under *Udskiftet*, og flyt navnene til de rigtige entiteter. Kun navnene ændres. Enheden bliver, hvor den er.
 
@@ -280,7 +286,7 @@ Det samme kan gøres uden panelet: **Indstillinger → Enheder og tjenester → 
 - Døde enheder findes ved, at de har været utilgængelige i en time. I Zigbee2MQTT kræver det, at **availability** er slået til (Settings → Availability). Uden den beholder en død enhed sin sidste værdi.
 - Fejler ét trin, fx et ødelagt dashboard eller en fil den ikke kan læse, kører resten alligevel, og udskiftningen kan stadig fortrydes. Loggen viser, hvad der blev sprunget over.
 - En udskiftning kan ikke flytte en enhed tilbage til dens gamle integration. Det kræver, at den parres der igen, og derefter en ny udskiftning den anden vej. Under **Ret** kan du give den nye enhed dens egne navne tilbage, men den gamle enhed kommer ikke igen, og automatiseringer med de gamle navne holder op med at virke. Derfor bliver du advaret først. **Gentag** laver det igen.
-- Det flyttes ikke: Zigbee-bindinger (en fjernbetjening bundet direkte til en pære) og kalibrering sat i ZHA, eller ved flytning mellem ZHA og Zigbee2MQTT – inden for Zigbee2MQTT flyttes de med. Er den gamle enhed allerede væk fra Zigbee2MQTT, siger **Test først**, at dens bindinger og kalibrering ikke kan læses. Kode uden for Home Assistant bliver kun vist, ikke ændret.
+- Det flyttes ikke: Zigbee-bindinger (en fjernbetjening bundet direkte til en pære) og kalibrering sat i ZHA, eller ved flytning mellem ZHA og Zigbee2MQTT – inden for Zigbee2MQTT flyttes de med. Er den gamle enhed allerede væk fra Zigbee2MQTT, siger gennemsynet, at dens bindinger og kalibrering ikke kan læses. Kode uden for Home Assistant bliver kun vist, ikke ændret.
 - Alt kører lokalt. Kun hvis AI-hjælpen er slået til, sendes navne og typer på entiteter og triggere til den AI, du har valgt.
 - Findes på engelsk, dansk, tysk, svensk og hollandsk og følger sproget i din Home Assistant.
 

@@ -6,6 +6,11 @@ Like it? A coffee helps me keep making it – thank you! ☕
 
 Newest first. Each version lists what changed since the one before.
 
+## 1.17.1 – 2026-12-11
+
+- Tools is a labelled button on phones too (not three dots), and step 1 says what's under it
+- README and pictures show the new design
+
 ## 1.17.0 – 2026-12-11
 
 - New look: replace a device in three steps (old → new → review), with a receipt afterwards; every other tool is under Tools
