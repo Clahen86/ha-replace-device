@@ -2597,7 +2597,7 @@ class ReplaceDevicePanel extends HTMLElement {
     this.render();
     this.announce(this.t("previewLoading"));
     try {
-      this.pfReview.plan = await this.ws("plan_first_preview", { id, new: newId });
+      this.pfReview.plan = await this.ws("plan_first_preview", { plan_id: id, new: newId });
       this.announce(this.t("previewReady"));
     } catch (e) {
       this.pfReview.error = this.t("error", { e: e.message || e.code || e });
@@ -2614,7 +2614,7 @@ class ReplaceDevicePanel extends HTMLElement {
     this.render();
     this.announce(this.t("working"));
     try {
-      const r = await this.ws("plan_first_apply", { id: f.id, new: f.new });
+      const r = await this.ws("plan_first_apply", { plan_id: f.id, new: f.new });
       if (r.items) this.pfItems = r.items;
       f.done = r;
       this.announce(this.t("pfDone", { name: f.plan.name || "", n: r.renamed ?? 0 }));
@@ -4366,10 +4366,10 @@ class ReplaceDevicePanel extends HTMLElement {
       this.pfApply();
     } else if (data.act === "pfUndo") {
       if (this.view === "pfreview") this.view = "planfirst";
-      this.ws("plan_first_undo", { id: data.id }).then((r) => { this.pfItems = r.items; return this.load(); })
+      this.ws("plan_first_undo", { plan_id: data.id }).then((r) => { this.pfItems = r.items; return this.load(); })
         .catch((e) => (this.error = this.t("error", { e: e.message || e.code || e }))).finally(() => this.render());
     } else if (data.act === "pfRemove") {
-      this.ws("plan_first_remove", { id: data.id }).then((r) => { this.pfItems = r.items; })
+      this.ws("plan_first_remove", { plan_id: data.id }).then((r) => { this.pfItems = r.items; })
         .catch((e) => (this.error = this.t("error", { e: e.message || e.code || e }))).finally(() => this.render());
     } else if (data.act === "phoneStart") {  // a new phone: the old one picked from the phones
       this.pickMode = "";

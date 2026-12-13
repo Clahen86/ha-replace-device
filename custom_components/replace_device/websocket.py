@@ -985,7 +985,7 @@ async def ws_plan_first_list(hass: HomeAssistant, connection: websocket_api.Acti
 
 
 @websocket_api.websocket_command(
-    {vol.Required("type"): f"{DOMAIN}/plan_first_apply", vol.Required("id"): str, vol.Required("new"): str}
+    {vol.Required("type"): f"{DOMAIN}/plan_first_apply", vol.Required("plan_id"): str, vol.Required("new"): str}
 )
 @websocket_api.require_admin
 @websocket_api.async_response
@@ -994,30 +994,30 @@ async def ws_plan_first_apply(hass: HomeAssistant, connection: websocket_api.Act
     if (p := _plan_first(hass)) is None:
         return _not_loaded(connection, msg)
     try:
-        res = await p.async_apply(_replacer(hass), msg["id"], msg["new"])
+        res = await p.async_apply(_replacer(hass), msg["plan_id"], msg["new"])
     except ValueError as err:
         connection.send_error(msg["id"], str(err), str(err))
         return
     connection.send_result(msg["id"], res | {"items": p.status()})
 
 
-@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/plan_first_undo", vol.Required("id"): str})
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/plan_first_undo", vol.Required("plan_id"): str})
 @websocket_api.require_admin
 @websocket_api.async_response
 async def ws_plan_first_undo(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
     if (p := _plan_first(hass)) is None:
         return _not_loaded(connection, msg)
-    ok = await p.async_undo(_replacer(hass), msg["id"])
+    ok = await p.async_undo(_replacer(hass), msg["plan_id"])
     connection.send_result(msg["id"], {"undone": ok, "items": p.status()})
 
 
-@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/plan_first_remove", vol.Required("id"): str})
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/plan_first_remove", vol.Required("plan_id"): str})
 @websocket_api.require_admin
 @websocket_api.async_response
 async def ws_plan_first_remove(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
     if (p := _plan_first(hass)) is None:
         return _not_loaded(connection, msg)
-    p.remove(msg["id"])
+    p.remove(msg["plan_id"])
     connection.send_result(msg["id"], {"items": p.status()})
 
 
@@ -1078,7 +1078,7 @@ async def ws_verify(hass: HomeAssistant, connection: websocket_api.ActiveConnect
 
 
 @websocket_api.websocket_command(
-    {vol.Required("type"): f"{DOMAIN}/plan_first_preview", vol.Required("id"): str, vol.Required("new"): str}
+    {vol.Required("type"): f"{DOMAIN}/plan_first_preview", vol.Required("plan_id"): str, vol.Required("new"): str}
 )
 @websocket_api.require_admin
 @websocket_api.async_response
@@ -1087,7 +1087,7 @@ async def ws_plan_first_preview(hass: HomeAssistant, connection: websocket_api.A
     if (p := _plan_first(hass)) is None:
         return _not_loaded(connection, msg)
     try:
-        res = await p.async_preview(_replacer(hass), msg["id"], msg["new"])
+        res = await p.async_preview(_replacer(hass), msg["plan_id"], msg["new"])
     except ValueError as err:
         connection.send_error(msg["id"], str(err), str(err))
         return
