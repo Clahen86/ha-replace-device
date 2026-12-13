@@ -108,3 +108,23 @@ async def test_preview_and_entity_registry_ids_in_device_conditions_follow(hass:
     assert new.id in text and new_reg in text and old_reg not in text
     assert await plan.async_undo(replacer, old.id)
     assert await hass.async_add_executor_job(lambda: open(path).read()) == auto
+
+
+async def test_websocket_uses_plan_id_not_the_request_id(hass: HomeAssistant, hass_ws_client) -> None:
+    """#6: "id" is Home Assistant's own number for a websocket request - the plan's device id goes in "plan_id"."""
+    replacer = await _setup(hass)
+    old, _ = _device(hass, "zha", "Porch", [("temperature", "temperature", "°C")])
+    await replacer.plan_first.async_save([old.id])
+    dr.async_get(hass).async_remove_device(old.id)
+    await hass.async_block_till_done()
+    new, _ = _device(hass, "mqtt", "0xporch", [("temperature", "temperature", "°C")])
+    client = await hass_ws_client(hass)
+    await client.send_json_auto_id({"type": f"{DOMAIN}/plan_first_preview", "plan_id": old.id, "new": new.id})
+    assert (await client.receive_json())["success"]
+    await client.send_json_auto_id({"type": f"{DOMAIN}/plan_first_apply", "plan_id": old.id, "new": new.id})
+    msg = await client.receive_json()
+    assert msg["success"], msg
+    await client.send_json_auto_id({"type": f"{DOMAIN}/plan_first_undo", "plan_id": old.id})
+    assert (await client.receive_json())["result"]["undone"]
+    await client.send_json_auto_id({"type": f"{DOMAIN}/plan_first_remove", "plan_id": old.id})
+    assert (await client.receive_json())["success"]

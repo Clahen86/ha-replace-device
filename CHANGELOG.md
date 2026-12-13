@@ -6,6 +6,10 @@ Like it? A coffee helps me keep making it – thank you! ☕
 
 Newest first. Each version lists what changed since the one before.
 
+## 1.17.2 – 2026-12-13
+
+- Plan first: preview, move, undo and remove failed with "expected str at 'id'" – the plan's device id now goes in its own field, not in Home Assistant's websocket request id (#6, thanks @baseciq)
+
 ## 1.17.1 – 2026-12-11
 
 - Tools is a labelled button on phones too (not three dots), and step 1 says what's under it
