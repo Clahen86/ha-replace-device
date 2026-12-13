@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from difflib import SequenceMatcher
 import re
+import unicodedata
 
 from homeassistant.helpers import entity_registry as er
 
@@ -39,7 +40,61 @@ _SYNONYMS = {
     "input": "value",
     "sensor": "",
     "zigbee2mqtt": "",
+    "lqi": "link quality",
+    "linkquality": "link quality",
 }
+
+# Letters that don't fall apart into a base letter and an accent.
+_LETTERS = str.maketrans({"æ": "ae", "ø": "o", "ł": "l", "ß": "ss"})
+
+# Polish names (#8, thanks @baseciq): word stems with their endings, written without accents. Phrases first, so
+# "natezenie oswietlenia" becomes illuminance before "natezenie" is looked at on its own.
+_PL = (
+    (r"wskaznik(?:a)? jakosci polaczenia|jakosc(?:i)? polaczenia", "link quality"),
+    (r"(?:energi(?:a|i|e) (?:calkowit|skumulowan)|(?:calkowit|skumulowan)(?:a|ej|e) energi)(?:a|i|e|ej)?", "total energy"),
+    (r"sum(?:a|y|e) dostarczonej energii", "total energy"),
+    (r"natezeni(?:e|a|u) oswietleni(?:a|e|u)", "illuminance"),
+    (r"natezeni(?:e|a|u) pradu", "current"),
+    (r"blokad(?:a|y|e) rodzicielsk(?:a|iej)", "child lock"),
+    (r"ochron(?:a|y|e) przeciwzamrozeniow(?:a|ej)", "frost protection"),
+    (r"stan(?:u)? naladowania", "battery level"),
+    (r"oprogramowani(?:e|a) sprzetow(?:e|ego)", "firmware"),
+    (r"wskaznik(?:a)? sieci|diod(?:a|y|e) sieciow(?:a|ej|e)", "network led"),
+    (r"lokaln(?:y|a|e|ej|ego|ym|ych)", "local"),
+    (r"przesunieci(?:e|a|u)|korekt(?:a|y|e|cie)|kalibracj(?:a|i|e)", "calibration"),
+    (r"dokladnosc(?:i)?", "accuracy"),
+    (r"temperatur(?:a|y|e|ze)", "temperature"),
+    (r"wilgotnosc(?:i)?", "humidity"),
+    (r"cisnieni(?:e|a|u)", "pressure"),
+    (r"jasnosc(?:i)?", "brightness"),
+    (r"napieci(?:e|a|u)", "voltage"),
+    (r"energi(?:a|i|e)", "energy"),
+    (r"czestotliwosc(?:i)?", "frequency"),
+    (r"bateri(?:a|i|e)|akumulator(?:a|y|ow|em)?", "battery"),
+    (r"przelacznik(?:a|i|ow|iem)?|wlacznik(?:a|i|ow|iem)?", "switch"),
+    (r"przycisk(?:u|i|ow|iem)?", "button"),
+    (r"wartosc(?:i)?", "value"),
+    (r"pozycj(?:a|i|e)", "position"),
+    (r"predkosc(?:i)?", "speed"),
+    (r"obecnosc(?:i)?", "presence"),
+    (r"zajetosc(?:i)?", "occupancy"),
+    (r"otwarci(?:e|a|u)", "opening"),
+    (r"zalani(?:e|a|u)", "moisture"),
+    (r"sygnal(?:u|y|ow|em)?", "signal"),
+    (r"dzis(?:iaj|iejsz(?:y|a|e|ego|ej))?", "today"),
+    (r"wczoraj(?:sz(?:y|a|e|ego|ej))?", "yesterday"),
+    (r"miesiac(?:a|u)?|miesieczn(?:y|a|e|ego|ej)", "month"),
+    (r"zidentyfikuj|identyfikacj(?:a|i|e)", "identify"),
+    (r"czujnik(?:a|i|ow|iem|u)?", ""),
+    # names other integrations give the same thing
+    (r"network indicator", "network led"),
+    (r"link quality", "link quality"),
+    (r"(?:cumulative|accumulated) energy|energy total", "total energy"),
+)
+_PHRASES = tuple((re.compile(rf"\b(?:{p})\b"), e) for p, e in _PL)
+# Short words that are something else in other languages ("moc", "dym"): only as the whole name.
+_WHOLE = {"moc": "power", "mocy": "power", "dym": "smoke", "dymu": "smoke", "ruch": "motion", "ruchu": "motion",
+          "czas": "time", "czasu": "time", "prad": "current", "pradu": "current"}
 
 
 def match(old: list[er.RegistryEntry], new: list[er.RegistryEntry]) -> dict[str, str | None]:
@@ -215,10 +270,24 @@ def _alike(a: str, b: str) -> float:
     return max(overlap, spelling if spelling >= 0.8 else 0.0)
 
 
+def _plain(text: str | None) -> str:
+    """Lower case without accents, words split by single spaces: "Wilgotność" -> "wilgotnosc", "Fugtighed" stays."""
+    t = (text or "").casefold().translate(_LETTERS)
+    t = "".join(c for c in unicodedata.normalize("NFKD", t) if not unicodedata.combining(c))
+    return " ".join(re.split(r"[^a-z0-9]+", t)).strip()
+
+
 def _words(text: str | None) -> list[str]:
+    t = _plain(text)
+    # A short word that means something else in another language only counts as the whole name ("Moc" -> power)
+    bare = re.sub(r"\b(?:czujnik\w*|sensor)\b", " ", t).split()
+    if len(bare) == 1 and bare[0] in _WHOLE:
+        return [_WHOLE[bare[0]]]
+    for pattern, english in _PHRASES:
+        t = pattern.sub(f" {english} ", t)
     words = []
-    for word in re.split(r"[^a-z0-9æøå]+", (text or "").lower().replace("æ", "ae").replace("ø", "o").replace("å", "a")):
-        if not word or word.isdigit() or re.fullmatch(r"0x[0-9a-f]+|[0-9a-f]{2}", word):
+    for word in t.split():
+        if word.isdigit() or re.fullmatch(r"0x[0-9a-f]+|[0-9a-f]{2}", word):
             continue
         words += _SYNONYMS.get(word, word).split()
     return words

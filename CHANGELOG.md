@@ -6,6 +6,10 @@ Like it? A coffee helps me keep making it – thank you! ☕
 
 Newest first. Each version lists what changed since the one before.
 
+## 1.18.0 – 2026-12-13
+
+- Better matching of entity names in other languages: accents fall away (ł, ą, ü, ß …), and Polish names are understood – "Wilgotność" pairs with "Humidity", "Natężenie oświetlenia" with "Illuminance". Short words like "moc" only count as the whole name, so they can't clash with other languages (#8, thanks @baseciq)
+
 ## 1.17.2 – 2026-12-13
 
 - Plan first: preview, move, undo and remove failed with "expected str at 'id'" – the plan's device id now goes in its own field, not in Home Assistant's websocket request id (#6, thanks @baseciq)
