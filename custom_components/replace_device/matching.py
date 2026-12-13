@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from difflib import SequenceMatcher
 import re
+import unicodedata
 
 from homeassistant.helpers import entity_registry as er
 
@@ -23,6 +24,9 @@ UNSURE_MARGIN = 1.0
 
 # The same thing called differently by integrations and languages.
 _SYNONYMS = {
+
+    # Danish
+
     "lokal": "local",
     "offset": "calibration",
     "forskydning": "calibration",
@@ -36,11 +40,108 @@ _SYNONYMS = {
     "temperatur": "temperature",
     "kontakt": "switch",
     "bornesikring": "child lock",
+
+    # Generic naming equivalents
     "input": "value",
     "sensor": "",
     "zigbee2mqtt": "",
+
 }
 
+# Language and integration-specific naming equivalents.
+# Rules are applied sequentially to normalized text.
+# Multi-word expressions must precede individual word rules
+# to prevent partial replacements from breaking phrase matching.
+
+_REGEX_SYNONYMS = (
+    # Polish phrases
+    (r"wskaznik(?:a)? jakosci polaczenia", "link quality"),
+    (r"energi(?:a|i|e) calkowit(?:a|ej|e)", "total energy"),
+    (r"calkowit(?:a|ej|e) energi(?:a|i|e)", "total energy"),
+    (r"energi(?:a|i|e) skumulowan(?:a|ej|e)", "total energy"),
+    (r"skumulowan(?:a|ej|e) energi(?:a|i|e)", "total energy"),
+
+    (r"natezeni(?:e|a|u) oswietleni(?:a|e|u)", "illuminance"),
+    (r"natezeni(?:e|a|u) pradu", "current"),
+    (r"blokad(?:a|y|e) rodzicielsk(?:a|iej)", "child lock"),
+    (r"ochron(?:a|y|e) przeciwzamrozeniow(?:a|ej)", "frost protection"),
+    (r"sum(?:a|y|e) dostarczonej energii", "total energy"),
+    (r"stan(?:u)? naladowania", "battery level"),
+    (r"jakosc(?:i)? polaczenia", "link quality"),
+
+    # Calibration
+    (r"lokaln(?:y|a|e|ej|ego|ym|ych)", "local"),
+    (r"przesunieci(?:e|a|u)", "calibration"),
+    (r"korekt(?:a|y|e|cie)", "calibration"),
+    (r"kalibracj(?:a|i|e)", "calibration"),
+    (r"dokladnosc(?:i)?", "accuracy"),
+
+    # Environment
+    (r"temperatur(?:a|y|e|ze)", "temperature"),
+    (r"wilgotnosc(?:i)?", "humidity"),
+    (r"cisnieni(?:e|a|u)", "pressure"),
+    (r"jasnosc(?:i)?", "brightness"),
+
+    # Electrical measurements
+    (r"napieci(?:e|a|u)", "voltage"),
+    (r"prad(?:u|em|zie)?", "current"),
+    (r"moc(?:y)?", "power"),
+    (r"energi(?:a|i|e)", "energy"),
+    (r"czestotliwosc(?:i)?", "frequency"),
+
+    # Battery
+    (r"bateri(?:a|i|e)", "battery"),
+    (r"akumulator(?:a|y|ow|em)?", "battery"),
+
+    # Controls
+    (r"przelacznik(?:a|i|ow|iem)?", "switch"),
+    (r"wlacznik(?:a|i|ow|iem)?", "switch"),
+    (r"przycisk(?:u|i|ow|iem)?", "button"),
+    (r"wartosc(?:i)?", "value"),
+    (r"pozycj(?:a|i|e)", "position"),
+    (r"predkosc(?:i)?", "speed"),
+
+    # Detection
+    (r"ruch(?:u|em)?", "motion"),
+    (r"obecnosc(?:i)?", "presence"),
+    (r"zajetosc(?:i)?", "occupancy"),
+    (r"otwarci(?:e|a|u)", "opening"),
+    (r"zalani(?:e|a|u)", "moisture"),
+    (r"dym(?:u|em)?", "smoke"),
+
+    # Connectivity
+    (r"sygnal(?:u|y|ow|em)?", "signal"),
+    (r"polaczeni(?:e|a|u)", "link"),
+    (r"jakosc(?:i)?", "quality"),
+
+    # Time and periods
+    (r"czas(?:u|em)?", "time"),
+    (r"dzis(?:iaj|iejsz(?:y|a|e|ego|ej))?", "today"),
+    (r"wczoraj(?:sz(?:y|a|e|ego|ej))?", "yesterday"),
+    (r"miesiac(?:a|u)?", "month"),
+    (r"miesieczn(?:y|a|e|ego|ej)", "month"),
+
+    # Identification and diagnostics
+    (r"zidentyfikuj|identyfikacj(?:a|i|e)", "identify"),
+    (r"oprogramowani(?:e|a) sprzetow(?:e|ego)", "firmware"),
+    (r"wskaznik(?:a)? sieci", "network led"),
+    (r"diod(?:a|y|e) sieciow(?:a|ej|e)", "network led"),
+
+    # Integration specific naming differences
+    (r"network (?:indicator|led)", "network led"),
+    (r"linkquality|link quality|lqi", "link quality"),
+    (r"(?:cumulative|accumulated) energy", "total energy"),
+    (r"energy total", "total energy"),
+
+    # Generic words to ignore
+    (r"czujnik(?:a|i|ow|iem|u)?", ""),
+
+)
+
+_COMPILED_SYNONYMS = tuple(
+    (re.compile(rf"\b(?:{pattern})\b"), replacement)
+    for pattern, replacement in _REGEX_SYNONYMS
+)
 
 def match(old: list[er.RegistryEntry], new: list[er.RegistryEntry]) -> dict[str, str | None]:
     """Old entity_id -> new entity_id (or None). Best pairs first, each entity used once."""
@@ -216,13 +317,32 @@ def _alike(a: str, b: str) -> float:
 
 
 def _words(text: str | None) -> list[str]:
+    text = unicodedata.normalize("NFC", (text or "").casefold())
+    text = text.translate(str.maketrans({
+        "æ": "ae",
+        "ø": "o",
+        "ł": "l",
+    }))
+    text = unicodedata.normalize("NFKD", text)
+    text = "".join(c for c in text if not unicodedata.combining(c))
+
+    # Normalize separators before matching phrases.
+    text = re.sub(r"[^a-z0-9]+", " ", text)
+
+    # Apply regular expression synonyms.
+    for pattern, replacement in _COMPILED_SYNONYMS:
+        text = pattern.sub(replacement, text)
+
+    # Apply exact synonyms and ignore irrelevant tokens.
     words = []
-    for word in re.split(r"[^a-z0-9æøå]+", (text or "").lower().replace("æ", "ae").replace("ø", "o").replace("å", "a")):
-        if not word or word.isdigit() or re.fullmatch(r"0x[0-9a-f]+|[0-9a-f]{2}", word):
+    for word in text.split():
+        if word.isdigit() or re.fullmatch(
+            r"0x[0-9a-f]+|[0-9a-f]{2}", word
+        ):
             continue
         words += _SYNONYMS.get(word, word).split()
-    return words
 
+    return words
 
 def _feature(unique_id: str | None) -> str:
     """The feature inside a unique ID: "0x0ceff6…_frost_protection_temperature_zigbee2mqtt_sensor" -> frost …"""
