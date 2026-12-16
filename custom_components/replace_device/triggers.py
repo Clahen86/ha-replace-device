@@ -314,8 +314,9 @@ def _places(config_dir: str, ids: dict[str, str] | None) -> list[_Place]:
     def read(path: str) -> Any:
         try:
             return _load(path, ids)
-        except Exception:  # noqa: BLE001 - e.g. !secret: don't rewrite what we can't read back
-            _LOGGER.warning("Could not read %s; its device triggers were not translated", path, exc_info=True)
+        except Exception as err:  # noqa: BLE001 - e.g. !secret: don't rewrite what we can't read back
+            # The user's own YAML (a !secret, a typo): skipped and said so - not a fault of ours to report (#233)
+            _LOGGER.warning("Could not read %s; its device triggers were not translated: %s", path, err)
             return None
 
     automations = read(os.path.join(config_dir, AUTOMATIONS_FILE))

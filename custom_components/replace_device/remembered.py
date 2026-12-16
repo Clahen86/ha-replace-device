@@ -12,7 +12,10 @@ from typing import Any
 
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr, entity_registry as er
-from homeassistant.helpers.typing import UNDEFINED
+try:  # Home Assistant 2026.12+: UNDEFINED and UndefinedType are deprecated, gone in 2027.12 (#9)
+    from homeassistant.helpers.typing import Undefined as _UNSET
+except ImportError:  # older Home Assistant
+    from homeassistant.helpers.typing import UNDEFINED as _UNSET
 
 
 class Remembered:
@@ -32,9 +35,9 @@ class Remembered:
         self.aliases = list(deleted.aliases)
         self.categories = dict(deleted.categories)
         self.device_class = deleted.device_class
-        self.hidden_by = None if deleted.hidden_by is UNDEFINED else deleted.hidden_by
-        self.options: dict[str, Any] = {} if deleted.options is UNDEFINED else dict(deleted.options)
-        self.disabled_by = None if deleted.disabled_by is UNDEFINED else deleted.disabled_by
+        self.hidden_by = None if deleted.hidden_by is _UNSET else deleted.hidden_by
+        self.options: dict[str, Any] = {} if deleted.options is _UNSET else dict(deleted.options)
+        self.disabled_by = None if deleted.disabled_by is _UNSET else deleted.disabled_by
         # Not kept for deleted entities.
         self.original_name = self.original_device_class = self.original_icon = None
         self.translation_key = self.unit_of_measurement = self.entity_category = self.capabilities = None

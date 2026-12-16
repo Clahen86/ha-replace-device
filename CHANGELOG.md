@@ -6,6 +6,11 @@ Like it? A coffee helps me keep making it – thank you! ☕
 
 Newest first. Each version lists what changed since the one before.
 
+## 1.18.1 – 2026-12-16
+
+- No more error reports when one of your YAML files can't be read (for example one with !secret): it is skipped and logged as a warning, as before, but no longer reported as a fault in Replace Device (#232, #233)
+- Uses Home Assistant's new Undefined instead of the deprecated UNDEFINED, so the warning about its removal in 2027.12 is gone. Older Home Assistant versions still work (#9, thanks @ANTOSHO)
+
 ## 1.18.0 – 2026-12-13
 
 - Better matching of entity names in other languages: accents fall away (ł, ą, ü, ß …), and Polish names are understood – "Wilgotność" pairs with "Humidity", "Natężenie oświetlenia" with "Illuminance". Short words like "moc" only count as the whole name, so they can't clash with other languages (#8, thanks @baseciq)
