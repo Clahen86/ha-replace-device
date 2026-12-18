@@ -6,6 +6,9 @@ Like it? A coffee helps me keep making it – thank you! ☕
 
 Newest first. Each version lists what changed since the one before.
 
+## 1.18.2 – 2026-12-18
+- Bugfix
+
 ## 1.18.1 – 2026-12-16
 
 - No more error reports when one of your YAML files can't be read (for example one with !secret): it is skipped and logged as a warning, as before, but no longer reported as a fault in Replace Device (#232, #233)
