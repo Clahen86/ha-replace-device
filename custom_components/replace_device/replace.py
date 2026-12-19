@@ -81,8 +81,11 @@ def async_plan(
     if not old_entities:
         old_entities = remembered(hass, old)
     new_entities = er.async_entries_for_device(entities, new_id, include_disabled_entities=True)
+    from . import shared
+
     plan = Plan(
-        old, new, old_entities, new_entities, mapping if mapping is not None else match(old_entities, new_entities)
+        old, new, old_entities, new_entities,
+        mapping if mapping is not None else match(old_entities, new_entities, shared.hints(hass, old, new)),
     )
     plan.uses_device = _users_of_device(hass, old_id)
     plan.unsure = unsure(old_entities, new_entities, plan.mapping) if mapping is None else []

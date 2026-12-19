@@ -10,16 +10,22 @@ When a device with the same hardware id shows up again - in any integration - an
 one tap gives the new entities the old entity IDs (so automations, dashboards and history go on), the old names, icons
 and areas, gives the device its old name and area, and points what used the old device id at the new one. Undo gives
 the new entities their own IDs back. A device that is still there is replaced the usual way instead.
+
+Passports: every device is also written down by itself - every night, and again when it or one of its entities is
+changed. A device that died and was deleted before anyone thought of "Plan first" keeps its passport for 90 days:
+pick the new device (any make, any integration) and it gets the old one's IDs, names, area and what used it.
 """
 
 from __future__ import annotations
 
+from datetime import timedelta
 import time
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any
 
-from homeassistant.core import HomeAssistant
+from homeassistant.core import CALLBACK_TYPE, Event, HomeAssistant, callback
 from homeassistant.helpers import device_registry as dr, entity_registry as er
+from homeassistant.helpers.event import async_call_later, async_track_time_change
 from homeassistant.helpers.storage import Store
 
 from .const import DOMAIN
@@ -38,15 +44,113 @@ def _integration(hass: HomeAssistant, device: dr.DeviceEntry) -> str | None:
     return entry.domain if entry else None
 
 
+PASSPORT_KEEP_S = 90 * 86400  # a deleted device's passport is kept this long
+PASSPORT_SHOW_S = 30 * 86400  # and offered on the start page this long
+
+
 class PlanFirst:
     def __init__(self, hass: HomeAssistant) -> None:
         self.hass = hass
         self.store: Store = Store(hass, 1, f"{DOMAIN}.plan_first")
-        self.data: dict[str, Any] = {"devices": {}}
+        self.data: dict[str, Any] = {"devices": {}, "auto": {}}
+        self._dirty: set[str] = set()
+        self._later: CALLBACK_TYPE | None = None
 
     async def async_load(self) -> None:
         self.data = await self.store.async_load() or {"devices": {}}
         self.data.setdefault("devices", {})
+        self.data.setdefault("auto", {})
+
+    # ---------- passports: every device, by itself ----------
+
+    @staticmethod
+    def _passportable(device: dr.DeviceEntry) -> bool:
+        return device.entry_type is None and bool(device.config_entries) and DOMAIN not in {i[0] for i in device.identifiers}
+
+    @callback
+    def async_passports(self, _now: Any = None) -> None:
+        """Every device written down; one that is gone keeps the last one (90 days)."""
+        reg, ereg = dr.async_get(self.hass), er.async_get(self.hass)
+        now, auto = time.time(), self.data["auto"]
+        for dev in reg.devices.values():
+            if self._passportable(dev) and er.async_entries_for_device(ereg, dev.id):
+                old = auto.get(dev.id) or {}
+                if not old.get("applied"):
+                    auto[dev.id] = self.snapshot(dev)
+        for did, snap in list(auto.items()):
+            if reg.async_get(did) is None:
+                snap.setdefault("gone", now)
+                if now - snap["gone"] > PASSPORT_KEEP_S:
+                    auto.pop(did)
+        self._save()
+
+    @callback
+    def _changed(self, event: Event) -> None:
+        """A device or one of its entities was changed: its passport again soon (a minute, several changes at once)."""
+        data = event.data
+        did = data.get("device_id")
+        if did is None and (eid := data.get("entity_id")):
+            e = er.async_get(self.hass).async_get(eid)
+            did = e.device_id if e else None
+        if data.get("action") == "remove" and event.event_type == dr.EVENT_DEVICE_REGISTRY_UPDATED:
+            if did in self.data["auto"]:
+                self.data["auto"][did].setdefault("gone", time.time())
+                self._save()
+            return
+        if did:
+            self._dirty.add(did)
+            if self._later is None:
+                self._later = async_call_later(self.hass, 60, self._refresh)
+
+    @callback
+    def _refresh(self, _now: Any = None) -> None:
+        self._later = None
+        reg, ereg = dr.async_get(self.hass), er.async_get(self.hass)
+        for did in self._dirty:
+            dev = reg.async_get(did)
+            if dev and self._passportable(dev) and er.async_entries_for_device(ereg, did) and not (self.data["auto"].get(did) or {}).get("applied"):
+                self.data["auto"][did] = self.snapshot(dev)
+        self._dirty.clear()
+        self._save()
+
+    @callback
+    def async_start(self) -> CALLBACK_TYPE:
+        unsubs = [
+            async_track_time_change(self.hass, self.async_passports, hour=3, minute=17, second=0),
+            async_call_later(self.hass, timedelta(minutes=5), self.async_passports),
+            self.hass.bus.async_listen(dr.EVENT_DEVICE_REGISTRY_UPDATED, self._changed),
+            self.hass.bus.async_listen(er.EVENT_ENTITY_REGISTRY_UPDATED, self._changed),
+        ]
+
+        @callback
+        def stop() -> None:
+            for u in unsubs:
+                u()
+            if self._later:
+                self._later()
+
+        return stop
+
+    def _snap(self, snap_id: str) -> tuple[dict[str, Any] | None, bool]:
+        """A written-down device: from Plan first, or a passport (True)."""
+        if snap_id in self.data["devices"]:
+            return self.data["devices"][snap_id], False
+        return self.data["auto"].get(snap_id), True
+
+    def candidates(self, snap: dict[str, Any]) -> list[dict[str, str]]:
+        """Devices that may be the new one: added after the old one was gone, the same model or room first."""
+        reg = dr.async_get(self.hass)
+        gone = snap.get("gone") or time.time()
+        out = []
+        for dev in reg.devices.values():
+            if not self._passportable(dev) or dev.id in self.data["devices"]:
+                continue
+            created = dev.created_at.timestamp() if getattr(dev, "created_at", None) else 0
+            if created < gone - 7 * 86400:
+                continue
+            rank = (dev.model != snap.get("model"), dev.area_id != snap.get("area_id"), -created)
+            out.append((rank, {"id": dev.id, "name": dev.name_by_user or dev.name or "", "model": dev.model or ""}))
+        return [x for _, x in sorted(out, key=lambda r: r[0])][:15]
 
     def _save(self) -> None:
         self.store.async_delay_save(lambda: self.data, 1)
@@ -85,6 +189,7 @@ class PlanFirst:
 
     def remove(self, snap_id: str) -> None:
         self.data["devices"].pop(snap_id, None)
+        self.data["auto"].pop(snap_id, None)
         self._save()
 
     # ---------- found again ----------
@@ -115,7 +220,21 @@ class PlanFirst:
                 else:
                     item["status"] = "waiting"
             out.append(item)
-        out.sort(key=lambda x: ({"ready": 0, "waiting": 1, "still_here": 2, "moved": 3}[x["status"]], x["name"].lower()))
+        now = time.time()
+        for sid, snap in self.data["auto"].items():
+            if sid in self.data["devices"] or not (snap.get("gone") or snap.get("applied")):
+                continue
+            item = {"id": sid, "name": snap["name"], "model": snap.get("model"), "entities": len(snap["entities"]),
+                    "taken": snap.get("taken"), "gone_at": snap.get("gone"), "passport": True,
+                    "applied": snap.get("applied") is not None}
+            if snap.get("applied"):
+                item |= {"status": "moved", "new_id": snap["applied"]["new_id"]}
+            elif reg.async_get(sid) is not None:
+                continue
+            else:
+                item |= {"status": "gone", "recent": now - snap["gone"] < PASSPORT_SHOW_S, "candidates": self.candidates(snap)}
+            out.append(item)
+        out.sort(key=lambda x: ({"ready": 0, "gone": 1, "waiting": 2, "still_here": 3, "moved": 4}[x["status"]], x["name"].lower()))
         return out
 
     def _mapping(self, snap: dict[str, Any], new: dr.DeviceEntry) -> tuple[list[Any], dict[str, str]]:
@@ -128,7 +247,7 @@ class PlanFirst:
         device is used (automations, scripts) - the same review as a normal replacement, from the written-down copy."""
         from .replace import _users_of_ids
 
-        snap = self.data["devices"].get(snap_id)
+        snap, _ = self._snap(snap_id)
         new = dr.async_get(self.hass).async_get(new_id)
         if snap is None or new is None:
             raise ValueError("not_found")
@@ -163,7 +282,7 @@ class PlanFirst:
         """The written-down device's names, IDs and place given to the new device."""
         from .replace import _settings
 
-        snap = self.data["devices"].get(snap_id)
+        snap, passport = self._snap(snap_id)
         dreg, ereg = dr.async_get(self.hass), er.async_get(self.hass)
         new = dreg.async_get(new_id)
         if snap is None or new is None:
@@ -172,8 +291,8 @@ class PlanFirst:
             raise ValueError("already")  # undo first: the first move's undo is kept
         if dreg.async_get(snap_id) is not None:
             raise ValueError("still_here")  # the old device is there: the usual replacement does it better
-        if not set(snap["keys"]) & hardware_keys(new):
-            raise ValueError("not_same")
+        if not passport and not set(snap["keys"]) & hardware_keys(new):
+            raise ValueError("not_same")  # (a passport goes to the device the user picked: another make is fine)
         olds, mapping = self._mapping(snap, new)
         ids = self._ids(snap, new, mapping)  # before the new entities take the old IDs (looked up by their own)
         renamed, kept, skipped = [], [], []
@@ -235,7 +354,7 @@ class PlanFirst:
 
     async def async_undo(self, replacer: Replacer | None, snap_id: str) -> bool:
         """The new entities get their own IDs and names back; the device its own name and area."""
-        snap = self.data["devices"].get(snap_id)
+        snap, _ = self._snap(snap_id)
         if not snap or not snap.get("applied"):
             return False
         a = snap["applied"]

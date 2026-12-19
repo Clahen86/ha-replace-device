@@ -6,6 +6,12 @@ Like it? A coffee helps me keep making it – thank you! ☕
 
 Newest first. Each version lists what changed since the one before.
 
+## 1.19.0 – 2026-12-19
+- A passport for every device: written down every night and when it changes. A device that died and was deleted keeps it for 90 days - pick the new device (any make) and it gets the old IDs, names, area and what used it
+- Learned from other homes: with "send anonymously" on, the entity pairs used between two models are shared (no names or IDs) and used first next time somebody replaces the same models
+- Copy a device's setup now sets the device's own settings (sensitivity, LED, timeout …) on the new one too, when it's the same model
+- The small "Support" line is now at the bottom of the start page instead of under Help
+
 ## 1.18.2 – 2026-12-18
 - Bugfix
 

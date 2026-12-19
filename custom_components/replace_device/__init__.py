@@ -49,6 +49,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ReplaceDeviceConfigEntry
     replacer.plan_first = PlanFirst(hass)  # devices written down before they are reset (plan_first.py)
     await replacer.plan_first.async_load()
     entry.runtime_data = replacer
+    entry.async_on_unload(replacer.plan_first.async_start())  # a passport for every device (plan_first.py)
     entry.async_on_unload(suggest.async_watch(hass))
     entry.async_on_unload(watch.async_watch(hass, replacer))
     entry.async_on_unload(replacer.async_stop)

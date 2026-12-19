@@ -56,6 +56,10 @@ The preview lists what it can't fix by itself, so nothing comes as a surprise:
 
 Pair a new device of the same make and model while an old one has been dead for an hour, and a repair shows up: **"New Aqara WSDCGQ11LM found – replace Kitchen?"**. Tap **Fix**, check the preview, done.
 
+### A passport for every device
+
+Every device is written down by itself – every night, and again when you change it: its entity IDs, names, icons, area, labels and voice aliases. A device that died and was **deleted** before you thought of replacing it keeps its passport for 90 days. It shows up under **Plan first** as *"Deleted … – pick the new device"*: pick the new one (any make, any integration), check the review, and it gets the old IDs, names, area and what used the old device.
+
 ### Plan first
 
 Moving to another integration where the old devices disappear before the new ones show up (one coordinator, or removing the old integration)? Tap **Plan first** and write the devices down while they are still here. Then reset and pair them in the new integration one by one, whenever it suits you. Each one that shows up again – found by its Zigbee address, MAC or serial number – gets its old entity IDs, names, icons, area and history back with one tap. **Undo** gives it its own back.
@@ -67,6 +71,10 @@ Moving to another integration where the old devices disappear before the new one
 Moving from **ZHA to Zigbee2MQTT** (or any integration to another)? Pair the devices in the new integration, then tap **Move many devices** in the panel and pick *from* and *to*. Every device found in both is paired by what doesn't change: the **Zigbee address** (IEEE), the **serial number** (Matter) or the **MAC address** (Wi-Fi). Names don't matter. Untick the ones to leave, and move them all with one tap.
 
 <p><img src="docs/panel-tools.png" alt="Tools: activity and undo, checks, rename, statistics, clean-up and more – bulk moves are under More tools" width="300"></p>
+
+### Learned from other homes
+
+When you turn on *Send anonymously* under 🛟, a replacement tells which entity of the old model became which entity of the new one – only the models and each entity's kind as the integration names it (e.g. `sensor|analog_input|` → `sensor|temperature_probe|`), never entity IDs, names or rooms. A pair two homes agree on is used first the next time somebody replaces the same old model with the same new one, so hard matches are right the first time without AI.
 
 ### Optional AI help
 
@@ -113,7 +121,7 @@ Moved two sensors between rooms? **Swap two devices** gives each one the other's
 
 ### Copy a device's setup
 
-Bought a second motion sensor for the bedroom? **Copy a device's setup** makes the automations and scripts of the one you have again for the new one: its own entities, and the room's lights and the like, where the new room has exactly one of the same kind. You see each copy first and pick which. A copy that still uses something in the other room says so. **Undo** removes the copies.
+Bought a second motion sensor for the bedroom? **Copy a device's setup** makes the automations and scripts of the one you have again for the new one: its own entities, and the room's lights and the like, where the new room has exactly one of the same kind. You see each copy first and pick which. A copy that still uses something in the other room says so. **Undo** removes the copies. The device's own settings (sensitivity, LED, timeout …) are set the same on the new one too, when it's the same model.
 
 ### A new phone
 
@@ -198,6 +206,14 @@ Forhåndsvisningen viser det, den ikke selv kan rette, så intet kommer bag på 
 
 Parrer du en ny enhed af samme mærke og model, mens en gammel har været død i en time, kommer der en reparation: **"Ny Aqara WSDCGQ11LM fundet – skal den erstatte Køkken?"**. Tryk **Ret**, se forhåndsvisningen, og så er det klaret.
 
+### Et pas for hver enhed
+
+Hver enhed skrives ned af sig selv – hver nat, og igen når du ændrer den. En enhed, der døde og blev **slettet**, før du nåede at udskifte den, beholder sit pas i 90 dage. Den står under **Plan først** som *"Slettet … – vælg den nye enhed"*: vælg den nye (alle mærker og integrationer), tjek gennemgangen, og den får de gamle id'er, navne, område og det, der brugte den gamle.
+
+### Lært af andre hjem
+
+Slår du *Send anonymt* til under 🛟, fortæller en udskiftning, hvilken entitet på den gamle model der blev til hvilken på den nye – kun modellerne og entitetens slags, aldrig id'er, navne eller rum. Par, som to hjem er enige om, bruges først næste gang nogen udskifter samme to modeller.
+
 ### Plan først
 
 Skifter du til en anden integration, hvor de gamle enheder forsvinder, før de nye dukker op (én koordinator, eller den gamle integration fjernes)? Tryk på **Plan først**, og skriv enhederne ned, mens de er her. Nulstil og par dem så i den nye integration én ad gangen, når det passer dig. Hver enhed, der dukker op igen – fundet på sin Zigbee-adresse, MAC eller serienummer – får sine gamle entity-id'er, navne, ikoner, område og historik tilbage med ét tryk. **Fortryd** giver den sine egne tilbage.
@@ -251,7 +267,7 @@ Har du flyttet to sensorer mellem to rum? **Byt to enheder** giver hver af dem d
 
 ### Kopiér en enheds opsætning
 
-Har du købt en ekstra bevægelsessensor til soveværelset? **Kopiér en enheds opsætning** laver automatiseringerne og scripts fra den, du har, igen til den nye: med dens egne entiteter og med rummets lamper og lignende, hvis det nye rum har præcis én af samme slags. Du ser hver kopi først og vælger selv hvilke. En kopi, der stadig bruger noget i det andet rum, siger det. **Fortryd** fjerner kopierne.
+Har du købt en ekstra bevægelsessensor til soveværelset? **Kopiér en enheds opsætning** laver automatiseringerne og scripts fra den, du har, igen til den nye: med dens egne entiteter og med rummets lamper og lignende, hvis det nye rum har præcis én af samme slags. Du ser hver kopi først og vælger selv hvilke. En kopi, der stadig bruger noget i det andet rum, siger det. **Fortryd** fjerner kopierne. Enhedens egne indstillinger (følsomhed, LED, timeout …) sættes også ens på den nye, når det er samme model.
 
 ### En ny telefon
 

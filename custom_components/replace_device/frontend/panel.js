@@ -251,12 +251,12 @@ const TEXT = {
     groupTag: "Group",
     renameStart: "Rename a device or group",
     swapStart: "Swap two devices",
-    pfStart: "Plan first", pfTitle: "Plan first: write your devices down", pfIntro: "Moving to another integration, where the old devices disappear before the new ones show up? Write them down first, while they are still here. Then reset and pair them in the new integration one by one, whenever it suits you – each one that shows up again gets its old name, area, entity IDs and history back with one tap.", pfFrom: "Devices from", pfSave: "Write down {n} device(s)", pfSaved: "{n} device(s) written down.", pfNone: "Nothing written down yet.", pfReady: "Ready – found again as {name}", pfWaiting: "Waiting – pair it in the new integration", pfStill: "Still here – it can be replaced the usual way", pfMoved: "Moved", pfMove: "Move now", pfUndo: "Undo", pfRemove: "Remove from the plan", pfDone: "{name}: {n} entities got their old IDs back.", pfHome: "Your plan: {r} ready to move, {w} waiting", pfList: "Written down",
+    pfStart: "Plan first", pfTitle: "Plan first: write your devices down", pfIntro: "Moving to another integration, where the old devices disappear before the new ones show up? Write them down first, while they are still here. Then reset and pair them in the new integration one by one, whenever it suits you – each one that shows up again gets its old name, area, entity IDs and history back with one tap.", pfFrom: "Devices from", pfSave: "Write down {n} device(s)", pfSaved: "{n} device(s) written down.", pfNone: "Nothing written down yet.", pfReady: "Ready – found again as {name}", pfWaiting: "Waiting – pair it in the new integration", pfStill: "Still here – it can be replaced the usual way", pfMoved: "Moved", pfMove: "Move now", pfUndo: "Undo", pfRemove: "Remove from the plan", pfDone: "{name}: {n} entities got their old IDs back.", pfHome: "Your plan: {r} ready to move, {w} waiting", pfList: "Written down", pfGone: "Deleted {date} – its passport is kept. Pick the new device:", pfGive: "Give it to the new one", pfGoneNotice: "{n} deleted device(s) can be given to a new one", pfPick: "Pick…",
     phoneStart: "A new phone", dryPlain: "{m} entities keep their IDs, {u} automations, scripts and dashboards are updated, {b} buttons are translated.", dryPlainOk: "Nothing to do by hand.", dryPlainCheck: "{c} to check by hand – see below.", checkTitle: "Check that it works", checkPress: "Press a button on the new device (or wake it), so it reports in.", checkWorks: "See that {name} shows a value or reacts.", checkEnergy: "The Energy dashboard is right after the next whole hour.", checkPhone: "Send a test message to the new phone.", checkUndo: "Undo puts names, IDs and references back. A removed old device has to be paired again first.",
     copyStart: "Copy a device's setup",
     swapPickA: "Pick the first device",
     swapPickB: "Swap with …",
-    copyPickSrc: "Copy the setup of …",
+    copySettings: "The device's own settings ({n}): {list}", copyPickSrc: "Copy the setup of …",
     copyPickDst: "… to the new device",
     swapFirst: "First device",
     copyFrom: "Copy from",
@@ -600,12 +600,12 @@ const TEXT = {
     groupTag: "Gruppe",
     renameStart: "Omdøb en enhed eller gruppe",
     swapStart: "Byt to enheder",
-    pfStart: "Plan først", pfTitle: "Plan først: skriv dine enheder ned", pfIntro: "Skifter du til en anden integration, hvor de gamle enheder forsvinder, før de nye dukker op? Skriv dem ned først, mens de er her. Nulstil og par dem så i den nye integration én ad gangen, når det passer dig – hver enhed, der dukker op igen, får sit gamle navn, område, entity-id'er og historik tilbage med ét tryk.", pfFrom: "Enheder fra", pfSave: "Skriv {n} enhed(er) ned", pfSaved: "{n} enhed(er) skrevet ned.", pfNone: "Intet skrevet ned endnu.", pfReady: "Klar – fundet igen som {name}", pfWaiting: "Venter – par den i den nye integration", pfStill: "Er her stadig – den kan udskiftes på den almindelige måde", pfMoved: "Flyttet", pfMove: "Flyt nu", pfUndo: "Fortryd", pfRemove: "Fjern fra planen", pfDone: "{name}: {n} entiteter fik deres gamle id'er tilbage.", pfHome: "Din plan: {r} klar til at flytte, {w} venter", pfList: "Skrevet ned",
+    pfStart: "Plan først", pfTitle: "Plan først: skriv dine enheder ned", pfIntro: "Skifter du til en anden integration, hvor de gamle enheder forsvinder, før de nye dukker op? Skriv dem ned først, mens de er her. Nulstil og par dem så i den nye integration én ad gangen, når det passer dig – hver enhed, der dukker op igen, får sit gamle navn, område, entity-id'er og historik tilbage med ét tryk.", pfFrom: "Enheder fra", pfSave: "Skriv {n} enhed(er) ned", pfSaved: "{n} enhed(er) skrevet ned.", pfNone: "Intet skrevet ned endnu.", pfReady: "Klar – fundet igen som {name}", pfWaiting: "Venter – par den i den nye integration", pfStill: "Er her stadig – den kan udskiftes på den almindelige måde", pfMoved: "Flyttet", pfMove: "Flyt nu", pfUndo: "Fortryd", pfRemove: "Fjern fra planen", pfDone: "{name}: {n} entiteter fik deres gamle id'er tilbage.", pfHome: "Din plan: {r} klar til at flytte, {w} venter", pfList: "Skrevet ned", pfGone: "Slettet {date} – dens pas er gemt. Vælg den nye enhed:", pfGive: "Giv den videre", pfGoneNotice: "{n} slettede enhed(er) kan gives videre til en ny", pfPick: "Vælg…",
     phoneStart: "Ny telefon", dryPlain: "{m} entiteter beholder deres id, {u} automatiseringer, scripts og dashboards rettes, {b} knapper oversættes.", dryPlainOk: "Intet at gøre i hånden.", dryPlainCheck: "{c} skal tjekkes i hånden – se nedenfor.", checkTitle: "Tjek at det virker", checkPress: "Tryk på en knap på den nye enhed (eller væk den), så den melder sig.", checkWorks: "Se at {name} viser en værdi eller reagerer.", checkEnergy: "Energi-oversigten passer efter næste hele time.", checkPhone: "Send en testbesked til den nye telefon.", checkUndo: "Fortryd sætter navne, id'er og referencer tilbage. En fjernet gammel enhed skal parres igen først.",
     copyStart: "Kopiér en enheds opsætning",
     swapPickA: "Vælg den første enhed",
     swapPickB: "Byt med …",
-    copyPickSrc: "Kopiér opsætningen fra …",
+    copySettings: "Enhedens egne indstillinger ({n}): {list}", copyPickSrc: "Kopiér opsætningen fra …",
     copyPickDst: "… til den nye enhed",
     swapFirst: "Første enhed",
     copyFrom: "Kopiér fra",
@@ -949,12 +949,12 @@ const TEXT = {
     groupTag: "Gruppe",
     renameStart: "Gerät oder Gruppe umbenennen",
     swapStart: "Zwei Geräte tauschen",
-    pfStart: "Erst planen", pfTitle: "Erst planen: Geräte aufschreiben", pfIntro: "Wechselst du zu einer anderen Integration, bei der die alten Geräte verschwinden, bevor die neuen auftauchen? Schreib sie zuerst auf, solange sie noch da sind. Dann setze sie zurück und kopple sie nacheinander in der neuen Integration, wann es dir passt – jedes Gerät, das wieder auftaucht, bekommt mit einem Tipp seinen alten Namen, Bereich, seine Entitäts-IDs und Historie zurück.", pfFrom: "Geräte aus", pfSave: "{n} Gerät(e) aufschreiben", pfSaved: "{n} Gerät(e) aufgeschrieben.", pfNone: "Noch nichts aufgeschrieben.", pfReady: "Bereit – wiedergefunden als {name}", pfWaiting: "Wartet – kopple es in der neuen Integration", pfStill: "Noch da – es kann normal ersetzt werden", pfMoved: "Umgezogen", pfMove: "Jetzt umziehen", pfUndo: "Rückgängig", pfRemove: "Aus dem Plan entfernen", pfDone: "{name}: {n} Entitäten haben ihre alten IDs zurück.", pfHome: "Dein Plan: {r} bereit, {w} warten", pfList: "Aufgeschrieben",
+    pfStart: "Erst planen", pfTitle: "Erst planen: Geräte aufschreiben", pfIntro: "Wechselst du zu einer anderen Integration, bei der die alten Geräte verschwinden, bevor die neuen auftauchen? Schreib sie zuerst auf, solange sie noch da sind. Dann setze sie zurück und kopple sie nacheinander in der neuen Integration, wann es dir passt – jedes Gerät, das wieder auftaucht, bekommt mit einem Tipp seinen alten Namen, Bereich, seine Entitäts-IDs und Historie zurück.", pfFrom: "Geräte aus", pfSave: "{n} Gerät(e) aufschreiben", pfSaved: "{n} Gerät(e) aufgeschrieben.", pfNone: "Noch nichts aufgeschrieben.", pfReady: "Bereit – wiedergefunden als {name}", pfWaiting: "Wartet – kopple es in der neuen Integration", pfStill: "Noch da – es kann normal ersetzt werden", pfMoved: "Umgezogen", pfMove: "Jetzt umziehen", pfUndo: "Rückgängig", pfRemove: "Aus dem Plan entfernen", pfDone: "{name}: {n} Entitäten haben ihre alten IDs zurück.", pfHome: "Dein Plan: {r} bereit, {w} warten", pfList: "Aufgeschrieben", pfGone: "Gelöscht am {date} – sein Pass ist gespeichert. Wähle das neue Gerät:", pfGive: "An das neue übergeben", pfGoneNotice: "{n} gelöschte(s) Gerät(e) können an ein neues übergeben werden", pfPick: "Wählen…",
     phoneStart: "Neues Handy", dryPlain: "{m} Entitäten behalten ihre IDs, {u} Automationen, Skripte und Dashboards werden angepasst, {b} Tasten werden übersetzt.", dryPlainOk: "Nichts von Hand zu tun.", dryPlainCheck: "{c} von Hand zu prüfen – siehe unten.", checkTitle: "Prüfen, ob es funktioniert", checkPress: "Drücke eine Taste am neuen Gerät (oder wecke es), damit es sich meldet.", checkWorks: "Sieh nach, ob {name} einen Wert zeigt oder reagiert.", checkEnergy: "Das Energie-Dashboard stimmt nach der nächsten vollen Stunde.", checkPhone: "Sende eine Testnachricht an das neue Handy.", checkUndo: "Rückgängig setzt Namen, IDs und Verweise zurück. Ein entferntes altes Gerät muss erst neu gekoppelt werden.",
     copyStart: "Einrichtung eines Geräts kopieren",
     swapPickA: "Erstes Gerät wählen",
     swapPickB: "Tauschen mit …",
-    copyPickSrc: "Einrichtung kopieren von …",
+    copySettings: "Die Einstellungen des Geräts ({n}): {list}", copyPickSrc: "Einrichtung kopieren von …",
     copyPickDst: "… zum neuen Gerät",
     swapFirst: "Erstes Gerät",
     copyFrom: "Kopieren von",
@@ -1298,12 +1298,12 @@ const TEXT = {
     groupTag: "Grupp",
     renameStart: "Byt namn på en enhet eller grupp",
     swapStart: "Byt plats på två enheter",
-    pfStart: "Planera först", pfTitle: "Planera först: skriv ner dina enheter", pfIntro: "Byter du till en annan integration där de gamla enheterna försvinner innan de nya dyker upp? Skriv ner dem först, medan de finns kvar. Återställ och para dem sedan i den nya integrationen en i taget, när det passar dig – varje enhet som dyker upp igen får tillbaka sitt gamla namn, område, entitets-id:n och historik med ett tryck.", pfFrom: "Enheter från", pfSave: "Skriv ner {n} enhet(er)", pfSaved: "{n} enhet(er) nerskrivna.", pfNone: "Inget nerskrivet än.", pfReady: "Klar – hittad igen som {name}", pfWaiting: "Väntar – para den i den nya integrationen", pfStill: "Finns kvar – den kan bytas ut på vanligt sätt", pfMoved: "Flyttad", pfMove: "Flytta nu", pfUndo: "Ångra", pfRemove: "Ta bort från planen", pfDone: "{name}: {n} entiteter fick tillbaka sina gamla id:n.", pfHome: "Din plan: {r} klara att flytta, {w} väntar", pfList: "Nerskrivna",
+    pfStart: "Planera först", pfTitle: "Planera först: skriv ner dina enheter", pfIntro: "Byter du till en annan integration där de gamla enheterna försvinner innan de nya dyker upp? Skriv ner dem först, medan de finns kvar. Återställ och para dem sedan i den nya integrationen en i taget, när det passar dig – varje enhet som dyker upp igen får tillbaka sitt gamla namn, område, entitets-id:n och historik med ett tryck.", pfFrom: "Enheter från", pfSave: "Skriv ner {n} enhet(er)", pfSaved: "{n} enhet(er) nerskrivna.", pfNone: "Inget nerskrivet än.", pfReady: "Klar – hittad igen som {name}", pfWaiting: "Väntar – para den i den nya integrationen", pfStill: "Finns kvar – den kan bytas ut på vanligt sätt", pfMoved: "Flyttad", pfMove: "Flytta nu", pfUndo: "Ångra", pfRemove: "Ta bort från planen", pfDone: "{name}: {n} entiteter fick tillbaka sina gamla id:n.", pfHome: "Din plan: {r} klara att flytta, {w} väntar", pfList: "Nerskrivna", pfGone: "Raderad {date} – dess pass är sparat. Välj den nya enheten:", pfGive: "Ge den vidare", pfGoneNotice: "{n} raderade enhet(er) kan ges vidare till en ny", pfPick: "Välj…",
     phoneStart: "Ny telefon", dryPlain: "{m} entiteter behåller sina id:n, {u} automationer, skript och instrumentpaneler uppdateras, {b} knappar översätts.", dryPlainOk: "Inget att göra för hand.", dryPlainCheck: "{c} att kontrollera för hand – se nedan.", checkTitle: "Kontrollera att det fungerar", checkPress: "Tryck på en knapp på den nya enheten (eller väck den) så att den hör av sig.", checkWorks: "Se att {name} visar ett värde eller reagerar.", checkEnergy: "Energipanelen stämmer efter nästa hela timme.", checkPhone: "Skicka ett testmeddelande till den nya telefonen.", checkUndo: "Ångra sätter tillbaka namn, id:n och referenser. En borttagen gammal enhet måste paras igen först.",
     copyStart: "Kopiera en enhets inställningar",
     swapPickA: "Välj den första enheten",
     swapPickB: "Byt med …",
-    copyPickSrc: "Kopiera inställningarna från …",
+    copySettings: "Enhetens egna inställningar ({n}): {list}", copyPickSrc: "Kopiera inställningarna från …",
     copyPickDst: "… till den nya enheten",
     swapFirst: "Första enheten",
     copyFrom: "Kopiera från",
@@ -1647,12 +1647,12 @@ const TEXT = {
     groupTag: "Groep",
     renameStart: "Een apparaat of groep hernoemen",
     swapStart: "Twee apparaten verwisselen",
-    pfStart: "Eerst plannen", pfTitle: "Eerst plannen: schrijf je apparaten op", pfIntro: "Stap je over naar een andere integratie waarbij de oude apparaten verdwijnen voordat de nieuwe verschijnen? Schrijf ze eerst op, zolang ze er nog zijn. Reset en koppel ze daarna één voor één in de nieuwe integratie, wanneer het jou uitkomt – elk apparaat dat weer verschijnt, krijgt met één tik zijn oude naam, ruimte, entiteit-ID's en geschiedenis terug.", pfFrom: "Apparaten uit", pfSave: "{n} apparaat/apparaten opschrijven", pfSaved: "{n} apparaat/apparaten opgeschreven.", pfNone: "Nog niets opgeschreven.", pfReady: "Klaar – teruggevonden als {name}", pfWaiting: "Wacht – koppel het in de nieuwe integratie", pfStill: "Nog aanwezig – het kan op de gewone manier worden vervangen", pfMoved: "Verhuisd", pfMove: "Nu verhuizen", pfUndo: "Ongedaan maken", pfRemove: "Uit het plan halen", pfDone: "{name}: {n} entiteiten kregen hun oude ID's terug.", pfHome: "Je plan: {r} klaar om te verhuizen, {w} wachten", pfList: "Opgeschreven",
+    pfStart: "Eerst plannen", pfTitle: "Eerst plannen: schrijf je apparaten op", pfIntro: "Stap je over naar een andere integratie waarbij de oude apparaten verdwijnen voordat de nieuwe verschijnen? Schrijf ze eerst op, zolang ze er nog zijn. Reset en koppel ze daarna één voor één in de nieuwe integratie, wanneer het jou uitkomt – elk apparaat dat weer verschijnt, krijgt met één tik zijn oude naam, ruimte, entiteit-ID's en geschiedenis terug.", pfFrom: "Apparaten uit", pfSave: "{n} apparaat/apparaten opschrijven", pfSaved: "{n} apparaat/apparaten opgeschreven.", pfNone: "Nog niets opgeschreven.", pfReady: "Klaar – teruggevonden als {name}", pfWaiting: "Wacht – koppel het in de nieuwe integratie", pfStill: "Nog aanwezig – het kan op de gewone manier worden vervangen", pfMoved: "Verhuisd", pfMove: "Nu verhuizen", pfUndo: "Ongedaan maken", pfRemove: "Uit het plan halen", pfDone: "{name}: {n} entiteiten kregen hun oude ID's terug.", pfHome: "Je plan: {r} klaar om te verhuizen, {w} wachten", pfList: "Opgeschreven", pfGone: "Verwijderd op {date} – het paspoort is bewaard. Kies het nieuwe apparaat:", pfGive: "Doorgeven aan het nieuwe", pfGoneNotice: "{n} verwijderd(e) apparaat/apparaten kunnen worden doorgegeven", pfPick: "Kies…",
     phoneStart: "Nieuwe telefoon", dryPlain: "{m} entiteiten houden hun ID, {u} automatiseringen, scripts en dashboards worden bijgewerkt, {b} knoppen worden vertaald.", dryPlainOk: "Niets met de hand te doen.", dryPlainCheck: "{c} met de hand te controleren – zie hieronder.", checkTitle: "Controleer of het werkt", checkPress: "Druk op een knop van het nieuwe apparaat (of maak het wakker) zodat het zich meldt.", checkWorks: "Kijk of {name} een waarde toont of reageert.", checkEnergy: "Het energiedashboard klopt na het volgende hele uur.", checkPhone: "Stuur een testbericht naar de nieuwe telefoon.", checkUndo: "Ongedaan maken zet namen, ID's en verwijzingen terug. Een verwijderd oud apparaat moet eerst opnieuw worden gekoppeld.",
     copyStart: "Instellingen van een apparaat kopiëren",
     swapPickA: "Kies het eerste apparaat",
     swapPickB: "Verwisselen met …",
-    copyPickSrc: "Instellingen kopiëren van …",
+    copySettings: "De eigen instellingen van het apparaat ({n}): {list}", copyPickSrc: "Instellingen kopiëren van …",
     copyPickDst: "… naar het nieuwe apparaat",
     swapFirst: "Eerste apparaat",
     copyFrom: "Kopiëren van",
@@ -2169,8 +2169,15 @@ class ReplaceDevicePanel extends HTMLElement {
 
   // Plan first (plan_first.py): one row per written-down device, with what can be done with it now.
   pfRow(x) {
-    const label = { ready: this.t("pfReady", { name: x.new_name || "" }), waiting: this.t("pfWaiting"), still_here: this.t("pfStill"), moved: this.t("pfMoved") }[x.status];
-    const dot = { ready: "green", waiting: "grey", still_here: "grey", moved: "green" }[x.status];
+    const date = x.gone_at ? new Date(x.gone_at * 1000).toLocaleDateString(this._hass?.language) : "";
+    const label = { ready: this.t("pfReady", { name: x.new_name || "" }), waiting: this.t("pfWaiting"), still_here: this.t("pfStill"), moved: this.t("pfMoved"), gone: this.t("pfGone", { date }) }[x.status];
+    const dot = { ready: "green", waiting: "grey", still_here: "grey", moved: "green", gone: "grey" }[x.status];
+    if (x.status === "gone") {  // a passport: the device died and was deleted - pick the new one
+      return `<div class="drow"><div class="dot grey"></div><div class="grow"><div class="dname">${esc(x.name)}</div><div class="muted small">${esc(label)}${x.model ? " · " + esc(x.model) : ""}</div>
+        <select data-pfnew="${esc(x.id)}"><option value="">${esc(this.t("pfPick"))}</option>${(x.candidates || []).map((c) => `<option value="${esc(c.id)}">${esc(c.name)}${c.model ? " · " + esc(c.model) : ""}</option>`).join("")}</select></div>
+        <button class="primary small-btn" data-act="pfGive" data-id="${esc(x.id)}">${this.t("pfGive")}</button>
+        <button class="link" data-act="pfRemove" data-id="${esc(x.id)}" title="${esc(this.t("pfRemove"))}"><ha-icon icon="mdi:close"></ha-icon></button></div>`;
+    }
     return `<div class="drow"><div class="dot ${dot}"></div><div class="grow"><div class="dname">${esc(x.name)}</div><div class="muted small">${esc(label)}${x.model ? " · " + esc(x.model) : ""}</div></div>
       ${x.status === "ready" ? `<button class="primary small-btn" data-act="pfMove" data-id="${esc(x.id)}" data-new="${esc(x.new_id)}">${this.t("pfMove")}</button>` : ""}
       ${x.status === "moved" ? `<button class="ghost small-btn" data-act="pfUndo" data-id="${esc(x.id)}">${this.t("pfUndo")}</button>` : ""}
@@ -2227,10 +2234,12 @@ class ReplaceDevicePanel extends HTMLElement {
   startNotices() {
     const ready = (this.pfItems || []).filter((x) => x.status === "ready");
     const waiting = (this.pfItems || []).filter((x) => x.status === "waiting");
+    const gone = (this.pfItems || []).filter((x) => x.status === "gone" && x.recent && (x.candidates || []).length);
     const dead = this.devices.filter((d) => d.dead && !d.moved_to && !d.hidden);
     const row = (act, k, icon, text, tone) => `<button class="notice ${tone}" data-act="${act}" ${k ? `data-k="${k}"` : ""}><ha-icon icon="${icon}"></ha-icon><span class="grow">${esc(text)}</span><ha-icon class="chev" icon="mdi:chevron-right"></ha-icon></button>`;
     return [
       ready.length ? row("pfOpen", "", "mdi:clipboard-list-outline", this.t("pfHome", { r: ready.length, w: waiting.length }), "ok") : "",
+      gone.length ? row("pfOpen", "", "mdi:passport", this.t("pfGoneNotice", { n: gone.length }), "ok") : "",
       dead.length ? row("tool", "checks", "mdi:lan-disconnect", this.t("deadNotice", { n: dead.length }), "bad") : "",
       this.ghosts?.length ? row("tool", "ghosts", "mdi:ghost-outline", this.t("ghostNotice", { n: this.ghosts.length }), "bad") : "",
     ].join("");
@@ -3719,6 +3728,7 @@ class ReplaceDevicePanel extends HTMLElement {
         ? await this.ws("swap_plan", { a, b })
         : await this.ws("copy_plan", { src: a, dst: b });
       this.copyKeys = new Set((this.pair.items || []).map((c) => `${c.kind}:${c.key}`));
+      if ((this.pair.settings || []).length) this.copyKeys.add("settings");  // the device's own settings too
       this.error = "";
     } catch (e) {
       this.error = this.t("error", { e: e.message || e.code || e });
@@ -3782,7 +3792,9 @@ class ReplaceDevicePanel extends HTMLElement {
         <ha-icon icon="${c.kind === "script" ? "mdi:script-text-outline" : "mdi:robot-outline"}"></ha-icon>
         <div class="grow"><div class="dname">${esc(c.new_name)}</div><div class="muted small">${esc(c.name)}</div>
           ${c.keeps.length ? `<div class="small warn-text">${esc(this.t("copyKeeps", { list: c.keeps.join(", ") }))}</div>` : ""}</div></label>`;
-    }).join("");
+    }).join("") + ((p.settings || []).length ? `<label class="drow pick-row"><input type="checkbox" data-act="copyPick" data-key="settings" ${this.copyKeys.has("settings") ? "checked" : ""}>
+        <ha-icon icon="mdi:tune-variant"></ha-icon><div class="grow"><div class="dname">${esc(this.t("copySettings", { n: p.settings.length, list: "" }).replace(/:\s*$/, ""))}</div>
+        <div class="muted small">${esc(p.settings.map((x) => `${x.name}: ${x.value}`).join(" · "))}</div></div></label>` : "");
     return `
       <div class="card hero"><ha-icon icon="mdi:content-copy"></ha-icon><div class="grow"><h2>${esc(this.t("copyTitle", { src: p.src.name, dst: p.dst.name }))}</h2>
         <p class="muted">${esc(this.t("copyText", { src: p.src.name, dst: p.dst.name }))}</p></div></div>
@@ -3893,10 +3905,16 @@ class ReplaceDevicePanel extends HTMLElement {
       this._upd = this._upd || document.createElement(defineUpdate("replace_device"));
       this._upd.hass = this._hass;
       this.shadowRoot.querySelector(".content")?.prepend(this._upd);
+      // the small "free - support" line at the bottom of the start page (not under Help)
+      const k = document.createElement("clahen86-kofi");
+      k.setAttribute("name", "Replace Device");
+      k.setAttribute("lang", (this._hass?.language || "en").split("-")[0]);
+      this.shadowRoot.querySelector(".content")?.append(k);
     }
     const slot = this.shadowRoot.getElementById("support-slot");
     if (slot) {  // one element kept between renders, so a half-written message isn't lost
       this._sup = this._sup || document.createElement(defineSupport("replace_device"));
+      this._sup.noKofi = true;  // on the start page instead
       this._sup.hass = this._hass;
       slot.appendChild(this._sup);
       // "Fits your home too" and "From the same developer" (suggest.js) under Help, kept between renders.
@@ -4360,6 +4378,9 @@ class ReplaceDevicePanel extends HTMLElement {
         .catch((e) => (this.error = this.t("error", { e: e.message || e.code || e }))).finally(() => this.render());
     } else if (data.act === "pfMove") {  // first a review of what moves (plan_first_preview), then the move
       this.pfReviewOpen(data.id, data.new);
+    } else if (data.act === "pfGive") {  // a passport: to the device picked in its row
+      const pick = this.shadowRoot.querySelector(`select[data-pfnew="${CSS.escape(data.id)}"]`)?.value;
+      if (pick) this.pfReviewOpen(data.id, pick);
     } else if (data.act === "pfReviewRetry") {
       this.pfReviewOpen(this.pfReview.id, this.pfReview.new);
     } else if (data.act === "pfApply") {

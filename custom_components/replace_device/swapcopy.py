@@ -291,6 +291,24 @@ async def _prepare(hass: HomeAssistant, src_id: str, dst_id: str) -> tuple[list[
     return built, src, dst
 
 
+async def _settings(hass: HomeAssistant, src_id: str, dst_id: str) -> list[dict[str, Any]]:
+    """The device's own settings (sensitivity, LED, timeout …) to set the same on the new one - same model or the same
+    setting in the same integration, as in a replacement (config_values.py)."""
+    from . import config_values
+    from .replace import _domain
+
+    found = _devices(hass, src_id, dst_id)
+    if not found:
+        return []
+    s, d = found
+    pairs = _pairs(hass, s, d)
+    try:
+        got = config_values.pairs(s, d, _domain(hass, s), _domain(hass, d), pairs)
+        return await config_values.async_plan(hass, got, {o.entity_id: n.entity_id for o, n in pairs})
+    except Exception:  # noqa: BLE001 - the automations are copied all the same
+        return []
+
+
 async def copy_plan(hass: HomeAssistant, src_id: str, dst_id: str) -> dict[str, Any] | None:
     got = await _prepare(hass, src_id, dst_id)
     if got is None:
@@ -299,6 +317,7 @@ async def copy_plan(hass: HomeAssistant, src_id: str, dst_id: str) -> dict[str, 
     return {
         "src": {k: src[k] for k in ("id", "name", "area")}, "dst": dst, "pairs": len(src["pairs"]),
         "items": [{k: c[k] for k in ("kind", "key", "name", "new_name", "keeps")} for c in built],
+        "settings": [{k: x[k] for k in ("entity_id", "name", "value")} for x in await _settings(hass, src_id, dst_id)],
     }
 
 
@@ -357,11 +376,18 @@ async def async_copy(replacer: Any, src_id: str, dst_id: str, keys: list[str]) -
         raise HomeAssistantError("Pick two devices that exist")
     built, src, dst = got
     chosen = [c for c in built if f"{c['kind']}:{c['key']}" in set(keys)]
-    if not chosen:
+    settings = await _settings(hass, src_id, dst_id) if "settings" in set(keys) else []
+    if not chosen and not settings:
         raise HomeAssistantError("Nothing picked to copy")
-    created = await hass.async_add_executor_job(_write, hass.config.path(), chosen)
+    created = await hass.async_add_executor_job(_write, hass.config.path(), chosen) if chosen else []
     domains = {c["kind"] for c in created}
-    await replacer.async_reload(domains)
+    if domains:
+        await replacer.async_reload(domains)
+    set_ok: list[Any] = []
+    if settings:
+        from . import config_values
+
+        set_ok, _failed = await config_values.async_apply(hass, settings)
     devices = dr.async_get(hass)
     s, d = devices.async_get(src_id), devices.async_get(dst_id)
     record = {
@@ -372,7 +398,7 @@ async def async_copy(replacer: Any, src_id: str, dst_id: str, keys: list[str]) -
     }
     replacer.history.append(record)
     replacer._save()
-    return {"id": record["id"], "created": created}
+    return {"id": record["id"], "created": created, "settings": len(set_ok)}
 
 
 def _remove(config_dir: str, created: list[dict[str, str]]) -> set[str]:

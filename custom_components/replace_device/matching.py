@@ -97,10 +97,28 @@ _WHOLE = {"moc": "power", "mocy": "power", "dym": "smoke", "dymu": "smoke", "ruc
           "czas": "time", "czasu": "time", "prad": "current", "pradu": "current"}
 
 
-def match(old: list[er.RegistryEntry], new: list[er.RegistryEntry]) -> dict[str, str | None]:
-    """Old entity_id -> new entity_id (or None). Best pairs first, each entity used once."""
+def match(old: list[er.RegistryEntry], new: list[er.RegistryEntry], hints: dict[str, str] | None = None) -> dict[str, str | None]:
+    """Old entity_id -> new entity_id (or None). Best pairs first, each entity used once.
+
+    hints: what other homes paired for the same two models (shared.py) - used first where it points at exactly one
+    entity on each side."""
     result: dict[str, str | None] = {o.entity_id: None for o in old}
     taken: set[str] = set()
+    if hints:
+        from .shared import feature_key
+
+        by_old: dict[str, list] = {}
+        by_new: dict[str, list] = {}
+        for o in old:
+            by_old.setdefault(feature_key(o), []).append(o)
+        for n in new:
+            by_new.setdefault(feature_key(n), []).append(n)
+        for key, olds in by_old.items():
+            news = by_new.get(hints.get(key, ""), [])
+            if len(olds) == 1 and len(news) == 1 and news[0].entity_id not in taken and (
+                    olds[0].domain == news[0].domain or {olds[0].domain, news[0].domain} <= SWAPPABLE):
+                result[olds[0].entity_id] = news[0].entity_id
+                taken.add(news[0].entity_id)
     for points, old_id, new_id in _scored(old, new):
         if points < MIN_SCORE or result[old_id] is not None or new_id in taken:
             continue

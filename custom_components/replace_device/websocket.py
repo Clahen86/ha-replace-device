@@ -244,6 +244,9 @@ def ws_hide(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg
 )
 @websocket_api.async_response
 async def ws_plan(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    from . import shared
+
+    await shared.async_fetch(hass, msg["old"], msg["new"])  # what other homes paired for these two models
     plan = async_plan(hass, msg["old"], msg["new"], msg.get("mapping"))
     if plan is None:
         connection.send_error(msg["id"], "unknown_device", "Pick two different devices that exist")
@@ -286,6 +289,10 @@ async def ws_replace(hass: HomeAssistant, connection: websocket_api.ActiveConnec
         connection.send_error(msg["id"], "invalid", "Not a valid replacement")
         return
     result = await replacer.async_replace(plan, msg["remove_old"], msg["rename_z2m"], picked=msg["fix"])
+    if isinstance(result, dict) and not result.get("error"):
+        from . import shared
+
+        shared.tell(hass, plan)  # the pairs used, anonymously, for the next home with the same two models
     connection.send_result(msg["id"], result)
 
 
