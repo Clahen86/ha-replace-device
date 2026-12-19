@@ -71,3 +71,29 @@ def take_over(hass: HomeAssistant, old_id: str, new_id: str) -> dict[str, Any]:
             hass.states.async_remove(eid)  # a dead entity's left-over state holds the id otherwise
     reg.async_update_entity(new_id, new_entity_id=old_id, **{k: v for k, v in keep.items() if v})
     return {"old": old_id, "new": new_id, "removed": [old_id, *pair["extra"]]}
+
+
+def by_device(hass: HomeAssistant) -> list[dict[str, Any]]:
+    """The same, one line per device: [{device_id, name, pairs: [...]}] - a Matter device paired again has a new
+    entity for every part (the light, its levels, its firmware), all taken over at once."""
+    from homeassistant.helpers import device_registry as dr
+
+    devs = dr.async_get(hass)
+    out: dict[str, dict[str, Any]] = {}
+    for p in find(hass):
+        d = devs.async_get(p["device_id"])
+        item = out.setdefault(p["device_id"], {"device_id": p["device_id"], "pairs": [],
+                                               "name": (d and (d.name_by_user or d.name)) or p["name"]})
+        item["pairs"].append(p)
+    return sorted(out.values(), key=lambda x: str(x["name"]).lower())
+
+
+def take_over_device(hass: HomeAssistant, device_id: str) -> dict[str, Any]:
+    """Every dead entity of the device that has a new one beside it: taken over, one after the other."""
+    done, failed = [], []
+    for p in [p for p in find(hass) if p["device_id"] == device_id]:
+        try:
+            done.append(take_over(hass, p["old"], p["new"]))
+        except ValueError as err:
+            failed.append({"old": p["old"], "error": str(err)})
+    return {"device_id": device_id, "done": done, "failed": failed}

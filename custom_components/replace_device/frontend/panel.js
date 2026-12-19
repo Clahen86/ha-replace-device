@@ -4,7 +4,7 @@ import { defineSuggest } from "./suggest.js";
 
 const TEXT = {
   en: {
-    succNotice: "{name} was paired again: let {new} take over {old}", succSure: "Tap again: {name} keeps its old ID, history and automations", succDone: "Done – {old} works again with the new device", 
+    succNotice: "{name} was paired again – {n} entities can take back their old IDs", succSure: "Tap again: {name} gets its old IDs, history and automations back", succDone: "Done – {name} works again with its old IDs", 
     renameAfterT: "Call it {name} from now on?", renameAfterH: "The names and entity IDs still say {old}. One tap gives them the new name, with your automations, scripts and dashboards updated - it can be undone.", renameAfterB: "Rename to {name}", renameNames: "Names that change ({n})", 
     pfReviewTitle: "Move a written-down device", pfPairs: "Entity IDs it gets back", pfTaken: "in use elsewhere – left alone", pfSkippedTitle: "Not moved", pfTranslate: "Button triggers are translated to the new integration.",
     bulkStale: "The names changed since the preview – preview again before renaming.", ghostUnmatched: "Some uses can't be matched safely – fix them by hand first. Nothing was changed.",
@@ -355,7 +355,7 @@ const TEXT = {
     dryBack: "Back",
   },
   da: {
-    succNotice: "{name} er parret igen: lad {new} overtage {old}", succSure: "Tryk igen: {name} beholder sit gamle ID, historik og automationer", succDone: "Færdig – {old} virker igen med den nye enhed", 
+    succNotice: "{name} er parret igen – {n} entiteter kan få deres gamle ID tilbage", succSure: "Tryk igen: {name} får sine gamle ID'er, historik og automationer tilbage", succDone: "Færdig – {name} virker igen med de gamle ID'er", 
     renameAfterT: "Skal den hedde {name} fra nu af?", renameAfterH: "Navne og entity-id'er hedder stadig {old}. Ét tryk giver dem det nye navn, og automationer, scripts og dashboards rettes med - det kan fortrydes.", renameAfterB: "Omdøb til {name}", renameNames: "Navne der ændres ({n})", 
     pfReviewTitle: "Flyt en nedskrevet enhed", pfPairs: "Entitets-id'er den får tilbage", pfTaken: "bruges et andet sted – røres ikke", pfSkippedTitle: "Flyttes ikke", pfTranslate: "Knap-triggere oversættes til den nye integration.",
     bulkStale: "Navnene er ændret siden forhåndsvisningen – forhåndsvis igen før omdøbning.", ghostUnmatched: "Nogle steder kan ikke parres sikkert – ret dem selv først. Intet er ændret.",
@@ -706,7 +706,7 @@ const TEXT = {
     dryBack: "Tilbage",
   },
   de: {
-    succNotice: "{name} wurde neu gekoppelt: {new} übernimmt {old}", succSure: "Nochmal tippen: {name} behält seine alte ID, Verlauf und Automationen", succDone: "Fertig – {old} funktioniert wieder mit dem neuen Gerät", 
+    succNotice: "{name} wurde neu gekoppelt – {n} Entitäten können ihre alten IDs zurückbekommen", succSure: "Nochmal tippen: {name} bekommt alte IDs, Verlauf und Automationen zurück", succDone: "Fertig – {name} funktioniert wieder mit den alten IDs", 
     renameAfterT: "Ab jetzt {name} nennen?", renameAfterH: "Namen und Entitäts-IDs heißen noch {old}. Ein Tippen gibt ihnen den neuen Namen, Automationen, Skripte und Dashboards werden mit angepasst - rückgängig machbar.", renameAfterB: "In {name} umbenennen", renameNames: "Namen, die sich ändern ({n})", 
     pfReviewTitle: "Ein aufgeschriebenes Gerät umziehen", pfPairs: "Entitäts-IDs, die es zurückbekommt", pfTaken: "anderswo belegt – bleibt unverändert", pfSkippedTitle: "Nicht übernommen", pfTranslate: "Tasten-Auslöser werden in die neue Integration übersetzt.",
     bulkStale: "Die Namen haben sich seit der Vorschau geändert – erst erneut Vorschau, dann umbenennen.", ghostUnmatched: "Einige Verwendungen lassen sich nicht sicher zuordnen – korrigiere sie zuerst selbst. Nichts wurde geändert.",
@@ -1057,7 +1057,7 @@ const TEXT = {
     dryBack: "Zurück",
   },
   sv: {
-    succNotice: "{name} har parats igen: låt {new} ta över {old}", succSure: "Tryck igen: {name} behåller sitt gamla ID, historik och automationer", succDone: "Klart – {old} fungerar igen med den nya enheten", 
+    succNotice: "{name} har parats igen – {n} entiteter kan få tillbaka sina gamla ID:n", succSure: "Tryck igen: {name} får tillbaka sina gamla ID:n, historik och automationer", succDone: "Klart – {name} fungerar igen med de gamla ID:na", 
     renameAfterT: "Ska den heta {name} från och med nu?", renameAfterH: "Namn och entitets-ID heter fortfarande {old}. Ett tryck ger dem det nya namnet, och automationer, skript och dashboards uppdateras - kan ångras.", renameAfterB: "Byt namn till {name}", renameNames: "Namn som ändras ({n})", 
     pfReviewTitle: "Flytta en nerskriven enhet", pfPairs: "Entitets-ID:n den får tillbaka", pfTaken: "används på annat håll – lämnas orört", pfSkippedTitle: "Flyttas inte", pfTranslate: "Knapputlösare översätts till den nya integrationen.",
     bulkStale: "Namnen har ändrats sedan förhandsvisningen – förhandsvisa igen innan du byter namn.", ghostUnmatched: "Vissa användningar kan inte matchas säkert – rätta dem själv först. Inget har ändrats.",
@@ -1408,7 +1408,7 @@ const TEXT = {
     dryBack: "Tillbaka",
   },
   nl: {
-    succNotice: "{name} is opnieuw gekoppeld: laat {new} {old} overnemen", succSure: "Tik nogmaals: {name} houdt zijn oude ID, geschiedenis en automatiseringen", succDone: "Klaar – {old} werkt weer met het nieuwe apparaat", 
+    succNotice: "{name} is opnieuw gekoppeld – {n} entiteiten kunnen hun oude ID terugkrijgen", succSure: "Tik nogmaals: {name} krijgt zijn oude ID's, geschiedenis en automatiseringen terug", succDone: "Klaar – {name} werkt weer met de oude ID's", 
     renameAfterT: "Voortaan {name} noemen?", renameAfterH: "Namen en entiteit-ID's heten nog {old}. Eén tik geeft ze de nieuwe naam, en automatiseringen, scripts en dashboards worden bijgewerkt - kan ongedaan worden gemaakt.", renameAfterB: "Hernoemen naar {name}", renameNames: "Namen die veranderen ({n})", 
     pfReviewTitle: "Een opgeschreven apparaat verhuizen", pfPairs: "Entiteit-ID's die het terugkrijgt", pfTaken: "elders in gebruik – blijft ongemoeid", pfSkippedTitle: "Niet verhuisd", pfTranslate: "Knoptriggers worden vertaald naar de nieuwe integratie.",
     bulkStale: "De namen zijn veranderd sinds het voorbeeld – bekijk eerst opnieuw het voorbeeld.", ghostUnmatched: "Sommige toepassingen kunnen niet veilig gekoppeld worden – pas ze eerst zelf aan. Er is niets gewijzigd.",
@@ -2019,7 +2019,7 @@ class ReplaceDevicePanel extends HTMLElement {
     try {
       const [devices, history, pf, ghosts, succ] = await Promise.all([this.ws("devices"), this.ws("history"), this.ws("plan_first_list").catch(() => ({ items: [] })),
         this.ws("ghosts").catch(() => null), this.ws("successors").catch(() => ({ items: [] }))]);
-      this.successors = succ.items || [];
+      this.successors = succ.devices || [];
       if (ghosts) {
         this.ghosts = ghosts.ghosts || [];
         this.ghostUndos = ghosts.undo || [];
@@ -2254,7 +2254,7 @@ class ReplaceDevicePanel extends HTMLElement {
       gone.length ? row("pfOpen", "", "mdi:passport", this.t("pfGoneNotice", { n: gone.length }), "ok") : "",
       dead.length ? row("tool", "checks", "mdi:lan-disconnect", this.t("deadNotice", { n: dead.length }), "bad") : "",
       this.ghosts?.length ? row("tool", "ghosts", "mdi:ghost-outline", this.t("ghostNotice", { n: this.ghosts.length }), "bad") : "",
-      ...(this.successors || []).map((x) => `<button class="notice ok" data-act="succTake" data-old="${esc(x.old)}" data-new="${esc(x.new)}"><ha-icon icon="mdi:link-variant"></ha-icon><span class="grow">${esc(this.succConfirm === x.old ? this.t("succSure", { name: x.name }) : this.t("succNotice", { name: x.name, old: x.old, new: x.new }))}</span><ha-icon class="chev" icon="${this.succConfirm === x.old ? "mdi:check" : "mdi:chevron-right"}"></ha-icon></button>`),
+      ...(this.successors || []).map((x) => `<button class="notice ${this.succConfirm === x.device_id ? "bad" : "ok"}" data-act="succTake" data-dev="${esc(x.device_id)}"><ha-icon icon="mdi:link-variant"></ha-icon><span class="grow">${esc(this.succConfirm === x.device_id ? this.t("succSure", { name: x.name }) : this.t("succNotice", { name: x.name, n: x.pairs.length }))}</span><ha-icon class="chev" icon="${this.succConfirm === x.device_id ? "mdi:check-bold" : "mdi:chevron-right"}"></ha-icon></button>`),
     ].join("");
   }
 
@@ -4438,14 +4438,15 @@ class ReplaceDevicePanel extends HTMLElement {
       this.renameResult = null;
       this.doRename(false);
     } else if (data.act === "succTake") {
-      if (this.succConfirm !== data.old) {
-        this.succConfirm = data.old;
+      if (this.succConfirm !== data.dev) {
+        this.succConfirm = data.dev;
         this.render();
         return;
       }
       this.succConfirm = null;
-      this.ws("take_over", { old: data.old, new: data.new })
-        .then((r) => { this.snackShow?.(this.t("succDone", { old: r.old })); this.announce(this.t("succDone", { old: r.old })); return this.load(); })
+      const name = (this.successors || []).find((x) => x.device_id === data.dev)?.name || "";
+      this.ws("take_over", { device_id: data.dev })
+        .then(() => { this.announce(this.t("succDone", { name })); return this.load(); })
         .then(() => this.render())
         .catch((e) => { this.error = this.t("error", { e: e.message || e.code }); this.render(); });
     } else if (data.act === "markDone") {

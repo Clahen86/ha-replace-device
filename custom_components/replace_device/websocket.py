@@ -1037,16 +1037,20 @@ def ws_successors(hass: HomeAssistant, connection: websocket_api.ActiveConnectio
     """A device paired again with new entities beside its dead ones (successors.py)."""
     from . import successors
 
-    connection.send_result(msg["id"], {"items": successors.find(hass)})
+    connection.send_result(msg["id"], {"items": successors.find(hass), "devices": successors.by_device(hass)})
 
 
 @websocket_api.require_admin
-@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/take_over", vol.Required("old"): str, vol.Required("new"): str})
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/take_over", vol.Optional("old"): str, vol.Optional("new"): str,
+                                  vol.Optional("device_id"): str})
 @callback
 def ws_take_over(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
     from . import successors
 
     try:
+        if msg.get("device_id"):
+            connection.send_result(msg["id"], successors.take_over_device(hass, msg["device_id"]))
+            return
         connection.send_result(msg["id"], successors.take_over(hass, msg["old"], msg["new"]))
     except ValueError as err:
         connection.send_error(msg["id"], "invalid", str(err))

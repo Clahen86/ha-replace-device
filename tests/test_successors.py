@@ -40,3 +40,21 @@ async def test_nothing_when_the_old_one_still_works(hass: HomeAssistant) -> None
     hass.states.async_set("light.lampe", "on")
     hass.states.async_set("light.lampe_2", "on")
     assert successors.find(hass) == []
+
+
+async def test_one_line_per_device_and_all_taken_over(hass: HomeAssistant) -> None:
+    m = MockConfigEntry(domain="matter", title="Matter")
+    m.add_to_hass(hass)
+    dev = dr.async_get(hass).async_get_or_create(config_entry_id=m.entry_id, identifiers={("matter", "s3")}, name="Pære")
+    ents = er.async_get(hass)
+    for uid, obj in (("old-l", "p"), ("old-n", "p_level")):
+        ents.async_get_or_create("light" if obj == "p" else "number", "matter", uid, suggested_object_id=obj, device_id=dev.id, config_entry=m)
+    for uid, obj in (("new-l", "p"), ("new-n", "p_level")):
+        ents.async_get_or_create("light" if obj == "p" else "number", "matter", uid, suggested_object_id=obj, device_id=dev.id, config_entry=m)
+    for e, st in (("light.p", "unavailable"), ("number.p_level", "unavailable"), ("light.p_2", "on"), ("number.p_level_2", "50")):
+        hass.states.async_set(e, st)
+    lines = successors.by_device(hass)
+    assert len(lines) == 1 and lines[0]["name"] == "Pære" and len(lines[0]["pairs"]) == 2
+    r = successors.take_over_device(hass, dev.id)
+    assert len(r["done"]) == 2 and not r["failed"]
+    assert ents.async_get("light.p").unique_id == "new-l" and ents.async_get("number.p_level").unique_id == "new-n"

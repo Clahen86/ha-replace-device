@@ -6,6 +6,9 @@ Like it? A coffee helps me keep making it – thank you! ☕
 
 Newest first. Each version lists what changed since the one before.
 
+## 1.21.1 – 2026-12-20
+- A device paired again now shows as one line for the whole device ("Bulb was paired again – 4 entities can take back their old IDs") instead of a line per entity, and one tap takes them all over
+
 ## 1.21.0 – 2026-12-20
 - A device paired again that got new entities beside its dead ones (a Matter bulb re-commissioned: "light.x_4" next to the dead "light.x"): a line on the start page lets the new one take over - it gets the old ID, name, icon, area and labels, and the dead copies are removed. Automations, dashboards and history go on as before
 
