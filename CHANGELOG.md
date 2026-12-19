@@ -6,6 +6,9 @@ Like it? A coffee helps me keep making it – thank you! ☕
 
 Newest first. Each version lists what changed since the one before.
 
+## 1.21.0 – 2026-12-20
+- A device paired again that got new entities beside its dead ones (a Matter bulb re-commissioned: "light.x_4" next to the dead "light.x"): a line on the start page lets the new one take over - it gets the old ID, name, icon, area and labels, and the dead copies are removed. Automations, dashboards and history go on as before
+
 ## 1.20.0 – 2026-12-19
 - After a replace, "Rename to <new name>" right on the done page: one tap gives the entities the new device's name, with automations, scripts and dashboards updated (#10)
 - Renaming a device now also changes the entity names that carry its old name ("Pixel 6a Battery level" → "A36 Battery level"); undo gives them back

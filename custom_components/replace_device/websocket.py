@@ -69,6 +69,8 @@ def async_setup(hass: HomeAssistant) -> None:
         ws_plan_first_undo,
         ws_plan_first_remove,
         ws_ghosts,
+        ws_successors,
+        ws_take_over,
         ws_ghost_reconnect,
         ws_ghost_undo,
         ws_verify,
@@ -1026,6 +1028,28 @@ async def ws_plan_first_remove(hass: HomeAssistant, connection: websocket_api.Ac
         return _not_loaded(connection, msg)
     p.remove(msg["plan_id"])
     connection.send_result(msg["id"], {"items": p.status()})
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/successors"})
+@callback
+def ws_successors(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """A device paired again with new entities beside its dead ones (successors.py)."""
+    from . import successors
+
+    connection.send_result(msg["id"], {"items": successors.find(hass)})
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/take_over", vol.Required("old"): str, vol.Required("new"): str})
+@callback
+def ws_take_over(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    from . import successors
+
+    try:
+        connection.send_result(msg["id"], successors.take_over(hass, msg["old"], msg["new"]))
+    except ValueError as err:
+        connection.send_error(msg["id"], "invalid", str(err))
 
 
 @websocket_api.require_admin
