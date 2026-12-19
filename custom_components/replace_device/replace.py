@@ -11,6 +11,7 @@ from __future__ import annotations
 import asyncio
 from dataclasses import asdict, dataclass, field
 import json
+import re
 import logging
 import os
 import time
@@ -1181,9 +1182,12 @@ class Replacer:
         group = isinstance(device, er.RegistryEntry)
         if group:
             from .groups import entity_name
+        names = [] if group else [{"entity_id": n["entity_id"], "from": n["shown"], "to": n["to"]}
+                                  for n in _name_changes(self.hass, device, device_name(device), name)]
         return {
             "device": {"from": entity_name(self.hass, device) if group else device_name(device), "to": name.strip()},
             "entities": changes,
+            "names": names,
             "z2m": not group and z2m_ieee(device) is not None,
             "group": group,
             **places,
@@ -1201,8 +1205,13 @@ class Replacer:
         if isinstance(device, er.RegistryEntry):
             return await self._async_rename_group(device, name, changes, picked)
         old_name, before = device_name(device), device.name_by_user
+        names = _name_changes(hass, device, old_name, name)
         dr.async_get(hass).async_update_device(device.id, name_by_user=name)
         done = _rename_all(hass, changes)
+        reg = er.async_get(hass)
+        for n in names:  # by the entity's own id: its entity id may just have changed
+            if (e := reg.async_get(next((x.entity_id for x in reg.entities.values() if x.id == n["uuid"]), ""))) is not None:
+                reg.async_update_entity(e.entity_id, name=n["to"])
         record: dict[str, Any] = {
             "id": uuid4().hex,
             "at": time.time(),
@@ -1212,6 +1221,7 @@ class Replacer:
             "entities": [],
             "ids": {},
             "renamed": done,
+            "names": [{"uuid": n["uuid"], "from": n["from"], "to": n["to"]} for n in names],
             "files": [],
             "batch": None,
             "undone": False,
@@ -1225,7 +1235,7 @@ class Replacer:
         if z2m_ieee(device):
             await _safely("renaming in Zigbee2MQTT", _rename_in_z2m(hass, device, name), False)
         self._save()
-        return {"id": record["id"], "entities": done, **places}
+        return {"id": record["id"], "entities": done, "names": len(names), **places}
 
     async def _async_rename_group(
         self, entry: er.RegistryEntry, name: str, changes: list[dict[str, str]], picked: dict[str, list[str]] | None
@@ -1276,6 +1286,10 @@ class Replacer:
             return True
         device = dr.async_get(hass).async_get(record["new_device"]["id"])
         back = _rename_all(hass, [{"from": c["to"], "to": c["from"]} for c in reversed(record.get("renamed") or [])])
+        reg = er.async_get(hass)
+        for n in record.get("names") or []:  # the names as they were (None: the integration's own again)
+            if (e := next((x for x in reg.entities.values() if x.id == n["uuid"]), None)) is not None and e.name == n["to"]:
+                reg.async_update_entity(e.entity_id, name=n["from"])
         if device is not None:
             dr.async_get(hass).async_update_device(device.id, name_by_user=record["new_device"].get("name_by_user"))
             if z2m_ieee(device):
@@ -1752,6 +1766,22 @@ def _restore(item: dict[str, Any]) -> dict[str, Any]:
         **({"disabled_by": er.RegistryEntryDisabler(item["disabled_by"]) if item["disabled_by"] else None}
            if "disabled_by" in item else {}),
     }
+
+
+def _name_changes(hass: HomeAssistant, device: dr.DeviceEntry, old_name: str, new_name: str) -> list[dict[str, Any]]:
+    """Entity names that carry the device's old name ("Pixel 6a Battery level", copied over by a replace): the old
+    name swapped for the new one. A name that doesn't hold it, or that follows the device by itself, is left alone."""
+    old, new = (old_name or "").strip(), (new_name or "").strip()
+    if not old or not new or old.lower() == new.lower():
+        return []
+    pat = re.compile(rf"(?<![\w]){re.escape(old)}(?![\w])", re.IGNORECASE)
+    out = []
+    for entry in er.async_entries_for_device(er.async_get(hass), device.id, include_disabled_entities=True):
+        current = entry.name if entry.name else (None if entry.has_entity_name else entry.original_name)
+        if current and pat.search(current):
+            out.append({"uuid": entry.id, "entity_id": entry.entity_id, "from": entry.name, "shown": current,
+                        "to": pat.sub(new, current)})
+    return out
 
 
 def _rename_all(hass: HomeAssistant, changes: list[dict[str, str]]) -> list[dict[str, str]]:

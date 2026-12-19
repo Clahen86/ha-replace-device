@@ -2151,3 +2151,37 @@ async def test_rename_a_light_group(hass: HomeAssistant, tmp_path) -> None:
     assert entities.async_get("light.stue_gruppe").name is None
     assert hass.config_entries.async_get_entry(helper.entry_id).title == "Stue gruppe"
     assert "light.stue_gruppe" in (tmp_path / "automations.yaml").read_text()
+
+
+async def test_rename_fixes_copied_names(hass: HomeAssistant, tmp_path) -> None:
+    """#10: after a phone swap the names say "Pixel 6a …" - renaming to "A36" fixes names and ids; undo gives them back."""
+    hass.config.config_dir = str(tmp_path)
+    app = MockConfigEntry(domain="mobile_app", title="A36")
+    app.add_to_hass(hass)
+    devices, entities = dr.async_get(hass), er.async_get(hass)
+    device = devices.async_get_or_create(config_entry_id=app.entry_id, identifiers={("mobile_app", "a36")}, name="A36")
+    devices.async_update_device(device.id, name_by_user="Pixel 6a")
+    entities.async_get_or_create("sensor", "mobile_app", "b", suggested_object_id="pixel_6a_battery_level",
+                                 device_id=device.id, config_entry=app, original_name="Pixel 6a Battery level")
+    entities.async_get_or_create("sensor", "mobile_app", "s", suggested_object_id="pixel_6a_steps",
+                                 device_id=device.id, config_entry=app, original_name="Steps")
+    entities.async_update_entity("sensor.pixel_6a_steps", name="Pixel 6A skridt")
+    entities.async_get_or_create("sensor", "mobile_app", "w", suggested_object_id="pixel_6a_wifi",
+                                 device_id=device.id, config_entry=app, has_entity_name=True, original_name="Wifi")
+    entry = await _setup(hass)
+    replacer = entry.runtime_data
+
+    dry = await replacer.async_rename_dry_run(device.id, "A36")
+    assert {n["from"]: n["to"] for n in dry["names"]} == {"Pixel 6a Battery level": "A36 Battery level",
+                                                          "Pixel 6A skridt": "A36 skridt"}
+    result = await replacer.async_rename(device.id, "A36")
+    await hass.async_block_till_done()
+    assert result["names"] == 2
+    assert entities.async_get("sensor.a36_battery_level").name == "A36 Battery level"
+    assert entities.async_get("sensor.a36_steps").name == "A36 skridt"
+    assert entities.async_get("sensor.a36_wifi").name is None  # follows the device by itself
+
+    assert await replacer.async_undo(result["id"])
+    await hass.async_block_till_done()
+    assert entities.async_get("sensor.pixel_6a_battery_level").name is None
+    assert entities.async_get("sensor.pixel_6a_steps").name == "Pixel 6A skridt"

@@ -4,6 +4,7 @@ import { defineSuggest } from "./suggest.js";
 
 const TEXT = {
   en: {
+    renameAfterT: "Call it {name} from now on?", renameAfterH: "The names and entity IDs still say {old}. One tap gives them the new name, with your automations, scripts and dashboards updated - it can be undone.", renameAfterB: "Rename to {name}", renameNames: "Names that change ({n})", 
     pfReviewTitle: "Move a written-down device", pfPairs: "Entity IDs it gets back", pfTaken: "in use elsewhere – left alone", pfSkippedTitle: "Not moved", pfTranslate: "Button triggers are translated to the new integration.",
     bulkStale: "The names changed since the preview – preview again before renaming.", ghostUnmatched: "Some uses can't be matched safely – fix them by hand first. Nothing was changed.",
     // Ghosts, proof, bulk rename, energy.
@@ -353,6 +354,7 @@ const TEXT = {
     dryBack: "Back",
   },
   da: {
+    renameAfterT: "Skal den hedde {name} fra nu af?", renameAfterH: "Navne og entity-id'er hedder stadig {old}. Ét tryk giver dem det nye navn, og automationer, scripts og dashboards rettes med - det kan fortrydes.", renameAfterB: "Omdøb til {name}", renameNames: "Navne der ændres ({n})", 
     pfReviewTitle: "Flyt en nedskrevet enhed", pfPairs: "Entitets-id'er den får tilbage", pfTaken: "bruges et andet sted – røres ikke", pfSkippedTitle: "Flyttes ikke", pfTranslate: "Knap-triggere oversættes til den nye integration.",
     bulkStale: "Navnene er ændret siden forhåndsvisningen – forhåndsvis igen før omdøbning.", ghostUnmatched: "Nogle steder kan ikke parres sikkert – ret dem selv først. Intet er ændret.",
     // Ghosts, proof, bulk rename, energy.
@@ -702,6 +704,7 @@ const TEXT = {
     dryBack: "Tilbage",
   },
   de: {
+    renameAfterT: "Ab jetzt {name} nennen?", renameAfterH: "Namen und Entitäts-IDs heißen noch {old}. Ein Tippen gibt ihnen den neuen Namen, Automationen, Skripte und Dashboards werden mit angepasst - rückgängig machbar.", renameAfterB: "In {name} umbenennen", renameNames: "Namen, die sich ändern ({n})", 
     pfReviewTitle: "Ein aufgeschriebenes Gerät umziehen", pfPairs: "Entitäts-IDs, die es zurückbekommt", pfTaken: "anderswo belegt – bleibt unverändert", pfSkippedTitle: "Nicht übernommen", pfTranslate: "Tasten-Auslöser werden in die neue Integration übersetzt.",
     bulkStale: "Die Namen haben sich seit der Vorschau geändert – erst erneut Vorschau, dann umbenennen.", ghostUnmatched: "Einige Verwendungen lassen sich nicht sicher zuordnen – korrigiere sie zuerst selbst. Nichts wurde geändert.",
     // Ghosts, proof, bulk rename, energy.
@@ -1051,6 +1054,7 @@ const TEXT = {
     dryBack: "Zurück",
   },
   sv: {
+    renameAfterT: "Ska den heta {name} från och med nu?", renameAfterH: "Namn och entitets-ID heter fortfarande {old}. Ett tryck ger dem det nya namnet, och automationer, skript och dashboards uppdateras - kan ångras.", renameAfterB: "Byt namn till {name}", renameNames: "Namn som ändras ({n})", 
     pfReviewTitle: "Flytta en nerskriven enhet", pfPairs: "Entitets-ID:n den får tillbaka", pfTaken: "används på annat håll – lämnas orört", pfSkippedTitle: "Flyttas inte", pfTranslate: "Knapputlösare översätts till den nya integrationen.",
     bulkStale: "Namnen har ändrats sedan förhandsvisningen – förhandsvisa igen innan du byter namn.", ghostUnmatched: "Vissa användningar kan inte matchas säkert – rätta dem själv först. Inget har ändrats.",
     // Ghosts, proof, bulk rename, energy.
@@ -1400,6 +1404,7 @@ const TEXT = {
     dryBack: "Tillbaka",
   },
   nl: {
+    renameAfterT: "Voortaan {name} noemen?", renameAfterH: "Namen en entiteit-ID's heten nog {old}. Eén tik geeft ze de nieuwe naam, en automatiseringen, scripts en dashboards worden bijgewerkt - kan ongedaan worden gemaakt.", renameAfterB: "Hernoemen naar {name}", renameNames: "Namen die veranderen ({n})", 
     pfReviewTitle: "Een opgeschreven apparaat verhuizen", pfPairs: "Entiteit-ID's die het terugkrijgt", pfTaken: "elders in gebruik – blijft ongemoeid", pfSkippedTitle: "Niet verhuisd", pfTranslate: "Knoptriggers worden vertaald naar de nieuwe integratie.",
     bulkStale: "De namen zijn veranderd sinds het voorbeeld – bekijk eerst opnieuw het voorbeeld.", ghostUnmatched: "Sommige toepassingen kunnen niet veilig gekoppeld worden – pas ze eerst zelf aan. Er is niets gewijzigd.",
     // Ghosts, proof, bulk rename, energy.
@@ -2127,6 +2132,7 @@ class ReplaceDevicePanel extends HTMLElement {
       this.result = await this.ws("replace", { old: this.oldId, new: this.newId, mapping: this.mapping, remove_old: this.removeOld, rename_z2m: Boolean(this.plan.new.z2m && this.renameZ2m), fix: this.pickedFix() });
       this.result.name = this.plan.old.name;
       this.result.new_id = this.newId;
+      this.result.new_name = this.plan.new.name;  // the new device's own name, before it took the old one
       this.view = "done";
       this.error = "";
       this._focus = true;
@@ -3355,6 +3361,7 @@ class ReplaceDevicePanel extends HTMLElement {
         </div>
         ${r.z2m ? `<div class="dmeta"><span class="chip sm"><ha-icon icon="mdi:zigbee"></ha-icon>${this.t("renameAlsoZ2m")}</span></div>` : ""}
         ${rows ? `<h3 class="dsec"><ha-icon icon="mdi:swap-horizontal"></ha-icon>${this.t("renameEntities")}</h3><div class="drows">${rows}</div>` : `<p class="muted small">${this.t("renameNone")}</p>`}
+        ${(r.names || []).length ? `<h3 class="dsec"><ha-icon icon="mdi:form-textbox"></ha-icon>${this.t("renameNames", { n: r.names.length })}</h3><div class="drows">${r.names.map((c) => `<div class="drow"><ha-icon icon="mdi:label-outline"></ha-icon><div class="grow"><div class="dname">${esc(c.to)}</div><div class="muted small">${esc(c.from)} → ${esc(c.to)}</div></div></div>`).join("")}</div>` : ""}
         ${this.renamePlaces(r)}
       </div>` : ""}
       <div class="actions sticky"><button class="ghost" data-act="home">${this.t("back")}</button>
@@ -3851,6 +3858,8 @@ class ReplaceDevicePanel extends HTMLElement {
         ${r.hand_files?.length ? this.handBlock(r.hand_files) : r.packages?.length ? `<p class="warn-text">${esc(this.t("packagesByHand", { list: r.packages.join(", ") }))}</p>` : ""}
         ${unresolved.length ? `<b>${this.t("triggersOpen")}</b><ul>${unresolved.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
       </div>` : ""}
+      ${r.new_id && r.new_name && r.new_name.trim().toLowerCase() !== String(r.name || "").trim().toLowerCase() ? `<div class="card hero"><ha-icon icon="mdi:rename"></ha-icon><div class="grow"><h2>${esc(this.t("renameAfterT", { name: r.new_name }))}</h2><p class="muted">${esc(this.t("renameAfterH", { old: r.name, name: r.new_name }))}</p>
+        <div class="actions" style="margin-top:10px;justify-content:flex-start"><button class="primary" data-act="renameAfter"><ha-icon icon="mdi:rename"></ha-icon>${esc(this.t("renameAfterB", { name: r.new_name }))}</button></div></div></div>` : ""}
       <div class="verify-wrap" ${this.verify?.found === false ? "hidden" : ""}><h2 class="sec">${esc(this.t("verifyTitle"))}</h2><div class="card" id="verify"></div></div>
       ${this.checklist(r, deviceUrl)}
       <div class="actions done-actions"><button class="primary big" data-act="home">${this.t("home")}</button></div>
@@ -4415,6 +4424,12 @@ class ReplaceDevicePanel extends HTMLElement {
       this.renameResult = null;
       this.view = "rename";
       this.render();
+    } else if (data.act === "renameAfter" && this.result?.new_id) {
+      this.renameId = this.result.new_id;
+      this.renameName = this.result.new_name || "";
+      this.renameDry = null;
+      this.renameResult = null;
+      this.doRename(false);
     } else if (data.act === "markDone") {
       this.ws("mark_done", { record: data.id }).then(() => this.load());
     } else if (data.act === "renameStart") {
