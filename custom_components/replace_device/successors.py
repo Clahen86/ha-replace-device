@@ -97,3 +97,93 @@ def take_over_device(hass: HomeAssistant, device_id: str) -> dict[str, Any]:
         except ValueError as err:
             failed.append({"old": p["old"], "error": str(err)})
     return {"device_id": device_id, "done": done, "failed": failed}
+
+
+# ---------- Matter: old pairings left on the Matter server ----------
+# Every time a Matter device is paired again it gets a new node number on the Matter server; the old one stays there,
+# and Home Assistant keeps making its entities ("_2", "_3"…, often in another language). All of them share one HA
+# device (found by the serial number). Removing an old node the plain way makes Home Assistant delete that shared
+# device - the working entities too, and they'd come back with new ids. So: the old node's identifier is taken off
+# the device first, its entities removed, then the node removed on the Matter server, and the working entities get
+# their plain ids back.
+
+_MATTER_UID = re.compile(r"^(?P<fabric>[0-9A-F]{16})-(?P<node>[0-9A-F]{16})-")
+
+
+def _node_of(entry: er.RegistryEntry) -> tuple[str, int] | None:
+    m = _MATTER_UID.match(str(entry.unique_id or ""))
+    return (m["fabric"], int(m["node"], 16)) if m else None
+
+
+def matter_dead(hass: HomeAssistant) -> list[dict[str, Any]]:
+    """Matter devices with old, dead pairings beside a working one: [{device_id, name, dead: [node ids], live: node,
+    entities: n}] - a node is alive when any of its entities answers."""
+    from homeassistant.helpers import device_registry as dr
+
+    reg, devs = er.async_get(hass), dr.async_get(hass)
+    nodes: dict[str, dict[int, list[er.RegistryEntry]]] = {}
+    for e in reg.entities.values():
+        if e.platform == "matter" and e.device_id and (n := _node_of(e)):
+            nodes.setdefault(e.device_id, {}).setdefault(n[1], []).append(e)
+    out = []
+    for dev_id, by_node in nodes.items():
+        if len(by_node) < 2:
+            continue
+        alive = [n for n, ents in by_node.items() if any(_alive(hass, e) for e in ents)]
+        dead = sorted(n for n in by_node if n not in alive)
+        if len(alive) != 1 or not dead:
+            continue  # nothing working to keep, or more than one working: left alone
+        d = devs.async_get(dev_id)
+        out.append({"device_id": dev_id, "name": (d and (d.name_by_user or d.name)) or dev_id, "live": alive[0],
+                    "dead": dead, "entities": sum(len(by_node[n]) for n in dead)})
+    return out
+
+
+async def async_matter_clean(hass: HomeAssistant, device_id: str) -> dict[str, Any]:
+    """Take the old pairings off one Matter device: identifiers, entities, nodes - the working one left as it is."""
+    from homeassistant.helpers import device_registry as dr
+
+    item = next((x for x in matter_dead(hass) if x["device_id"] == device_id), None)
+    if item is None:
+        raise ValueError("No old Matter pairings on this device any more")
+    reg, devs = er.async_get(hass), dr.async_get(hass)
+    dead = set(item["dead"])
+    ents = [e for e in reg.entities.values() if e.device_id == device_id and (n := _node_of(e)) and n[1] in dead]
+    fabric = next((n[0] for e in ents if (n := _node_of(e))), None)
+    # 1. the device no longer answers to the old nodes: their removal can't take the shared device with it
+    device = devs.async_get(device_id)
+    old_ids = {(d, i) for d, i in device.identifiers if d == "matter" and fabric
+               and any(i == f"deviceid_{fabric}-{n:016X}-MatterNodeDevice" for n in dead)}
+    if old_ids:
+        devs.async_update_device(device_id, new_identifiers=set(device.identifiers) - old_ids)
+    # 2. their entities
+    removed = []
+    for e in ents:
+        reg.async_remove(e.entity_id)
+        if hass.states.get(e.entity_id) is not None:
+            hass.states.async_remove(e.entity_id)
+        removed.append(e.entity_id)
+    # 3. the nodes on the Matter server, so they don't come back
+    gone, failed = [], []
+    entry = next(iter(hass.config_entries.async_entries("matter")), None)
+    client = getattr(getattr(getattr(entry, "runtime_data", None), "adapter", None), "matter_client", None)
+    for n in sorted(dead):
+        try:
+            if client is None:
+                raise RuntimeError("Matter isn't loaded")
+            await client.remove_node(n)
+            gone.append(n)
+        except Exception as err:  # noqa: BLE001 - already gone on the server, or it can't be reached: said
+            if "exist" in str(err).lower():
+                gone.append(n)
+            else:
+                failed.append({"node": n, "error": str(err)[:200]})
+    # 4. the working entities get their plain ids back where the old ones held them ("_3" -> plain)
+    renamed = []
+    for e in [x for x in reg.entities.values() if x.device_id == device_id]:
+        m = _SUFFIX.match(e.entity_id.split(".", 1)[1])
+        base = f"{e.domain}.{m['base']}" if m else None
+        if base and reg.async_get(base) is None and hass.states.get(base) is None:
+            reg.async_update_entity(e.entity_id, new_entity_id=base)
+            renamed.append({"from": e.entity_id, "to": base})
+    return {"device_id": device_id, "removed": removed, "nodes": gone, "failed": failed, "renamed": renamed}

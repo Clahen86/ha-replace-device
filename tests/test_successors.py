@@ -58,3 +58,38 @@ async def test_one_line_per_device_and_all_taken_over(hass: HomeAssistant) -> No
     r = successors.take_over_device(hass, dev.id)
     assert len(r["done"]) == 2 and not r["failed"]
     assert ents.async_get("light.p").unique_id == "new-l" and ents.async_get("number.p_level").unique_id == "new-n"
+
+
+async def test_old_matter_pairings_are_cleaned_without_touching_the_working_one(hass: HomeAssistant) -> None:
+    from types import SimpleNamespace
+
+    removed_nodes = []
+
+    async def remove_node(n):
+        removed_nodes.append(n)
+
+    m = MockConfigEntry(domain="matter", title="Matter")
+    m.add_to_hass(hass)
+    m.runtime_data = SimpleNamespace(adapter=SimpleNamespace(matter_client=SimpleNamespace(remove_node=remove_node)))
+    F = "775E59DC71D8EB2B"
+    devs = dr.async_get(hass)
+    dev = devs.async_get_or_create(config_entry_id=m.entry_id, name="Pære vaskerum", identifiers={
+        ("matter", "serial_x"), ("matter", f"deviceid_{F}-{0x53:016X}-MatterNodeDevice"),
+        ("matter", f"deviceid_{F}-{0x68:016X}-MatterNodeDevice")})
+    ents = er.async_get(hass)
+    # the old node 0x53 got the plain ids, the working 0x68 the "_2" ones
+    for node in (0x53, 0x68):
+        for dom, obj, part in (("light", "vask", "MatterLight-6-0"), ("number", "vask_level", "MatterNumber-8-0")):
+            ents.async_get_or_create(dom, "matter", f"{F}-{node:016X}-MatterNodeDevice-1-{part}", suggested_object_id=obj,
+                                     device_id=dev.id, config_entry=m)
+    for e, st in (("light.vask", "unavailable"), ("number.vask_level", "unavailable"), ("light.vask_2", "on"), ("number.vask_level_2", "254")):
+        hass.states.async_set(e, st)
+    found = successors.matter_dead(hass)
+    assert found and found[0]["dead"] == [0x53] and found[0]["live"] == 0x68
+    r = await successors.async_matter_clean(hass, dev.id)
+    assert removed_nodes == [0x53] and not r["failed"]
+    assert ("matter", f"deviceid_{F}-{0x53:016X}-MatterNodeDevice") not in devs.async_get(dev.id).identifiers
+    assert ("matter", "serial_x") in devs.async_get(dev.id).identifiers
+    assert ents.async_get("light.vask").unique_id.startswith(f"{F}-{0x68:016X}")
+    assert ents.async_get("number.vask_level").unique_id.startswith(f"{F}-{0x68:016X}")
+    assert ents.async_get("light.vask_2") is None

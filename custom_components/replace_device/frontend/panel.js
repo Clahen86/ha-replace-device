@@ -4,6 +4,7 @@ import { defineSuggest } from "./suggest.js";
 
 const TEXT = {
   en: {
+    mtNotice: "{name} has {n} old Matter pairings left – clean up", mtSure: "Tap again: the old pairings of {name} are removed, the working one keeps its IDs", mtDone: "Done – {name} is cleaned up", mtPartly: "{name}: cleaned up in Home Assistant, but the Matter server couldn't remove every old pairing",
     succNotice: "{name} was paired again – {n} entities can take back their old IDs", succSure: "Tap again: {name} gets its old IDs, history and automations back", succDone: "Done – {name} works again with its old IDs", 
     renameAfterT: "Call it {name} from now on?", renameAfterH: "The names and entity IDs still say {old}. One tap gives them the new name, with your automations, scripts and dashboards updated - it can be undone.", renameAfterB: "Rename to {name}", renameNames: "Names that change ({n})", 
     pfReviewTitle: "Move a written-down device", pfPairs: "Entity IDs it gets back", pfTaken: "in use elsewhere – left alone", pfSkippedTitle: "Not moved", pfTranslate: "Button triggers are translated to the new integration.",
@@ -355,6 +356,7 @@ const TEXT = {
     dryBack: "Back",
   },
   da: {
+    mtNotice: "{name} har {n} gamle Matter-parringer liggende – ryd op", mtSure: "Tryk igen: de gamle parringer af {name} fjernes, den virkende beholder sine ID'er", mtDone: "Færdig – {name} er ryddet op", mtPartly: "{name}: ryddet op i Home Assistant, men Matter-serveren kunne ikke fjerne alle gamle parringer",
     succNotice: "{name} er parret igen – {n} entiteter kan få deres gamle ID tilbage", succSure: "Tryk igen: {name} får sine gamle ID'er, historik og automationer tilbage", succDone: "Færdig – {name} virker igen med de gamle ID'er", 
     renameAfterT: "Skal den hedde {name} fra nu af?", renameAfterH: "Navne og entity-id'er hedder stadig {old}. Ét tryk giver dem det nye navn, og automationer, scripts og dashboards rettes med - det kan fortrydes.", renameAfterB: "Omdøb til {name}", renameNames: "Navne der ændres ({n})", 
     pfReviewTitle: "Flyt en nedskrevet enhed", pfPairs: "Entitets-id'er den får tilbage", pfTaken: "bruges et andet sted – røres ikke", pfSkippedTitle: "Flyttes ikke", pfTranslate: "Knap-triggere oversættes til den nye integration.",
@@ -706,6 +708,7 @@ const TEXT = {
     dryBack: "Tilbage",
   },
   de: {
+    mtNotice: "{name} hat {n} alte Matter-Kopplungen – aufräumen", mtSure: "Nochmal tippen: alte Kopplungen von {name} werden entfernt, die funktionierende behält ihre IDs", mtDone: "Fertig – {name} ist aufgeräumt", mtPartly: "{name}: in Home Assistant aufgeräumt, aber der Matter-Server konnte nicht alle alten Kopplungen entfernen",
     succNotice: "{name} wurde neu gekoppelt – {n} Entitäten können ihre alten IDs zurückbekommen", succSure: "Nochmal tippen: {name} bekommt alte IDs, Verlauf und Automationen zurück", succDone: "Fertig – {name} funktioniert wieder mit den alten IDs", 
     renameAfterT: "Ab jetzt {name} nennen?", renameAfterH: "Namen und Entitäts-IDs heißen noch {old}. Ein Tippen gibt ihnen den neuen Namen, Automationen, Skripte und Dashboards werden mit angepasst - rückgängig machbar.", renameAfterB: "In {name} umbenennen", renameNames: "Namen, die sich ändern ({n})", 
     pfReviewTitle: "Ein aufgeschriebenes Gerät umziehen", pfPairs: "Entitäts-IDs, die es zurückbekommt", pfTaken: "anderswo belegt – bleibt unverändert", pfSkippedTitle: "Nicht übernommen", pfTranslate: "Tasten-Auslöser werden in die neue Integration übersetzt.",
@@ -1057,6 +1060,7 @@ const TEXT = {
     dryBack: "Zurück",
   },
   sv: {
+    mtNotice: "{name} har {n} gamla Matter-parkopplingar kvar – städa", mtSure: "Tryck igen: gamla parkopplingar för {name} tas bort, den som fungerar behåller sina ID:n", mtDone: "Klart – {name} är städad", mtPartly: "{name}: städad i Home Assistant, men Matter-servern kunde inte ta bort alla gamla parkopplingar",
     succNotice: "{name} har parats igen – {n} entiteter kan få tillbaka sina gamla ID:n", succSure: "Tryck igen: {name} får tillbaka sina gamla ID:n, historik och automationer", succDone: "Klart – {name} fungerar igen med de gamla ID:na", 
     renameAfterT: "Ska den heta {name} från och med nu?", renameAfterH: "Namn och entitets-ID heter fortfarande {old}. Ett tryck ger dem det nya namnet, och automationer, skript och dashboards uppdateras - kan ångras.", renameAfterB: "Byt namn till {name}", renameNames: "Namn som ändras ({n})", 
     pfReviewTitle: "Flytta en nerskriven enhet", pfPairs: "Entitets-ID:n den får tillbaka", pfTaken: "används på annat håll – lämnas orört", pfSkippedTitle: "Flyttas inte", pfTranslate: "Knapputlösare översätts till den nya integrationen.",
@@ -1408,6 +1412,7 @@ const TEXT = {
     dryBack: "Tillbaka",
   },
   nl: {
+    mtNotice: "{name} heeft nog {n} oude Matter-koppelingen – opruimen", mtSure: "Tik nogmaals: oude koppelingen van {name} worden verwijderd, de werkende houdt zijn ID's", mtDone: "Klaar – {name} is opgeruimd", mtPartly: "{name}: opgeruimd in Home Assistant, maar de Matter-server kon niet alle oude koppelingen verwijderen",
     succNotice: "{name} is opnieuw gekoppeld – {n} entiteiten kunnen hun oude ID terugkrijgen", succSure: "Tik nogmaals: {name} krijgt zijn oude ID's, geschiedenis en automatiseringen terug", succDone: "Klaar – {name} werkt weer met de oude ID's", 
     renameAfterT: "Voortaan {name} noemen?", renameAfterH: "Namen en entiteit-ID's heten nog {old}. Eén tik geeft ze de nieuwe naam, en automatiseringen, scripts en dashboards worden bijgewerkt - kan ongedaan worden gemaakt.", renameAfterB: "Hernoemen naar {name}", renameNames: "Namen die veranderen ({n})", 
     pfReviewTitle: "Een opgeschreven apparaat verhuizen", pfPairs: "Entiteit-ID's die het terugkrijgt", pfTaken: "elders in gebruik – blijft ongemoeid", pfSkippedTitle: "Niet verhuisd", pfTranslate: "Knoptriggers worden vertaald naar de nieuwe integratie.",
@@ -2019,7 +2024,9 @@ class ReplaceDevicePanel extends HTMLElement {
     try {
       const [devices, history, pf, ghosts, succ] = await Promise.all([this.ws("devices"), this.ws("history"), this.ws("plan_first_list").catch(() => ({ items: [] })),
         this.ws("ghosts").catch(() => null), this.ws("successors").catch(() => ({ items: [] }))]);
-      this.successors = succ.devices || [];
+      this.matterDead = succ.matter || [];
+      const mt = new Set(this.matterDead.map((x) => x.device_id));
+      this.successors = (succ.devices || []).filter((x) => !mt.has(x.device_id));  // the Matter clean-up covers those
       if (ghosts) {
         this.ghosts = ghosts.ghosts || [];
         this.ghostUndos = ghosts.undo || [];
@@ -2254,6 +2261,7 @@ class ReplaceDevicePanel extends HTMLElement {
       gone.length ? row("pfOpen", "", "mdi:passport", this.t("pfGoneNotice", { n: gone.length }), "ok") : "",
       dead.length ? row("tool", "checks", "mdi:lan-disconnect", this.t("deadNotice", { n: dead.length }), "bad") : "",
       this.ghosts?.length ? row("tool", "ghosts", "mdi:ghost-outline", this.t("ghostNotice", { n: this.ghosts.length }), "bad") : "",
+      ...(this.matterDead || []).map((x) => `<button class="notice ${this.mtConfirm === x.device_id ? "bad" : "ok"}" data-act="mtClean" data-dev="${esc(x.device_id)}"><ha-icon icon="mdi:broom"></ha-icon><span class="grow">${esc(this.mtConfirm === x.device_id ? this.t("mtSure", { name: x.name }) : this.t("mtNotice", { name: x.name, n: x.dead.length }))}</span><ha-icon class="chev" icon="${this.mtConfirm === x.device_id ? "mdi:check-bold" : "mdi:chevron-right"}"></ha-icon></button>`),
       ...(this.successors || []).map((x) => `<button class="notice ${this.succConfirm === x.device_id ? "bad" : "ok"}" data-act="succTake" data-dev="${esc(x.device_id)}"><ha-icon icon="mdi:link-variant"></ha-icon><span class="grow">${esc(this.succConfirm === x.device_id ? this.t("succSure", { name: x.name }) : this.t("succNotice", { name: x.name, n: x.pairs.length }))}</span><ha-icon class="chev" icon="${this.succConfirm === x.device_id ? "mdi:check-bold" : "mdi:chevron-right"}"></ha-icon></button>`),
     ].join("");
   }
@@ -4437,6 +4445,18 @@ class ReplaceDevicePanel extends HTMLElement {
       this.renameDry = null;
       this.renameResult = null;
       this.doRename(false);
+    } else if (data.act === "mtClean") {
+      if (this.mtConfirm !== data.dev) {
+        this.mtConfirm = data.dev;
+        this.render();
+        return;
+      }
+      this.mtConfirm = null;
+      const name = (this.matterDead || []).find((x) => x.device_id === data.dev)?.name || "";
+      this.ws("matter_clean", { device_id: data.dev })
+        .then((r) => { this.announce(this.t(r.failed?.length ? "mtPartly" : "mtDone", { name })); if (r.failed?.length) this.error = this.t("mtPartly", { name }); return this.load(); })
+        .then(() => this.render())
+        .catch((e) => { this.error = this.t("error", { e: e.message || e.code }); this.render(); });
     } else if (data.act === "succTake") {
       if (this.succConfirm !== data.dev) {
         this.succConfirm = data.dev;

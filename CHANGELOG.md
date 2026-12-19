@@ -6,6 +6,9 @@ Like it? A coffee helps me keep making it – thank you! ☕
 
 Newest first. Each version lists what changed since the one before.
 
+## 1.22.0 – 2026-12-20
+- Matter: a device paired again leaves its old pairing on the Matter server, and Home Assistant keeps making "_2", "_3" copies of its entities. A line on the start page now cleans that up: the old pairings are removed from the device, its old entities and the Matter server, and the working entities get their plain IDs back. The working pairing is never touched (removing an old node the usual way would delete the whole shared device)
+
 ## 1.21.1 – 2026-12-20
 - A device paired again now shows as one line for the whole device ("Bulb was paired again – 4 entities can take back their old IDs") instead of a line per entity, and one tap takes them all over
 

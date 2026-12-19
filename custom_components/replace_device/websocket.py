@@ -71,6 +71,7 @@ def async_setup(hass: HomeAssistant) -> None:
         ws_ghosts,
         ws_successors,
         ws_take_over,
+        ws_matter_clean,
         ws_ghost_reconnect,
         ws_ghost_undo,
         ws_verify,
@@ -1037,7 +1038,8 @@ def ws_successors(hass: HomeAssistant, connection: websocket_api.ActiveConnectio
     """A device paired again with new entities beside its dead ones (successors.py)."""
     from . import successors
 
-    connection.send_result(msg["id"], {"items": successors.find(hass), "devices": successors.by_device(hass)})
+    connection.send_result(msg["id"], {"items": successors.find(hass), "devices": successors.by_device(hass),
+                                       "matter": successors.matter_dead(hass)})
 
 
 @websocket_api.require_admin
@@ -1052,6 +1054,19 @@ def ws_take_over(hass: HomeAssistant, connection: websocket_api.ActiveConnection
             connection.send_result(msg["id"], successors.take_over_device(hass, msg["device_id"]))
             return
         connection.send_result(msg["id"], successors.take_over(hass, msg["old"], msg["new"]))
+    except ValueError as err:
+        connection.send_error(msg["id"], "invalid", str(err))
+
+
+@websocket_api.require_admin
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/matter_clean", vol.Required("device_id"): str})
+@websocket_api.async_response
+async def ws_matter_clean(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]) -> None:
+    """Old Matter pairings off one device (successors.async_matter_clean)."""
+    from . import successors
+
+    try:
+        connection.send_result(msg["id"], await successors.async_matter_clean(hass, msg["device_id"]))
     except ValueError as err:
         connection.send_error(msg["id"], "invalid", str(err))
 
