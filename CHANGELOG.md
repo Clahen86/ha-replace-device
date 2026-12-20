@@ -6,6 +6,9 @@ Like it? A coffee helps me keep making it – thank you! ☕
 
 Newest first. Each version lists what changed since the one before.
 
+## 1.22.2 – 2026-12-20
+- Fix: the Matter clean-up didn't find the running Matter connection when Home Assistant has more than one Matter entry. The old nodes stayed on the Matter server, and their entities came back after a restart. It now finds Matter the way Home Assistant itself does, and if Matter can't be reached, nothing is changed
+
 ## 1.22.1 – 2026-12-20
 - Fix: the Matter clean-up gave a working entity its plain ID back even when the number was part of its name - a W100's third button "button_3" became "button" and its automation stopped. Now only an ID an old, removed entity really held is given back
 

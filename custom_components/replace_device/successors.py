@@ -115,6 +115,26 @@ def _node_of(entry: er.RegistryEntry) -> tuple[str, int] | None:
     return (m["fabric"], int(m["node"], 16)) if m else None
 
 
+def _matter_client(hass: HomeAssistant) -> Any:
+    """The running Matter connection - Home Assistant's own way first, then any loaded entry (an old, ignored or
+    unloaded Matter entry beside it is skipped: the first entry isn't always the one that runs)."""
+    try:
+        from homeassistant.components.matter.helpers import get_matter
+
+        return get_matter(hass).matter_client
+    except Exception:  # noqa: BLE001 - another Home Assistant version: looked for by hand
+        pass
+    from homeassistant.config_entries import ConfigEntryState
+
+    entries = hass.config_entries.async_entries("matter")
+    for entry in sorted(entries, key=lambda e: e.state is not ConfigEntryState.LOADED):  # the running one first
+        rt = getattr(entry, "runtime_data", None)
+        client = getattr(getattr(rt, "adapter", None), "matter_client", None) or getattr(rt, "matter_client", None)
+        if client is not None:
+            return client
+    return None
+
+
 def matter_dead(hass: HomeAssistant) -> list[dict[str, Any]]:
     """Matter devices with old, dead pairings beside a working one: [{device_id, name, dead: [node ids], live: node,
     entities: n}] - a node is alive when any of its entities answers."""
@@ -150,6 +170,9 @@ async def async_matter_clean(hass: HomeAssistant, device_id: str) -> dict[str, A
     dead = set(item["dead"])
     ents = [e for e in reg.entities.values() if e.device_id == device_id and (n := _node_of(e)) and n[1] in dead]
     fabric = next((n[0] for e in ents if (n := _node_of(e))), None)
+    client = _matter_client(hass)
+    if client is None:  # without the Matter server the old nodes would bring it all back at the next start
+        raise ValueError("Matter isn't running - nothing was changed")
     # 1. the device no longer answers to the old nodes: their removal can't take the shared device with it
     device = devs.async_get(device_id)
     old_ids = {(d, i) for d, i in device.identifiers if d == "matter" and fabric
@@ -165,8 +188,6 @@ async def async_matter_clean(hass: HomeAssistant, device_id: str) -> dict[str, A
         removed.append(e.entity_id)
     # 3. the nodes on the Matter server, so they don't come back
     gone, failed = [], []
-    entry = next(iter(hass.config_entries.async_entries("matter")), None)
-    client = getattr(getattr(getattr(entry, "runtime_data", None), "adapter", None), "matter_client", None)
     for n in sorted(dead):
         try:
             if client is None:

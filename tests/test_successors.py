@@ -68,6 +68,7 @@ async def test_old_matter_pairings_are_cleaned_without_touching_the_working_one(
     async def remove_node(n):
         removed_nodes.append(n)
 
+    MockConfigEntry(domain="matter", title="Old, not loaded").add_to_hass(hass)  # #1: an entry that doesn't run first
     m = MockConfigEntry(domain="matter", title="Matter")
     m.add_to_hass(hass)
     m.runtime_data = SimpleNamespace(adapter=SimpleNamespace(matter_client=SimpleNamespace(remove_node=remove_node)))
