@@ -178,12 +178,14 @@ async def async_matter_clean(hass: HomeAssistant, device_id: str) -> dict[str, A
                 gone.append(n)
             else:
                 failed.append({"node": n, "error": str(err)[:200]})
-    # 4. the working entities get their plain ids back where the old ones held them ("_3" -> plain)
+    # 4. the working entities get their plain ids back - only an id an old entity really held ("_3" -> plain). A
+    # number that is part of the name (a W100's "button_3" is its third button) is never touched.
     renamed = []
+    freed = set(removed)
     for e in [x for x in reg.entities.values() if x.device_id == device_id]:
         m = _SUFFIX.match(e.entity_id.split(".", 1)[1])
         base = f"{e.domain}.{m['base']}" if m else None
-        if base and reg.async_get(base) is None and hass.states.get(base) is None:
+        if base and base in freed and reg.async_get(base) is None and hass.states.get(base) is None:
             reg.async_update_entity(e.entity_id, new_entity_id=base)
             renamed.append({"from": e.entity_id, "to": base})
     return {"device_id": device_id, "removed": removed, "nodes": gone, "failed": failed, "renamed": renamed}

@@ -93,3 +93,26 @@ async def test_old_matter_pairings_are_cleaned_without_touching_the_working_one(
     assert ents.async_get("light.vask").unique_id.startswith(f"{F}-{0x68:016X}")
     assert ents.async_get("number.vask_level").unique_id.startswith(f"{F}-{0x68:016X}")
     assert ents.async_get("light.vask_2") is None
+
+
+async def test_a_number_that_is_part_of_the_name_is_never_renamed(hass: HomeAssistant) -> None:
+    """A W100's third button is "event.x_button_3": no old entity held "event.x_button", so it stays as it is."""
+    from types import SimpleNamespace
+
+    async def remove_node(n):
+        pass
+
+    m = MockConfigEntry(domain="matter", title="Matter")
+    m.add_to_hass(hass)
+    m.runtime_data = SimpleNamespace(adapter=SimpleNamespace(matter_client=SimpleNamespace(remove_node=remove_node)))
+    F = "775E59DC71D8EB2B"
+    dev = dr.async_get(hass).async_get_or_create(config_entry_id=m.entry_id, name="W100", identifiers={("matter", "serial_w")})
+    ents = er.async_get(hass)
+    ents.async_get_or_create("sensor", "matter", f"{F}-{0x10:016X}-MatterNodeDevice-1-T", suggested_object_id="w_temp", device_id=dev.id, config_entry=m)
+    ents.async_get_or_create("sensor", "matter", f"{F}-{0x2B:016X}-MatterNodeDevice-1-T", suggested_object_id="w_temp", device_id=dev.id, config_entry=m)
+    ents.async_get_or_create("event", "matter", f"{F}-{0x2B:016X}-MatterNodeDevice-3-B", suggested_object_id="w_button_3", device_id=dev.id, config_entry=m)
+    for e, st in (("sensor.w_temp", "unavailable"), ("sensor.w_temp_2", "19.3"), ("event.w_button_3", "unknown")):
+        hass.states.async_set(e, st)
+    r = await successors.async_matter_clean(hass, dev.id)
+    assert {"from": "sensor.w_temp_2", "to": "sensor.w_temp"} in r["renamed"]
+    assert ents.async_get("event.w_button_3") is not None and ents.async_get("event.w_button") is None

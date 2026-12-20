@@ -6,6 +6,9 @@ Like it? A coffee helps me keep making it – thank you! ☕
 
 Newest first. Each version lists what changed since the one before.
 
+## 1.22.1 – 2026-12-20
+- Fix: the Matter clean-up gave a working entity its plain ID back even when the number was part of its name - a W100's third button "button_3" became "button" and its automation stopped. Now only an ID an old, removed entity really held is given back
+
 ## 1.22.0 – 2026-12-20
 - Matter: a device paired again leaves its old pairing on the Matter server, and Home Assistant keeps making "_2", "_3" copies of its entities. A line on the start page now cleans that up: the old pairings are removed from the device, its old entities and the Matter server, and the working entities get their plain IDs back. The working pairing is never touched (removing an old node the usual way would delete the whole shared device)
 
