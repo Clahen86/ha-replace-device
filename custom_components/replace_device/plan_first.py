@@ -29,7 +29,7 @@ from homeassistant.helpers.event import async_call_later, async_track_time_chang
 from homeassistant.helpers.storage import Store
 
 from .const import DOMAIN
-from .hardware import hardware_keys
+from .hardware import all_devices, hardware_keys
 from .matching import match
 
 if TYPE_CHECKING:
@@ -72,7 +72,7 @@ class PlanFirst:
         """Every device written down; one that is gone keeps the last one (90 days)."""
         reg, ereg = dr.async_get(self.hass), er.async_get(self.hass)
         now, auto = time.time(), self.data["auto"]
-        for dev in reg.devices.values():
+        for dev in all_devices(reg):
             if self._passportable(dev) and er.async_entries_for_device(ereg, dev.id):
                 old = auto.get(dev.id) or {}
                 if not old.get("applied"):
@@ -142,7 +142,7 @@ class PlanFirst:
         reg = dr.async_get(self.hass)
         gone = snap.get("gone") or time.time()
         out = []
-        for dev in reg.devices.values():
+        for dev in all_devices(reg):
             if not self._passportable(dev) or dev.id in self.data["devices"]:
                 continue
             created = dev.created_at.timestamp() if getattr(dev, "created_at", None) else 0
@@ -198,7 +198,7 @@ class PlanFirst:
         """Every written-down device: still there, waiting for its new self, or ready to move (with the new device)."""
         reg = dr.async_get(self.hass)
         by_key: dict[str, list[dr.DeviceEntry]] = {}
-        for dev in reg.devices.values():
+        for dev in all_devices(reg):
             if dev.id in self.data["devices"]:
                 continue
             for k in hardware_keys(dev):

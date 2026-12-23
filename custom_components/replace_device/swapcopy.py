@@ -26,6 +26,7 @@ from homeassistant.util.yaml import dump, load_yaml
 
 from . import references, tidy
 from .const import AUTOMATIONS_FILE, SCRIPTS_FILE
+from .hardware import all_devices
 from .matching import match
 
 
@@ -176,8 +177,8 @@ def _maps(
     names: dict[str, str] = {}
     if src.area_id and dst.area_id and src.area_id != dst.area_id:
         # Other devices in the room (a lamp by its device) where the new room has exactly one of the same model.
-        theirs = [d for d in devices.devices.values() if d.area_id == dst.area_id and d.id != dst.id]
-        for d in devices.devices.values():
+        theirs = [d for d in all_devices(devices) if d.area_id == dst.area_id and d.id != dst.id]
+        for d in all_devices(devices):
             if d.area_id == src.area_id and d.id != src.id:
                 same = [t for t in theirs if t.model and t.model == d.model]
                 if len(same) == 1:

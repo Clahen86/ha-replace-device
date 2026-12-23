@@ -76,3 +76,32 @@ async def test_a_use_that_cant_be_matched_safely_changes_nothing(hass: HomeAssis
     res = (await client.receive_json())["result"]
     assert res["error"] == "unmatched" and res["left"] == ["motion"]
     assert await hass.async_add_executor_job(lambda: open(path).read()) == AUTO
+
+
+async def test_a_sub_device_is_not_taken_for_deleted(hass: HomeAssistant, hass_ws_client) -> None:
+    """#11: a Shelly Pro 4's switch channel is a child device - not in the registry's own list, but there."""
+    shelly = MockConfigEntry(domain="shelly")
+    shelly.add_to_hass(hass)
+    reg = dr.async_get(hass)
+    pro4 = reg.async_get_or_create(config_entry_id=shelly.entry_id, identifiers={("shelly", "aabbcc")}, name="Pro 4")
+    ch = reg.async_get_or_create_child(config_entry_id=shelly.entry_id, identifiers={("shelly", "aabbcc-switch:0")},
+                                       name="Water heater", parent_device_id=pro4.id)
+    auto = f"""- id: '2'
+  alias: Turn off water heater
+  triggers:
+  - trigger: time
+    at: '06:30:00'
+  actions:
+  - type: turn_off
+    device_id: {ch.id}
+    entity_id: {OLD_ENT}
+    domain: switch
+"""
+    path = hass.config.path("automations.yaml")
+    await hass.async_add_executor_job(lambda: open(path, "w").write(auto))
+    entry = MockConfigEntry(domain=DOMAIN, data={})
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    client = await hass_ws_client(hass)
+    await client.send_json_auto_id({"type": f"{DOMAIN}/ghosts"})
+    assert (await client.receive_json())["result"]["ghosts"] == []

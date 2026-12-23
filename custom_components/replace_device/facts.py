@@ -20,7 +20,7 @@ from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr, entity_registry as er
 
-from .hardware import z2m_base_topic, z2m_ieee
+from .hardware import all_devices, z2m_base_topic, z2m_ieee
 from .hardware import pairs
 
 _LOGGER = logging.getLogger(__name__)
@@ -149,7 +149,7 @@ async def async_leftovers(hass: HomeAssistant, settled: bool = True) -> list[dic
     bases: dict[str, set[str] | None] = {}
     zha = _zha_known(hass)
     addons = await _addons(hass)
-    for device in devices.devices.values():
+    for device in all_devices(devices):
         entries = [hass.config_entries.async_get_entry(e) for e in device.config_entries]
         reason = None
         if device.config_entries and all(e is None for e in entries):

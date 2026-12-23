@@ -19,6 +19,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.storage import Store
 
 from .const import DOMAIN
+from .hardware import all_device_ids
 
 _ID = re.compile(r"^[0-9a-f]{32}$")
 UNDO_KEEP = 20
@@ -86,7 +87,7 @@ def scan_files(config_dir: str, known: set[str]) -> dict[str, dict[str, Any]]:
 
 
 async def async_scan(hass: HomeAssistant) -> list[dict[str, Any]]:
-    known = {d.id for d in dr.async_get(hass).devices.values()}
+    known = all_device_ids(dr.async_get(hass))
     found = await hass.async_add_executor_job(scan_files, hass.config.path(), known)
     return [{"device_id": k, "uses": [{"kind": a, "name": b} for a, b in v["uses"]],
              "what": sorted({p["type"] or p["domain"] for p in v["parts"] if p["type"] or p["domain"]})}
@@ -145,7 +146,7 @@ class Ghosts:
         hass = self.hass
         if dr.async_get(hass).async_get(new_device_id) is None:
             return {"error": "no_device"}
-        found = await hass.async_add_executor_job(scan_files, hass.config.path(), {d.id for d in dr.async_get(hass).devices.values()})
+        found = await hass.async_add_executor_job(scan_files, hass.config.path(), all_device_ids(dr.async_get(hass)))
         if gone not in found:
             return {"error": "not_found"}
         ids, left = plan(hass, gone, new_device_id, found[gone]["parts"])

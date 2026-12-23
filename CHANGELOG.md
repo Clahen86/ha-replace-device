@@ -6,6 +6,10 @@ Like it? A coffee helps me keep making it – thank you! ☕
 
 Newest first. Each version lists what changed since the one before.
 
+## 1.22.3 – 2026-12-23
+- Fix: "Deleted, still used" no longer lists sub-devices (for example Shelly Pro 4 switch channels) as deleted. Newer Home Assistant keeps them in their own list, and Replace Device now counts them too (#11)
+- Stopped using the old device registry lookups that Home Assistant warns about, which will stop working in 2027.9
+
 ## 1.22.2 – 2026-12-20
 - Fix: the Matter clean-up didn't find the running Matter connection when Home Assistant has more than one Matter entry. The old nodes stayed on the Matter server, and their entities came back after a restart. It now finds Matter the way Home Assistant itself does, and if Matter can't be reached, nothing is changed
 

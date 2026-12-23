@@ -158,3 +158,9 @@ def all_devices(registry: dr.DeviceRegistry) -> list[dr.DeviceEntry]:
         if item is not None:
             found.append(item)
     return found
+
+
+def all_device_ids(registry: dr.DeviceRegistry) -> set[str]:
+    """Every device id, sub-devices too: newer Home Assistant keeps a device's channels (a Shelly Pro 4's switches)
+    as child devices apart from the registry's own list - they were taken for deleted ones (#11)."""
+    return {d.id for d in all_devices(registry)} | {d.id for d in getattr(registry, "child_devices", None) or ()}
