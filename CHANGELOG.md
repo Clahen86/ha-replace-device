@@ -6,6 +6,9 @@ Like it? A coffee helps me keep making it – thank you! ☕
 
 Newest first. Each version lists what changed since the one before.
 
+## 1.22.4 – 2027-01-01
+- Fix: the repair "replace one of … dead devices of the same model?" only showed a loading spinner. It now opens and lets you pick which device is replaced (#12)
+
 ## 1.22.3 – 2026-12-23
 - Fix: "Deleted, still used" no longer lists sub-devices (for example Shelly Pro 4 switch channels) as deleted. Newer Home Assistant keeps them in their own list, and Replace Device now counts them too (#11)
 - Stopped using the old device registry lookups that Home Assistant warns about, which will stop working in 2027.9

@@ -96,7 +96,8 @@ class SuggestFlow(RepairsFlow):
         if len(candidates) == 1:
             self._old = candidates[0].id
             return await self.async_step_confirm()
-        if user_input is not None:
+        # (Home Assistant hands the first step {"issue_id": …}: nothing is picked yet)
+        if user_input and CONF_OLD in user_input:
             self._old = user_input[CONF_OLD]
             return await self.async_step_confirm()
         options = [selector.SelectOptionDict(value=d.id, label=device_name(d)) for d in candidates]
